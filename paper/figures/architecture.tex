@@ -1,0 +1,58 @@
+% Figure 1: architecture. Include with \input{figures/architecture.tex} inside a figure* (about 16 cm wide).
+% Needs \usepackage{tikz}; the libraries are loaded here.
+\usetikzlibrary{arrows.meta}
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=2.2mm]}, line width=0.6pt,
+  blk/.style={draw=black!70, fill=white, rounded corners=2pt, align=center, minimum height=1.1cm, inner sep=3pt},
+  inp/.style={blk, fill=black!6, minimum width=2.3cm},
+  loop/.style={blk, fill=blue!10, minimum height=1.3cm},
+  off/.style={blk, draw=black!60, dash pattern=on 3pt off 2pt, fill=black!4},
+  sa/.style={blk, draw=orange!70!black, dash pattern=on 3pt off 2pt, fill=orange!8},
+  flow/.style={->, thick},
+  side/.style={->, dash pattern=on 3pt off 2pt, black!60},
+  tag/.style={font=\footnotesize\bfseries, inner sep=2pt}
+]
+% input (given): the simulator scene
+\node[inp] (scene) at (1.15,2.0) {scene\\(simulator)};
+
+% decision loop boundary
+\node[draw=blue!60!black, line width=1.2pt, rounded corners=4pt, fill=blue!4,
+      minimum width=10.6cm, minimum height=5.05cm, anchor=south west] (loopbox) at (2.75,-1.75) {};
+\node[tag, text=blue!60!black, anchor=north east] at (13.25,3.2) {IN THE DECISION LOOP};
+
+\node[loop, minimum width=1.9cm] (obs)  at (6.0,2.0) {base\\observation};
+\node[loop, minimum width=2.1cm] (cand) at (8.8,2.0) {candidate\\generator};
+\draw[flow] (scene) -- (obs);
+\draw[flow] (obs) -- (cand);
+
+\node[loop, minimum width=2.4cm] (sel)  at (4.3,0)  {selector:\\learned \texttt{signed}\\or VoI};
+\node[loop, minimum width=2.4cm] (tool) at (7.2,0)  {one tool call\\(or none)};
+\node[loop, minimum width=1.8cm] (merge) at (9.7,0) {merged\\belief};
+\node[loop, minimum width=1.6cm] (rank) at (11.85,0) {ranker};
+\node[blk, minimum width=1.9cm, fill=green!8] (out) at (14.75,0) {chosen\\maneuver};
+\node[align=center, text=black!75] at (7.2,-1.2) {simulated ROI / depth /\\collision tools, 3 noise levels};
+
+\draw[flow] (cand.south) -- (8.8,1.1) -- (4.9,1.1) -- (4.9,0.65);
+\draw[flow] (sel) -- (tool);
+\draw[flow] (tool) -- (merge);
+\draw[flow] (merge) -- (rank);
+\draw[flow] (rank) -- (out);
+
+% offline: cached 9B features
+\node[off, minimum width=5.6cm] (feat) at (6.3,5.2)
+  {Qwen3.5-9B image features,\\cached once on an A100};
+\node[tag, anchor=south east, text=black!70] at (9.1,5.85) {OFFLINE};
+\draw[side] ([xshift=-0.3cm]feat.south -| sel) -- node[pos=0.17, right, align=left]{input to the +VLM variant\\(offline evaluation only)} ([xshift=-0.3cm]sel.north);
+
+% standalone study
+\node[sa, minimum width=4.6cm] (sa) at (13.2,5.2)
+  {standalone study (not in the loop):\\on-device Qwen2.5-VL-3B};
+\node[tag, anchor=south east, text=orange!70!black] at (15.5,5.85) {SEPARATE};
+
+% offline: oracle and labels
+\node[off, minimum width=6.3cm] (orc) at (6.4,-3.5)
+  {re-simulation oracle $\rightarrow$ expected-gain labels\\(training and evaluation only)};
+\node[tag, anchor=south east, text=black!70] at (9.55,-2.9) {OFFLINE};
+\draw[side] (orc.north -| sel) -- node[pos=0.25, right]{training labels} (sel.south);
+\draw[side] (orc.east) -| node[pos=0.25, above]{scoring} (out.south);
+\end{tikzpicture}

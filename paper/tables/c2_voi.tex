@@ -1,0 +1,18 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Mean accuracy} & \multicolumn{3}{c}{Mean unsafe rate} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Low & Mid & High & Low & Mid & High \\
+\midrule
+\texttt{signed} (retrained) & 0.495 & 0.435 & 0.364 & 0.404 & 0.458 & 0.524 \\
+VoI, abstains at VoI $\le 0$ & 0.397 & 0.345 & 0.288 & 0.490 & 0.532 & 0.586 \\
+VoI, budget only & 0.399 & 0.347 & 0.288 & 0.488 & 0.532 & 0.587 \\
+ranker margin & 0.400 & 0.345 & 0.280 & 0.495 & 0.543 & 0.610 \\
+\midrule
+always-on (3 calls) & 0.577 & 0.472 & 0.346 & 0.321 & 0.404 & 0.498 \\
+\midrule
+VoI $-$ \texttt{signed} (V1) & $-$0.098 & $-$0.090 & $-$0.076 & & & \\
+VoI $-$ margin (V2) & $-$0.003 & 0.000 & +0.008 & & & \\
+\bottomrule
+\end{tabular}

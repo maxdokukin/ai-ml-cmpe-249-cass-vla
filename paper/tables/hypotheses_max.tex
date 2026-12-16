@@ -1,0 +1,22 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{3.5cm}ll@{}}
+\toprule
+ID & Claim & Final seeds & Verdict \\
+\midrule
+H1 & frozen MLP beats ranker-margin trigger (all levels) & 760--859 & pass \\
+H2 & frozen MLP beats its scene-only version (all levels) & 760--859 & pass \\
+H3 & budget at which frozen MLP matches always-on accuracy (descriptive) & 760--859 & descr.: 0.60/0.50/0.35 \\
+S1 & counterfactual flip features help (secondary) & 760--859 & fail (CI $>0$ at mid only) \\
+S4 & signed abstain beats frozen MLP (mid, high) & 760--859 & pass \\
+P1 & \texttt{signed} beats frozen (mid, high) & 1060--1159 & pass \\
+P2 & \texttt{signed} beats scene-only \texttt{signed} (all levels) & 1060--1159 & pass \\
+P3 & \texttt{signed} beats ranker margin (all levels) & 1060--1159 & pass \\
+P4 & at 0.6 calls, non-inferior to always-on in accuracy and unsafe rate & 1060--1159 & pass \\
+Q1 & 9B image features improve \texttt{signed} (secondary); about half is family identity, exploratory controls & 1060--1159 & pass \\
+\midrule
+V1 & VoI non-inferior to \texttt{signed} (all levels) & 1160--1259 & fail \\
+V2 & VoI beats ranker margin (all levels) & 1160--1259 & fail \\
+V3 & VoI at its own call rate non-inferior to always-on in accuracy and unsafe rate & 1160--1259 & fail \\
+V4 & VLM prior improves VoI (secondary); a later exploratory run found no gain & 1160--1259 & not run \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,20 @@
+# MetaDrive pinned to a git commit, not PyPI 0.4.3: macOS rendering support
+# (PR #794, 2025-01-09) landed a month after the 0.4.3 release and there has
+# been no release since. This commit still reports VERSION 0.4.3 and pulls the
+# same assets.zip. Linux code paths are unchanged apart from panda3d>=1.10.14.
+metadrive-simulator @ git+https://github.com/metadriverse/metadrive.git@85e5dadc6c7436d324348f6e3d8f8e680c06b4db
+numpy
+matplotlib
+pytest
+scikit-learn   # gradient-boosted selector ablation (scripts/ablations.py)
+
+# opencv is intentionally NOT pinned here. metadrive-simulator depends on
+# opencv-python and installs it itself. Do NOT add opencv-python-headless:
+# both distributions own the same cv2/ directory, so having both installed and
+# then uninstalling either one deletes cv2 while the other's metadata still
+# claims it is present.
+#
+# On macOS you will see objc "Class SDL... implemented in both" warnings,
+# because pygame and cv2 each bundle libSDL2. The headless build bundles it too
+# (5.x), so swapping does not help. Verified harmless: the top-down renderer
+# works with the collision present. See docs/phase1_findings.md.

@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/
+out/
+*.npz
+*.pkl
+.idea
+
+research/2026-11-06_cass_vla_sota/listing_sweep/html*/
+research/2026-11-19_learned_selector/run2/experiments/fake_final_ds/

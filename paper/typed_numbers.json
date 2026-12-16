@@ -1,0 +1,176 @@
+[
+ [
+  "34% to 54%",
+  "escalations that change the loss make it worse (DEEP)",
+  "I",
+  "report.md section 2"
+ ],
+ [
+  "9.9%",
+  "tool calls change right to wrong (ToolGate)",
+  "I",
+  "report.md section 2"
+ ],
+ [
+  "561 papers",
+  "literature scan size",
+  "II",
+  "report.md section 2"
+ ],
+ [
+  "up to six candidates; three tools; three noise levels; five comparisons",
+  "task scope",
+  "I, III",
+  "report.md sections 1, 3"
+ ],
+ [
+  "20% (0.6 of 3 calls)",
+  "budget 0.6 is 20% of always-on's calls",
+  "I, III, IV-B",
+  "report.md section 3 'Accuracy and budget'; arithmetic 0.6/3"
+ ],
+ [
+  "six families; 5 s horizon; up to six maneuvers",
+  "scenarios and candidates",
+  "III-A",
+  "report.md section 3 (Scenarios, Candidates)"
+ ],
+ [
+  "0.5 m, 1.0 s",
+  "oracle safe: clearance and TTC thresholds",
+  "III-A",
+  "report.md section 3 'Oracle and labels'; docs/oracle.md"
+ ],
+ [
+  "15%, 2 m/s, 20 m",
+  "base observation noise and light range",
+  "III-B",
+  "cassvla/planning/tools.py BASE_NOISE; report.md section 3 (20 m)"
+ ],
+ [
+  "50 m",
+  "collision tool range",
+  "III-B",
+  "report.md section 3 'Tools and noise'"
+ ],
+ [
+  "2%/0.2 m/s/2%; 5%/0.5 m/s/10%; 10%/1.0 m/s/25%",
+  "Table noise levels",
+  "III-B",
+  "report.md section 3; cassvla/planning/tools.py LEVELS"
+ ],
+ [
+  "8 noise draws; 21 budgets, step 0.05",
+  "expected-gain label, budget grid",
+  "III-B",
+  "report.md section 3"
+ ],
+ [
+  "39, 11, 28 features; 32 ReLU units; 300 steps; lr 0.01; L2 1e-3; three init seeds",
+  "selector",
+  "III-C",
+  "report.md section 4 'Features', 'Frozen learned selector'"
+ ],
+ [
+  "100 fresh seeds, 1060-1159",
+  "second final",
+  "IV-B",
+  "report.md abstract and section 6.2"
+ ],
+ [
+  "760-859",
+  "first final seeds",
+  "IV-B, Table II",
+  "report.md section 6.1"
+ ],
+ [
+  "margin -0.01 / +0.01 (P4)",
+  "non-inferiority margin",
+  "IV-B",
+  "report.md section 6.2 (P4); out/v4_eval/final_geom.json hypotheses.final.P4.rule"
+ ],
+ [
+  "0.65 peak; 0.483 to 0.445",
+  "frozen model curve peak and fall at test, mid",
+  "V-B",
+  "report.md section 6.4 'Failure modes'"
+ ],
+ [
+  "26% to 46%; 4% to 10%; -0.07 to +0.01",
+  "late calls harmful; share of gain; mean gain",
+  "V-B",
+  "report.md section 6.4"
+ ],
+ [
+  "55% to 76%",
+  "share of gap to ceiling from wrong decisions",
+  "V-B",
+  "report.md section 6.4"
+ ],
+ [
+  "1,514 of 2,222; 130; 272",
+  "depth collapse counts",
+  "V-B",
+  "report.md section 6.4"
+ ],
+ [
+  "0.011 to 0.026",
+  "candidate-only vs scene-only",
+  "IV-D",
+  "report.md section 6.4 'Which features matter'"
+ ],
+ [
+  "0.056, 0.046; 0.045, 0.036; 0.019, 0.014",
+  "permutation importance",
+  "IV-D",
+  "report.md section 6.4"
+ ],
+ [
+  "-0.0004 to +0.0029",
+  "flip features on val/test",
+  "IV-D",
+  "report.md section 6.4 'Counterfactual flip features'"
+ ],
+ [
+  "nine variants; +0.004 to +0.005",
+  "learner variants, pairwise",
+  "IV-D",
+  "report.md section 6.4 'Learner variants'"
+ ],
+ [
+  "20% to 77%; 49%",
+  "family one-hot recovery of VLM gain",
+  "IV-D",
+  "report.md section 6.4 'VLM features'"
+ ],
+ [
+  "32 PCA components; 71 inputs against 39",
+  "Q1 features",
+  "IV-B",
+  "report.md section 6.2 Q1"
+ ],
+ [
+  "2 points",
+  "candidate gain over scene-only",
+  "V-D",
+  "report.md section 7"
+ ],
+ [
+  "1,000 resamples (in IV-A TODO)",
+  "bootstrap",
+  "IV-A",
+  "report.md section 5"
+ ],
+ [
+  "0.010 to 0.016",
+  "second build retrained selector lower on validation",
+  "V-D",
+  "docs/voi_selector.md and research/2026-11-20_voi_selector/DATA.md via research/2026-11-27_wrapup/LIMITATIONS_BUILD2.md (not in report.md or out/ JSON; auditor: check the two docs)"
+ ],
+ [
+  "0.076 to 0.098",
+  "VoI vs retrained selector gap, final split seeds 1160-1259",
+  "V-D",
+  "docs/voi_selector.md final-split paired differences (out/voi_eval not on this machine); via LIMITATIONS_BUILD2.md"
+ ]
+]

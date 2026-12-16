@@ -1,0 +1,14 @@
+\section{Introduction}
+\label{sec:intro}
+
+A driving planner often holds several plausible trajectories that differ in safety, and the scene alone may not show which one is safe: a hidden pedestrian, a distant traffic light or a misjudged closing speed can decide the matter. Running every perception tool at every step costs latency and compute, and it can also hurt, because a noisy extra reading can pull a correct ranking away from the right answer. Recent work reports that 34\% to 54\% of the escalations that change a downstream loss make it worse~\cite{cong2026decision}, and that 9.9\% of tool calls turn a right answer into a wrong one~\cite{liu2026toolgate}. Calling nothing leaves the ambiguity in place.
+
+We study one question, following the instructor's feedback on our proposal: which single extra perception query is most useful for deciding between a few candidate trajectories? The task is our own formulation, not an industry pipeline. Given up to six candidate maneuvers, a selector may issue at most one extra query, chosen among three \emph{simulated} tools (region-of-interest inspection, depth and a geometric collision check) or none, under a budget on calls per decision. A ``call'' is a simulated tool call, the simulator's ground truth plus an assumed noise model, not a call to a vision-language model (VLM). The selector is scored by whether the planner's ranker then picks the oracle-best candidate~$c^*$ and whether that pick is safe, against no tool, random, uncertainty-triggered and always-on baselines.
+
+Our contributions are the following.
+\begin{enumerate}
+\item A reproducible MetaDrive~\cite{li2021metadrive} benchmark with six hazard families, a candidate generator, a re-simulation oracle, three simulated tools at three noise levels, and expected-gain labels.
+\item A learned, candidate-conditioned selector with a signed-gain abstain rule. Pre-registered on fresh seeds, it matched always-on decisions at 20\% of the calls and had a lower oracle-unsafe rate at every noise level. In a pre-registered closed-loop run it collided less than no tools but more than always-on.
+\item A counterfactual value-of-information (VoI) selector with no learned model, with a pre-registered negative result, a root-cause diagnosis and ablations.
+\item An on-device VLM study (Qwen2.5-VL-3B~\cite{bai2025qwen25vl}, 4-bit) on why a small VLM cannot choose tools, and which narrow questions it does answer.
+\end{enumerate}

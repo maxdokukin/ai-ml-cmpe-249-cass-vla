@@ -1,0 +1,11 @@
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Plan-aware compute allocation.} Spending compute by its effect on the plan, rather than by scene uncertainty, is now common. SIGMA~\cite{chen2026not} calls a cloud VLM when the expected planning gain is high, and DEEP~\cite{cong2026decision} defines the value of extra perception as the signed change in downstream loss. BLUE~\cite{ling2026blue}, ASSCG~\cite{ang2026asscg} and DualDriveVLA~\cite{ang2026from} gate costly steps on plan value; BLUE reports that scene-complexity features struggle to predict when reasoning helps.
+
+\textbf{When to call a tool.} Calibrate-Then-Delegate~\cite{pona2026calibrate} predicts the benefit of an expert call, To Call or Not to Call~\cite{wu2026call} finds the utility of a call harder to estimate than the need for one, and ToolGate~\cite{liu2026toolgate} gates calls before they are made. DriveAgent-R1~\cite{zheng2025driveagent} chooses between tool and text reasoning from the image, speed and command, but never sees candidate trajectories. Proof-of-Perception~\cite{fayyazi2026proof} learns a budgeted tool controller outside planning.
+
+\textbf{Value of information.} Best-of-Evidence~\cite{zhang2026best} spends a budget on evidence actions with a plug-in VoI estimate, and an off-road navigation system~\cite{samineni2026when} rescores rollouts under map hypotheses and requests the most useful layer. Active feature acquisition~\cite{covert2023learning}, adaptive submodularity~\cite{golovin2010adaptive} and nonmyopic VoI~\cite{krause2012near} frame the same greedy choice of the next measurement.
+Our VoI selector is the driving instance of this family: like Best-of-Evidence it uses a plug-in VoI estimate with no trained model, and like the off-road system it rescores candidates under world hypotheses, but it chooses among three perception tools for the planner's own candidates and is scored on a budget curve against an oracle and a learned selector.
+
+\textbf{What appears open.} A scan of 561 papers found none that chooses among several perception tools for a driving planner from how its candidate trajectories diverge, scored on a budget curve against an oracle. This is an absence over the papers found, not over the field.

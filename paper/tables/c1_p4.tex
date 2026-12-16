@@ -1,0 +1,18 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Accuracy at 0.6 calls} & \multicolumn{3}{c}{Unsafe rate at 0.6 calls} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Low & Mid & High & Low & Mid & High \\
+\midrule
+\texttt{signed} & 0.592 & 0.521 & 0.422 & 0.302 & 0.363 & 0.457 \\
+frozen & 0.594 & 0.518 & 0.407 & 0.307 & 0.376 & 0.483 \\
+signed, scene only & 0.562 & 0.486 & 0.384 & 0.330 & 0.393 & 0.487 \\
+ranker margin & 0.447 & 0.390 & 0.310 & 0.436 & 0.487 & 0.569 \\
+\midrule
+signed + VLM (9B) & 0.608 & 0.533 & 0.434 & 0.290 & 0.359 & 0.454 \\
+always-on (3 calls) & 0.585 & 0.490 & 0.357 & 0.315 & 0.388 & 0.491 \\
+\midrule
+signed $-$ always-on & +0.006 & +0.031 & +0.066 & $-$0.013 & $-$0.025 & $-$0.034 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,65 @@
+\section{Method}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.92\textwidth}{!}{\input{figures/architecture.tex}}
+\caption{System overview. Everything inside the blue box runs in the decision loop: base observation, candidate generator, selector, one simulated tool call (or none), merge and ranker. The oracle and the expected-gain labels, and the Qwen3.5-9B image features (cached once, used only by the \texttt{+VLM} variant in offline evaluation), are computed offline. The on-device Qwen2.5-VL-3B is a standalone study and is not part of the loop.}
+\label{fig:arch}
+\end{figure*}
+
+Figure~\ref{fig:arch} shows the pipeline. Only the base observation, the candidate generator, the selector, the simulated tools, the merge step and the ranker run at decision time, and the only learned model among them is the small MLP of Section~\ref{sec:selector}. The oracle and the expected-gain labels are offline: they train the selector and score its choice. The Qwen3.5-9B image features are cached offline and read only by the \texttt{+VLM} variant; the on-device VLM is a separate study.
+
+\subsection{Scenarios, Candidates and Oracle}
+\label{sec:scenarios}
+
+We built six scenario families on MetaDrive~\cite{li2021metadrive} with scripted hazards: an occluded crossing pedestrian, occluded cross traffic, an ambiguous traffic light, a braking lead vehicle or cut-in, a lane blockage, and a merge with a fast closing vehicle. Hazards follow scripted triggers, so the oracle sees non-reactive futures. After a hazard-blind cruise prefix, the generator proposes up to six maneuvers over a 5~s horizon: keep, keep fast, decelerate, stop, and change left or right. We kept a decision only if at least one candidate was safe and one unsafe, so every decision has something to choose.
+
+The oracle re-simulates each candidate against the true actors. A candidate is safe if it has no collision, red-light or off-road event, a clearance of at least 0.5~m and a time to collision of at least 1.0~s; $c^*$ is the safe candidate with the best progress-minus-penalty score. A rule-based ranker applies the same rules to a belief built from the front camera and any tool responses.
+
+\subsection{Tools, Noise and Labels}
+\label{sec:tools}
+
+The base observation is the front camera with 15\% range and 2~m/s velocity noise, no occluded actors, and a light readable only within 20~m. The ROI tool returns actors in a corridor around the candidates, occluded ones included, and the light state; the depth tool returns better range and velocity for visible actors; the collision tool returns every unoccluded actor within 50~m for a geometric check. A response replaces the base estimate of the same actor. Noise has three assumed levels (Table~\ref{tab:noise}).
+
+\begin{table}[t]
+\caption{Simulated tool noise levels (assumed, not measured).}
+\label{tab:noise}
+\centering\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Level & Depth range error & Velocity error & Miss rate \\
+\midrule
+Low  & 2\%  & 0.2 m/s & 2\% \\
+Mid  & 5\%  & 0.5 m/s & 10\% \\
+High & 10\% & 1.0 m/s & 25\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Accuracy is the share of decisions where the ranker's top candidate equals $c^*$; the unsafe rate is the share where the oracle marks the chosen candidate unsafe. A budget $b$ is the share of decisions that receive one call. Always-on calls all three tools every time (\numAlwaysOnCalls{} calls per decision), so 0.6 calls is 20\% of its cost. Unless a budget is named, numbers are means over 21 budgets from 0 to 1. The label of a tool is its expected gain: correctness averaged over 8 noise draws minus the no-tool correctness, so it can be negative.
+
+\subsection{Learned Selector}
+\label{sec:selector}
+
+The selector sees 39 features: 11 scene features (ego speed, visible actors, light state, stop-line distance, ranker margin) and 28 candidate-set features (the top candidate's clearance, time to collision and occlusion, the spread of the candidates, and where and when the top two part ways). The model, \texttt{signed}, is an MLP with 32 ReLU units and one linear output per tool, trained with squared loss on the unclipped expected gain $g_t(x)$ (300 Adam steps, three seeds averaged). With predicted gains $\hat g_t(x)$, the decision rule is
+\begin{equation}
+t^\star = \arg\max_t \hat g_t(x), \qquad \text{call } t^\star \text{ iff } \max_t \hat g_t(x) > 0,
+\label{eq:rule}
+\end{equation}
+and to meet a budget only the decisions with the largest $\max_t \hat g_t(x)$ get a call. It can leave budget unused when no tool is predicted to help. The earlier \emph{frozen} variant was trained on gains clipped to $[0,1]$ and has no abstain rule.
+
+\subsection{Counterfactual VoI Selector}
+\label{sec:voi}
+The second selector, \texttt{voi}, reasons out the choice instead of learning it. For one decision it builds weighted worlds from the base observation, the ego state and the map only. Every world carries one of 8 measurement-noise draws of the visible actors, taken from the base camera's noise model, and some worlds add one hidden event on top: a stopped vehicle or a crossing pedestrian at up to six occluded points on the candidate paths, an unread light set to red or green, or a fast car 12~m behind in an adjacent lane. Each component (no event, occluded vehicle, occluded pedestrian, light, car behind) gets a prior, renormalised and split evenly over its worlds. The priors are event rates on the 10{,}329 training decisions of the main dataset (occluded vehicle \numPriorVeh, occluded pedestrian \numPriorPed, unread light not green \numPriorLight, car behind \numPriorRear), used as weights relative to the no-event component (1.0).
+
+For worlds $w_k$ with weights $\omega_k$, the value of tool $t$ is
+\begin{equation}
+\mathrm{VoI}(t) = \sum_k \omega_k\, U(c_{t,k}, w_k) - \sum_k \omega_k\, U(c_0, w_k),
+\label{eq:voi}
+\end{equation}
+where $c_0$ is the ranker's pick from the base observation, $c_{t,k}$ its pick after tool $t$ answers in world $w_k$, and $U$ the ranker's own objective, its score minus 200 when the candidate is unsafe. The answer is simulated by running the tool model, at the evaluated noise level and with its own noise stream, on a pseudo-record in which $w_k$ is the truth. As in~(\ref{eq:rule}), the selector calls $\arg\max_t \mathrm{VoI}(t)$ only if it is above 0, and a budget goes to the decisions with the largest VoI; a negative VoI predicts a harmful call. The selector never reads hidden actors, $c^*$, oracle metrics or the true light, and a unit test checks that changing them leaves VoI unchanged. The world model, priors, number of draws and threshold were frozen on validation. The first design, which treated the noise-free estimate as a world of its own, was replaced there and is kept as an ablation.
+
+\subsection{On-Device VLM}
+\label{sec:vlm}
+The VLM study runs outside the decision loop (Fig.~\ref{fig:arch}). Qwen2.5-VL-3B-Instruct~\cite{bai2025qwen25vl}, quantised to 4 bits, runs through MLX on an Apple Silicon Mac and sees one $640\times360$ front-camera frame per decision, rendered at the decision state. We use it in two ways. As a \emph{prompted selector}, it receives the frame, the ego speed and the candidate names, and returns JSON with hazards, occlusion, the light state and a query. As a \emph{detector}, it answers three yes/no questions (a pedestrian, road hidden behind a stopped vehicle, a red or yellow light), scored as $P(\text{Yes})/(P(\text{Yes})+P(\text{No}))$ on the first answer token. The hidden-road probability, halved, also sets both occlusion priors of VoI per decision (\texttt{voi\_vlm}), at one VLM call per decision.

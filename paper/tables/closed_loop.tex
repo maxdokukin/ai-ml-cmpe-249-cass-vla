@@ -1,0 +1,13 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+ID & Quantity & Low & Mid & High & Verdict \\
+\midrule
+H1 & collision, signed $-$ none & $-0.237$ [$-0.261$, $-0.213$] & $-0.201$ [$-0.224$, $-0.178$] & $-0.180$ [$-0.205$, $-0.156$] & pass \\
+E1 & collision, signed $-$ always-on & $+0.073$ [$+0.058$, $+0.087$] & $+0.082$ [$+0.066$, $+0.098$] & $+0.048$ [$+0.031$, $+0.067$] & estimate \\
+S1 & E1 upper bound $<+0.02$ & $+0.087$ & $+0.098$ & $+0.067$ & fail \\
+S2 & calls per decision, in [0.55, 0.65] & 0.592 & 0.609 & 0.619 & pass \\
+S3 & any event, signed $-$ always-on; upper $<+0.02$ & $+0.077$ [$+0.060$, $+0.093$] & $+0.088$ [$+0.071$, $+0.104$] & $+0.056$ [$+0.038$, $+0.074$] & fail \\
+S4 & odometer (m), signed $-$ always-on; lower $>-2.5$ & $-1.57$ [$-2.52$, $-0.65$] & $-1.07$ [$-2.15$, $-0.01$] & $+0.70$ [$-0.42$, $+1.87$] & fail, at low only \\
+\bottomrule
+\end{tabular}

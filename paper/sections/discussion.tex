@@ -1,0 +1,26 @@
+\section{Failure Analysis, Negative Results and Limitations}
+\label{sec:discussion}
+
+\subsection{Why the VoI Selector Fails}
+\label{sec:voifail}
+We trace the negative result to four causes (validation unless stated, exploratory). First, the world model is the ranker. VoI maximises the ranker's own utility, but accuracy is agreement with the oracle, which re-simulates the true actors, and the base ranker agrees with the oracle on only \numBaseCorrect{} of validation decisions. A selector that reasons with the ranker cannot see when the ranker itself is wrong; the learned selector is trained on oracle outcomes and absorbs this gap. Second, VoI tracks the true gain weakly: its per-tool Spearman correlation with the expected-gain label is \numSpearmanRange{}, and its best score separates decisions where some tool helps with AUROC \numAurocVoiLow{} to \numAurocVoiHigh{}, against \numAurocMarginLow{} to \numAurocMarginHigh{} for the ranker margin. Third, it picks the wrong tool and makes harmful calls. When some tool helps, it picks the best one on \numToolOptVoiMid{} of decisions at mid noise, against \numToolOptSignedMid{} for \texttt{signed}; on the final split at 0.3 calls per decision, \numHarmVoiLow{} to \numHarmVoiHigh{} of its calls have a negative expected gain, against \numHarmSignedLow{} to \numHarmSignedHigh{} for \texttt{signed}. Fourth, the priors are diluted: as relative weights, the red-light worlds receive about \numShareRed{} of the world weight, against a fitted not-green rate of \numPriorLight{}.
+
+\subsection{Failure Modes of the Learned Selector}
+\label{sec:failure}
+
+On validation and test splits (exploratory), the frozen MLP had four failure modes. First, late calls hurt: calls ranked beyond 65\% of decisions were harmful 26\% to 46\% of the time, because those decisions do not benefit from any tool; the signed abstain rule removed this fall. Second, 55\% to 76\% of the gap to the fair ceiling came from calling on the wrong decisions, the rest from choosing the wrong tool. Third, it collapsed to depth, predicting it on 1{,}514 of 2{,}222 mid-noise validation decisions. Fourth, in \texttt{lead\_brake\_cutin}, the largest family with the lowest ceiling, it is close to a simple trigger, which matches where the closed loop loses most (Section~\ref{sec:closed}).
+
+\subsection{VLM Negative Results}
+\label{sec:vlmneg}
+The prompted VLM failed for four reasons. It filled in the answer template instead of reading the scene. It perceived the scene but did not use it: on one occluded-pedestrian frame it described a pedestrian, then answered ``No'' to ``Is there a pedestrian?''. Choosing a simulated tool needs counterfactual reasoning beyond a 3B model. And its float16 vision tower overflowed to NaN on \numNanFrames{} frames, which we fixed by running it in float32.
+
+\subsection{Limitations}
+\label{sec:limits}
+
+\textbf{The metric is not safety.} Accuracy is agreement with the oracle's best candidate, and ``unsafe'' is the oracle's label. The one closed-loop run (Section~\ref{sec:closed}) showed that the offline non-inferiority did not carry over to collisions against always-on. The tools are simulated, so always-on is a tool reference, not a VLM verifier.
+
+\textbf{Post hoc choices and statistics.} The 0.6 budget was chosen post hoc and the 0.01 margin was ours. We applied no multiple-comparison correction, the noise levels reuse the same decisions, and intervals cover scenario seeds only.
+
+\textbf{Narrow setting.} All data come from one generator with six scripted families, one noise model and non-reactive actors. The lead of candidate features over scene features is about 2 points, and about half of the VLM-feature gain is family identity.
+
+\textbf{Two data builds.} The contributions were run on different data builds: the learned selector retrained on the second build scored about 0.010 to 0.016 lower on validation, which was not resolved. Absolute numbers should not be compared across the two contributions.

@@ -1,0 +1,101 @@
+\section{Experiments and Ablations}
+\label{sec:experiments}
+
+\subsection{Setup and Protocol}
+\label{sec:setup}
+The learned-selector runs used a 16-core Linux machine and an A100 for the Qwen3.5-9B features. The VoI and on-device VLM runs used an Apple Silicon Mac (10 cores, 64~GB). Splits are by scenario seed. Seeds 100--399 form the main dataset (70/15/15 train/validation/test), and seeds 460--759 and 860--1059 add training rows (\numNtrainRows{} in all). Four final splits were each pre-registered before evaluation and opened once: 760--859 and 1060--1159 for the learned selector, 1160--1259 for VoI and 1260--1459 for the closed loop (Table~\ref{tab:hyp}). Intervals are 95\% paired bootstrap intervals over scenario seeds (1{,}000 resamples unless stated), with no multiple-comparison correction. The baselines are no tool, random, the ranker-margin trigger, a scene-only learned selector and always-on.
+
+\begin{table}[t]
+\caption{Pre-registered hypotheses of the learned selector (H, S, P, Q) and the VoI selector (V). Verdicts are read from the result files.}
+\label{tab:hyp}
+\centering\footnotesize
+\input{tables/hypotheses_max}
+\end{table}
+
+\subsection{Contribution 1: Learned Selector}
+\label{sec:c1}
+
+The learned selector was tested once on 100 fresh seeds (1060--1159, \numNfinalTwo{} decisions) under a pre-registration written before any evaluation on them, after training on \numNtrainRows{} rows from earlier seeds. All four primary hypotheses held (Table~\ref{tab:hyp}). Averaged over budgets, \texttt{signed} beat the frozen MLP by \numPoneMid{} and \numPoneHigh{} at mid and high noise (P1), its scene-only twin by \numPtwoRange{} (P2) and the ranker-margin trigger by \numPthreeRange{} (P3), all with 95\% intervals above 0. The margin trigger never reached always-on accuracy at any budget.
+
+P4 tests the success criterion of the instructor's feedback at 0.6 calls per decision: the accuracy difference to always-on must have a lower bound above $-0.01$ and the unsafe-rate difference an upper bound below $+0.01$, at every noise level. Both held (Table~\ref{tab:p4}). At low noise accuracy differed by \numPfourAccLow{} with interval \numPfourAccCILow{}, so the claim there is ``no worse''; at mid and high noise it was higher by \numPfourAccMid{} and \numPfourAccHigh{}. The unsafe rate was lower at every level (\numPfourUnsafeLow{}, \numPfourUnsafeMid{}, \numPfourUnsafeHigh{}). The 0.6 budget was chosen post hoc from the first final split (seeds 760--859) and the 0.01 margin was our choice. On that first split the ordering was the same (H1, H2, S4), and the frozen MLP's accuracy fell after its peak, while that of \texttt{signed} levelled off (Fig.~\ref{fig:curves}).
+
+\begin{table}[t]
+\caption{Accuracy and oracle-unsafe rate at 0.6 calls per decision (P4), seeds 1060--1159. All unsafe-rate differences to always-on have 95\% intervals below 0.}
+\label{tab:p4}
+\centering\footnotesize
+\input{tables/c1_p4}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/f1_pareto_mid_1col.pdf}
+\caption{Accuracy against calls per decision at mid noise, seeds 1060--1159. Always-on sits at 3 calls (star); the dotted line marks 0.6 calls.}
+\label{fig:curves}
+\end{figure}
+
+\textbf{VLM features (Q1, secondary).} Adding 32 principal components of cached Qwen3.5-9B image embeddings raised mean accuracy by \numQoneDiffLow{}, \numQoneDiffMid{} and \numQoneDiffHigh{} (intervals above 0). Exploratory controls on the same split show that about half of this is scene-family identity: a one-hot family code alone gave \numCtlShareRange{} of the gain, and shuffling the features across rows removed it.
+
+\textbf{Ablations (exploratory, validation).} Candidate-set features beat scene-only features by 0.011 to 0.026 in every cell. Permutation importance ranked the identity of the ranker's chosen candidate first, scene features second and the divergence group third. Counterfactual flip features added nothing (S1 failed), and of nine learner variants only the signed family was consistent.
+
+\subsection{Contribution 2: VoI Selector}
+\label{sec:c2}
+The VoI selector was tested once on seeds 1160--1259 (\numVNfinal{} decisions), under a pre-registration committed before those seeds were generated. Every method was rerun there on one data build and one codebase, with \texttt{signed} retrained by the same harness on the \numNtrainRows{} training rows. V1, V2 and V3 failed (Tables~\ref{tab:hyp} and~\ref{tab:voi}). VoI was \numVoneAbsRange{} below \texttt{signed} in mean accuracy (V1; intervals \numVoneCILow{}, \numVoneCIMid{}, \numVoneCIHigh{}) and level with the ranker margin, whose difference intervals span 0 at every noise level (V2). At its own call rate (\numVthreeRateLow{}, \numVthreeRateMid{} and \numVthreeRateHigh{} calls per decision at budget 1) it was less accurate than always-on by \numVthreeAccLow{}, \numVthreeAccMid{} and \numVthreeAccHigh{} and had a higher unsafe rate by \numVthreeUnsafeLow{}, \numVthreeUnsafeMid{} and \numVthreeUnsafeHigh{} (V3). Its unsafe rate was close to the margin's and above that of \texttt{signed} at every level.
+
+The comparison with the margin depends on the budget (Fig.~\ref{fig:voi}). When calls are scarce VoI leads: at mid noise and 0.1 calls per decision it reached \numVoiMidTenth{} against \numMarginMidTenth{}. When calls are plentiful it falls behind (\numVoiMidOne{} against \numMarginMidOne{} at 1 call). Validation and test (seeds 100--399) show the same order, and with uniform priors, which use no training data, VoI was a further \numValUniformGapRange{} lower on validation.
+
+V4 (VoI with the VLM prior) was not run in the confirmatory test, because the VLM answers for the final frames were not ready when the single evaluation ran. A later exploratory run with the pre-registered settings found no gain: \numVfourLow{}, \numVfourMid{} and \numVfourHigh{}, with intervals \numVfourCILow{}, \numVfourCIMid{} and \numVfourCIHigh{}. The numbers in this section come from the second data build and are not comparable with Section~\ref{sec:c1} (Section~\ref{sec:limits}).
+
+\begin{table}[t]
+\caption{VoI selector on its final split (seeds 1160--1259, \numVNfinal{} decisions, second data build): mean accuracy and oracle-unsafe rate over budgets 0 to 1. The last two rows are the pre-registered accuracy differences V1 and V2; their intervals are in the text.}
+\label{tab:voi}
+\centering\footnotesize
+\input{tables/c2_voi}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/voi_pareto_mid_1col.pdf}
+\caption{Accuracy against calls per decision at mid noise on the VoI final split (seeds 1160--1259). Always-on (3 calls) is the dotted line. VoI leads the ranker margin only below about 0.4 calls per decision.}
+\label{fig:voi}
+\end{figure}
+
+\subsection{Ablations of the VoI Selector}
+\label{sec:ablations}
+Table~\ref{tab:voiabl} changes one part of VoI at a time on validation (exploratory) and reports the change in mean accuracy against VoI with uniform priors. Fitted priors helped most and were frozen. Removing the light worlds hurt at every noise level and removing the measurement-noise draws hurt at mid noise, so both carry value. The car behind never occurs in the data, and dropping it helped; the fitted prior gives it weight 0. The first design, with the noise-free estimate as a world of its own, was no better than the reference. Simulating tool answers at a fixed mid noise level instead of the evaluated one was no worse, and better at low noise, so the noise-aware answers we froze were not the best choice there. Using 4 or 16 draws instead of 8 changed accuracy by at most 0.007.
+
+\begin{table}[t]
+\caption{VoI ablations on validation (exploratory): change in mean accuracy against VoI with uniform priors. Bold: the 95\% interval excludes 0.}
+\label{tab:voiabl}
+\centering\footnotesize
+\input{tables/c2_ablations}
+\end{table}
+
+\subsection{Latency and Resources}
+\label{sec:latency}
+On the Mac, the forward pass of the learned selector takes about \numLatMlp{}~s. VoI needs no training but makes about 100 ranker calls per decision and noise level, \numLatVoi{}~s in all. The on-device VLM takes \numVlmEmbed{}~s to embed a frame and \numVlmAsk{}~s for a prompted answer, with \numVlmMem{}~GB peak memory with a float32 vision tower; float16 needed \numVlmMemHalf{}~GB but overflowed (Section~\ref{sec:vlmneg}).
+
+\subsection{VLM Study}
+\label{sec:vlmstudy}
+As a prompted selector the 3B VLM carried no information about the decision. On \numProbeN{} development frames (seeds 100--119) it gave \numProbeDistinct{} distinct replies and never asked for a tool: the parsed query was \emph{none} on every frame, and \numProbeTemplate{} replies copied the answer template verbatim. It read the light correctly on \numProbeLightAcc{} of the frames that have one, but answered ``green'', the first listed option, on all \numProbeNoLight{} frames without one. With \emph{none} removed from the options, the answer became a constant \emph{depth}. A prompted Qwen3.5-9B on the A100 also called a tool on only 8\% of validation decisions.
+
+The yes/no detectors did better (Fig.~\ref{fig:vlm}). On \numYesNoN{} validation decisions the red-light question reached AUROC \numAucRedVal{}, and \numAucRedFam{} within the ambiguous-light family. The pedestrian question reached \numAucPedVal{}, but every pedestrian appears in one family, so the score may only recognise the scene type. The hidden-road question, the one VoI needs, reached \numAucHidVal{} \numAucHidValCI{} on validation and \numAucHidFinal{} on the final split.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/vlm_yesno_1col.pdf}
+\caption{AUROC of the on-device VLM's yes/no probabilities with 95\% seed-bootstrap intervals, on validation (\numYesNoN{} decisions) and the VoI final split (\numVNfinal{}). Crosses: validation AUROC within one scenario family, where both classes occur.}
+\label{fig:vlm}
+\end{figure}
+
+\subsection{Closed-Loop Check}
+\label{sec:closed}
+This run asks whether a driver that uses the selector collides less. After the cruise prefix the ego replans every 1~s: the policy picks tools, the ranker ranks the candidates, and the top one is driven for 1~s. We compared no tools, always-on and \texttt{signed} with its threshold calibrated to 0.6 calls per decision, on \numClSeeds{} held-out seeds (1260--1459), six families and three noise levels (\numClEpisodes{} episodes per policy and level). Seeds, hypotheses and decision rules were pre-registered before the single run, which had no deviation; intervals are 95\% paired bootstrap intervals over seeds (10{,}000 resamples).
+
+\begin{table*}[t]
+\caption{Closed-loop results on seeds 1260--1459 (episode collision rate unless stated; differences are \texttt{signed} minus the other policy, with 95\% intervals). Collision rates at low, mid and high noise: no tools \numClNoneLow{}, \numClNoneMid{}, \numClNoneHigh{}; always-on \numClAlwaysLow{}, \numClAlwaysMid{}, \numClAlwaysHigh{}; \texttt{signed} \numClSignedLow{}, \numClSignedMid{}, \numClSignedHigh{}. IDs belong to this pre-registration, not to Table~\ref{tab:hyp}.}
+\label{tab:closed}
+\centering\scriptsize
+\input{tables/closed_loop}
+\end{table*}
+
+H1 passed: \texttt{signed} collided less than no tools at every noise level (Table~\ref{tab:closed}). It also collided more than always-on at every level (E1), at about \numClCallRatioRange{} of the calls, so the non-inferiority tests S1 and S3 failed, as the pre-registration expected. The call rate stayed near the calibration (S2), and S4 failed at low noise only. Most of the gap to always-on lies in \texttt{lead\_brake\_cutin} (\numClLeadLow{}, \numClLeadMid{} and \numClLeadHigh{} at low, mid and high noise). Why it fails there (a late call, or a 1~s replanning period too slow for a cut-in) was not tested.

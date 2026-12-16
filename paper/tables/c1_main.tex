@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Mean accuracy} & \multicolumn{3}{c}{Mean unsafe rate} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Low & Mid & High & Low & Mid & High \\
+\midrule
+\texttt{signed} & 0.500 & 0.447 & 0.375 & 0.397 & 0.443 & 0.510 \\
+frozen & 0.498 & 0.439 & 0.356 & 0.403 & 0.457 & 0.536 \\
+signed, scene only & 0.483 & 0.424 & 0.349 & 0.409 & 0.460 & 0.527 \\
+ranker margin & 0.398 & 0.351 & 0.284 & 0.495 & 0.537 & 0.604 \\
+\midrule
+signed + VLM (9B) & 0.516 & 0.459 & 0.385 & 0.384 & 0.435 & 0.504 \\
+always-on (3 calls) & 0.585 & 0.490 & 0.357 & 0.315 & 0.388 & 0.491 \\
+\bottomrule
+\end{tabular}
