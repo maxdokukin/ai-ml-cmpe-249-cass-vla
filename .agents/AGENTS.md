@@ -1,14 +1,15 @@
 # AGENTS.md
 
-This is **xewe 2.3**, the agentic workspace. Human documentation and the source of every
-global file: https://github.com/maxdokukin/dot_agents
+This is **xewe 2.5**, the agentic workspace. Human documentation and the source of every
+global file: the person's own source repository, `<login>/dot-agents`
+(the public starter is https://github.com/maxdokukin/dot-agents)
 
 Two roots. `./.agents/` is this project's folder; `~/.agents/` is the global install on this
 machine (may be absent, e.g. in a cloud session). Paths below say which one they mean.
 
 | Layer | Contents | Ownership |
 |---|---|---|
-| global | `./.agents/README.md`, `./.agents/AGENTS.md`, `./.agents/RULES.md`; and, only in `~/.agents/`: the global skills (`xewe_handoff`, `xewe_doc`, `xewe_migrate`, `xewe_diagram_builder`, `sample_skill`), `users/<me>/PREFERENCES.md`, `harnesses/` | The three files here are overwritten from the central repo on every session start. Read-only (R-03). |
+| global | `./.agents/README.md`, `./.agents/AGENTS.md`, `./.agents/RULES.md`; and, only in `~/.agents/`: the global skills (`xewe_handoff`, `xewe_doc`, `xewe_dot_agents`, `xewe_migrate`, `xewe_diagram_builder`, `sample_skill`), `users/<me>/PREFERENCES.md`, `harnesses/` | The three files here are overwritten from the central repo on every session start. Read-only (R-03). |
 | project | `./.agents/PREFERENCES.md` (P-xx), `./.agents/skills/*` | Owned by the project, committed with it. |
 | user | `./.agents/users/<me>/handoffs/` | Written only by `xewe_handoff`. Committed with the project. |
 
@@ -38,7 +39,7 @@ corrupting them is not. Write nothing there you would not publish.
 
 ## Never do these without being asked
 
-- Edit a global file. Propose the change for the central repo instead; a local edit is gone
+- Edit a global file. Propose the change for the central repo (the person's own source repository) instead; a local edit is gone
   at the next session start.
 - Name a project skill after a global skill.
 - Touch `users/*/handoffs/` by hand (R-14).
@@ -56,5 +57,6 @@ instruction, if a handoff is written.
 
 `~/.agents/harnesses/<harness>/` holds material specific to one host tool, named after the
 tool's own dotfolder. Claude Code: `harnesses/.claude/` (`setup.sh` links the global skills
-into `~/.claude/skills` and installs the session hook, `sync.sh` is that hook). Harnesses are
+into `~/.claude/skills`, installs the session hook and imports `RULES.md` and your
+`PREFERENCES.md` into `~/.claude/CLAUDE.md`; `sync.sh` is that hook). Harnesses are
 not copied into projects. No harness-specific rules exist yet.

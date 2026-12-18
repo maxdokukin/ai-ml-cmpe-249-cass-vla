@@ -7,7 +7,7 @@ which only feeds the audit file.
 """
 import json, os, re, glob
 
-R = "/home/user/CASS-VLA"
+R = "/home/user/code/maxdokukin/cass-vla"
 T = f"{R}/paper/tables"
 J = lambda p: json.load(open(f"{R}/{p}"))
 G = J("out/v4_eval/final_geom.json")

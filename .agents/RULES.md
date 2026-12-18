@@ -17,9 +17,10 @@ live in `./.agents/PREFERENCES.md`; user preferences (`U-xx`) live in
   which outranks `AGENTS.md`, which outranks any individual skill. A preference never
   overrides a rule.
 - **R-03 The global layer is read-only.** `README.md`, `AGENTS.md` and `RULES.md` in a project
-  are overwritten from the central repository on every session start; the global skills,
+  are overwritten from the central repository (the person's own source repository, `<login>/dot-agents`) on every session start; the global skills,
   `users/*/PREFERENCES.md` and `harnesses/` live only in `~/.agents/`. Never edit any of them
-  in a project or in `~/.agents/`; propose the change for the central repository.
+  in a project or in `~/.agents/`; propose the change for the central repository. On a guest,
+  the manager may edit the user's own preferences in `~/.agents`.
 
 ## 2. Conduct
 
@@ -54,7 +55,14 @@ live in `./.agents/PREFERENCES.md`; user preferences (`U-xx`) live in
   a GitHub MCP tool. Print the commands for the human instead. Reading (fetch, clone, status,
   `gh pr view`) is fine. Only an explicit instruction in the current session lifts this
   (R-02), and even then no commit, pull request or issue carries a `Co-Authored-By` trailer,
-  a "Generated with" line, or any other AI attribution.
+  a "Generated with" line, or any other AI attribution. A machine whose dot-agents setup
+  switched commits on lets its agents commit and push. A commit names the AI only where that
+  setup switched attribution on.
+- **R-15 No subagents without approval.** Do not start a subagent, a background agent or a
+  workflow of agents unless the human asked for it or approved it in the current session.
+  That holds for read-only research and for test runs too. Say what the agent would do and
+  how many you would start, then wait for the answer. A request for a plan, or permission to
+  edit, is not that approval.
 
 ## 3. Documentation
 

@@ -1,9 +1,9 @@
 # SJSU HPC
 
 CASS-VLA runs on the cluster as course work for CMPE 249 (Fall 2026), apart from the master's research in
-`~/sjsu-hpc`. Connecting, the VPN rules and Slurm limits are in `~/sjsu-hpc/.agents/skills/doc/references/`.
+`~/code/maxdokukin/sjsu-hpc`. Connecting, the VPN rules and Slurm limits are in `~/code/maxdokukin/sjsu-hpc/.agents/skills/doc/references/`.
 Resource terms agreed with the `ctxeval` side are in
-`~/sjsu-hpc/communication/resources_sharing/CASS_VLA_RESOURCES_response_2026-11-06-14-28.md`.
+`~/code/maxdokukin/sjsu-hpc/communication/resources_sharing/CASS_VLA_RESOURCES_response_2026-11-06-14-28.md`.
 
 ## Where things are
 
@@ -45,6 +45,6 @@ or `~/sjsu_hpc` on the cluster.
   inside the hpc1-to-g17 ssh string expands on hpc1.
 - `scripts/hpc/vlm.sbatch` runs `scripts/vlm_encode.py` in the ctxeval vLLM image on one A100, with the image and the
   Qwen3.5-9B snapshot bound read-only from `/data/cmpe295-suresh`. Log every GPU job in
-  `~/sjsu-hpc/communication/resources_sharing/CASS_VLA_GPU_JOBS.md`, and keep at most one queued or running.
+  `~/code/maxdokukin/sjsu-hpc/communication/resources_sharing/CASS_VLA_GPU_JOBS.md`, and keep at most one queued or running.
 - Smoke test 107999 (64 frames): embed 6 frames/s, describe and prompt about 20 frames/s, plus about 2 min per
   vLLM start-up.
