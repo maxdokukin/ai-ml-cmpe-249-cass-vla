@@ -1,0 +1,505 @@
+{
+ "procs": 12,
+ "wall_s": 703.4,
+ "decisions": 2400,
+ "retained": 2062,
+ "decisions_per_hour": 12283,
+ "min_available_mb": 5510,
+ "max_rss_mb": 213.3,
+ "git": "34c8fb17f216c476f044ff393f2b8b8f237531d8",
+ "dirty": true,
+ "args": {
+  "out": "out/sweep",
+  "start_seed": 100,
+  "seeds": 300,
+  "chunk": 5,
+  "procs": 12,
+  "family": [
+   "lane_blockage"
+  ],
+  "t_grid": null,
+  "min_free_mb": 800.0
+ },
+ "chunks": [
+  {
+   "family": "lane_blockage",
+   "first": 110,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 108.9,
+   "peak_rss_mb": 209.5
+  },
+  {
+   "family": "lane_blockage",
+   "first": 100,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 110.3,
+   "peak_rss_mb": 209.6
+  },
+  {
+   "family": "lane_blockage",
+   "first": 135,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 110.7,
+   "peak_rss_mb": 209.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 125,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 112.4,
+   "peak_rss_mb": 210.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 115,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 115.7,
+   "peak_rss_mb": 209.1
+  },
+  {
+   "family": "lane_blockage",
+   "first": 105,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 118.9,
+   "peak_rss_mb": 208.9
+  },
+  {
+   "family": "lane_blockage",
+   "first": 120,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 121.2,
+   "peak_rss_mb": 209.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 130,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 121.9,
+   "peak_rss_mb": 209.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 140,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 194.2,
+   "peak_rss_mb": 209.4
+  },
+  {
+   "family": "lane_blockage",
+   "first": 145,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 198.8,
+   "peak_rss_mb": 208.8
+  },
+  {
+   "family": "lane_blockage",
+   "first": 155,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 204.1,
+   "peak_rss_mb": 210.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 150,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 210.4,
+   "peak_rss_mb": 209.5
+  },
+  {
+   "family": "lane_blockage",
+   "first": 170,
+   "decisions": 40,
+   "retained": 33,
+   "wall": 106.4,
+   "peak_rss_mb": 209.6
+  },
+  {
+   "family": "lane_blockage",
+   "first": 175,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 110.2,
+   "peak_rss_mb": 209.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 180,
+   "decisions": 40,
+   "retained": 33,
+   "wall": 108.9,
+   "peak_rss_mb": 209.6
+  },
+  {
+   "family": "lane_blockage",
+   "first": 160,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 122.9,
+   "peak_rss_mb": 209.4
+  },
+  {
+   "family": "lane_blockage",
+   "first": 185,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 113.2,
+   "peak_rss_mb": 213.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 190,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 115.2,
+   "peak_rss_mb": 208.7
+  },
+  {
+   "family": "lane_blockage",
+   "first": 195,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 115.2,
+   "peak_rss_mb": 209.1
+  },
+  {
+   "family": "lane_blockage",
+   "first": 165,
+   "decisions": 40,
+   "retained": 33,
+   "wall": 141.8,
+   "peak_rss_mb": 210.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 210,
+   "decisions": 40,
+   "retained": 33,
+   "wall": 110.7,
+   "peak_rss_mb": 209.4
+  },
+  {
+   "family": "lane_blockage",
+   "first": 230,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 106.4,
+   "peak_rss_mb": 209.4
+  },
+  {
+   "family": "lane_blockage",
+   "first": 220,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 115.9,
+   "peak_rss_mb": 209.5
+  },
+  {
+   "family": "lane_blockage",
+   "first": 225,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 111.6,
+   "peak_rss_mb": 209.4
+  },
+  {
+   "family": "lane_blockage",
+   "first": 235,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 110.1,
+   "peak_rss_mb": 209.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 240,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 110.9,
+   "peak_rss_mb": 209.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 245,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 114.0,
+   "peak_rss_mb": 209.5
+  },
+  {
+   "family": "lane_blockage",
+   "first": 250,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 114.3,
+   "peak_rss_mb": 209.1
+  },
+  {
+   "family": "lane_blockage",
+   "first": 200,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 203.5,
+   "peak_rss_mb": 209.7
+  },
+  {
+   "family": "lane_blockage",
+   "first": 205,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 212.4,
+   "peak_rss_mb": 209.8
+  },
+  {
+   "family": "lane_blockage",
+   "first": 215,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 206.8,
+   "peak_rss_mb": 210.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 260,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 123.6,
+   "peak_rss_mb": 209.5
+  },
+  {
+   "family": "lane_blockage",
+   "first": 265,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 110.7,
+   "peak_rss_mb": 210.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 275,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 115.7,
+   "peak_rss_mb": 208.9
+  },
+  {
+   "family": "lane_blockage",
+   "first": 290,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 107.9,
+   "peak_rss_mb": 209.4
+  },
+  {
+   "family": "lane_blockage",
+   "first": 285,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 117.8,
+   "peak_rss_mb": 210.1
+  },
+  {
+   "family": "lane_blockage",
+   "first": 270,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 128.6,
+   "peak_rss_mb": 208.5
+  },
+  {
+   "family": "lane_blockage",
+   "first": 280,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 121.3,
+   "peak_rss_mb": 210.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 255,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 214.3,
+   "peak_rss_mb": 210.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 295,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 114.6,
+   "peak_rss_mb": 208.5
+  },
+  {
+   "family": "lane_blockage",
+   "first": 310,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 108.5,
+   "peak_rss_mb": 209.1
+  },
+  {
+   "family": "lane_blockage",
+   "first": 305,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 126.7,
+   "peak_rss_mb": 209.7
+  },
+  {
+   "family": "lane_blockage",
+   "first": 320,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 119.6,
+   "peak_rss_mb": 209.6
+  },
+  {
+   "family": "lane_blockage",
+   "first": 325,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 118.9,
+   "peak_rss_mb": 208.8
+  },
+  {
+   "family": "lane_blockage",
+   "first": 335,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 111.8,
+   "peak_rss_mb": 209.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 345,
+   "decisions": 40,
+   "retained": 32,
+   "wall": 110.9,
+   "peak_rss_mb": 209.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 330,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 118.1,
+   "peak_rss_mb": 208.6
+  },
+  {
+   "family": "lane_blockage",
+   "first": 350,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 115.2,
+   "peak_rss_mb": 209.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 300,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 209.9,
+   "peak_rss_mb": 209.6
+  },
+  {
+   "family": "lane_blockage",
+   "first": 315,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 196.6,
+   "peak_rss_mb": 210.1
+  },
+  {
+   "family": "lane_blockage",
+   "first": 360,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 111.5,
+   "peak_rss_mb": 209.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 355,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 181.1,
+   "peak_rss_mb": 210.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 365,
+   "decisions": 40,
+   "retained": 32,
+   "wall": 114.5,
+   "peak_rss_mb": 210.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 340,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 191.7,
+   "peak_rss_mb": 209.8
+  },
+  {
+   "family": "lane_blockage",
+   "first": 370,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 113.6,
+   "peak_rss_mb": 208.6
+  },
+  {
+   "family": "lane_blockage",
+   "first": 375,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 114.6,
+   "peak_rss_mb": 209.7
+  },
+  {
+   "family": "lane_blockage",
+   "first": 380,
+   "decisions": 40,
+   "retained": 35,
+   "wall": 115.9,
+   "peak_rss_mb": 209.6
+  },
+  {
+   "family": "lane_blockage",
+   "first": 395,
+   "decisions": 40,
+   "retained": 33,
+   "wall": 108.8,
+   "peak_rss_mb": 209.1
+  },
+  {
+   "family": "lane_blockage",
+   "first": 385,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 116.5,
+   "peak_rss_mb": 210.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 390,
+   "decisions": 40,
+   "retained": 34,
+   "wall": 118.4,
+   "peak_rss_mb": 209.4
+  }
+ ]
+}

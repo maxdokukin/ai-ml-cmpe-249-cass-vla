@@ -1,0 +1,65 @@
+ambiguous_light          s15  t= 1.5 v= 2.9  c*=keep_fast    safe=SSSSSS         1.7s
+ambiguous_light          s15  t= 2.0 v= 3.9  c*=keep_fast    safe=SSSSSS         1.6s
+ambiguous_light          s15  t= 2.5 v= 4.9  c*=keep_fast    safe=SSSSSS         1.8s
+ambiguous_light          s15  t= 3.0 v= 6.0  c*=change_left  safe=S.SSSS RETAIN  2.0s
+ambiguous_light          s15  t= 3.5 v= 7.0  c*=change_left  safe=S.SSSS RETAIN  2.1s
+ambiguous_light          s15  t= 4.0 v= 8.0  c*=decelerate   safe=..SS.. RETAIN  2.3s
+ambiguous_light          s15  t= 4.5 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  2.4s
+ambiguous_light          s15  t= 5.0 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  2.5s
+ambiguous_light          s15  t= 5.5 v= 8.2  c*=stop         safe=...S.. RETAIN  2.7s
+ambiguous_light          s15  t= 6.0 v= 8.1  c*=stop         safe=...S.. RETAIN  2.8s
+ambiguous_light          s15  t= 6.5 v= 8.1  c*=stop         safe=...S.. RETAIN  3.0s
+ambiguous_light          s15  t= 7.0 v= 8.1  c*=stop         safe=...S.. RETAIN  3.2s
+ambiguous_light          s16  t= 1.5 v= 2.8  c*=keep_fast    safe=SSSSSS         1.6s
+ambiguous_light          s16  t= 2.0 v= 3.8  c*=keep_fast    safe=SSSSSS         1.7s
+ambiguous_light          s16  t= 2.5 v= 4.9  c*=keep_fast    safe=SSSSSS         1.9s
+ambiguous_light          s16  t= 3.0 v= 5.9  c*=keep_fast    safe=SSSSSS         1.9s
+ambiguous_light          s16  t= 3.5 v= 7.0  c*=keep_fast    safe=SSSSSS         2.1s
+ambiguous_light          s16  t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         2.3s
+ambiguous_light          s16  t= 4.5 v= 8.2  c*=keep_fast    safe=SSSSSS         2.5s
+ambiguous_light          s16  t= 5.0 v= 8.3  c*=keep_fast    safe=SSSSSS         3.7s
+ambiguous_light          s16  t= 5.5 v= 8.2  c*=keep_fast    safe=SS.SSS RETAIN  3.0s
+ambiguous_light          s16  t= 6.0 v= 8.2  c*=keep_fast    safe=SS.SSS RETAIN  2.9s
+ambiguous_light          s16  t= 6.5 v= 8.1  c*=keep_fast    safe=SS.SSS RETAIN  3.0s
+ambiguous_light          s16  t= 7.0 v= 8.1  c*=keep_fast    safe=SS.SSS RETAIN  3.2s
+ambiguous_light          s17  t= 1.5 v= 2.8  c*=keep_fast    safe=SSSSSS         1.7s
+ambiguous_light          s17  t= 2.0 v= 3.9  c*=keep_fast    safe=SSSSSS         1.7s
+ambiguous_light          s17  t= 2.5 v= 4.9  c*=keep_fast    safe=SSSSSS         1.8s
+ambiguous_light          s17  t= 3.0 v= 5.9  c*=change_left  safe=S.SSSS RETAIN  1.9s
+ambiguous_light          s17  t= 3.5 v= 7.0  c*=change_left  safe=S.SSSS RETAIN  2.0s
+ambiguous_light          s17  t= 4.0 v= 8.0  c*=decelerate   safe=..SS.. RETAIN  2.2s
+ambiguous_light          s17  t= 4.5 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  2.3s
+ambiguous_light          s17  t= 5.0 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  2.5s
+ambiguous_light          s17  t= 5.5 v= 8.2  c*=stop         safe=...S.. RETAIN  2.6s
+ambiguous_light          s17  t= 6.0 v= 8.2  c*=stop         safe=...S.. RETAIN  2.8s
+ambiguous_light          s17  t= 6.5 v= 8.1  c*=stop         safe=...S.. RETAIN  2.9s
+ambiguous_light          s17  t= 7.0 v= 8.1  c*=stop         safe=...S.. RETAIN  3.1s
+ambiguous_light          s18  t= 1.5 v= 2.8  c*=keep_fast    safe=SSSSSS         2.5s
+ambiguous_light          s18  t= 2.0 v= 3.9  c*=keep_fast    safe=SSSSSS         2.5s
+ambiguous_light          s18  t= 2.5 v= 4.9  c*=keep_fast    safe=SSSSSS         2.7s
+ambiguous_light          s18  t= 3.0 v= 6.0  c*=change_left  safe=S.SSSS RETAIN  2.9s
+ambiguous_light          s18  t= 3.5 v= 7.0  c*=keep_fast    safe=SSSSSS         3.2s
+ambiguous_light          s18  t= 4.0 v= 8.0  c*=keep_fast    safe=.SSS.. RETAIN  3.4s
+ambiguous_light          s18  t= 4.5 v= 8.2  c*=keep_fast    safe=.SSS.. RETAIN  3.6s
+ambiguous_light          s18  t= 5.0 v= 8.2  c*=keep_fast    safe=.SSS.. RETAIN  3.8s
+ambiguous_light          s18  t= 5.5 v= 8.2  c*=stop         safe=...S.. RETAIN  3.9s
+ambiguous_light          s18  t= 6.0 v= 8.1  c*=stop         safe=...S.. RETAIN  4.1s
+ambiguous_light          s18  t= 6.5 v= 8.1  c*=stop         safe=...S.. RETAIN  4.3s
+ambiguous_light          s18  t= 7.0 v= 8.1  c*=stop         safe=...S.. RETAIN  4.4s
+ambiguous_light          s19  t= 1.5 v= 2.8  c*=keep_fast    safe=SSSSSS         1.8s
+ambiguous_light          s19  t= 2.0 v= 3.9  c*=keep_fast    safe=SSSSSS         1.7s
+ambiguous_light          s19  t= 2.5 v= 4.9  c*=keep_fast    safe=SSSSSS         1.8s
+ambiguous_light          s19  t= 3.0 v= 6.0  c*=keep_fast    safe=SSSSSS         1.9s
+ambiguous_light          s19  t= 3.5 v= 7.0  c*=keep_fast    safe=SSSSSS         2.0s
+ambiguous_light          s19  t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         2.2s
+ambiguous_light          s19  t= 4.5 v= 8.2  c*=keep_fast    safe=SSSSSS         2.3s
+ambiguous_light          s19  t= 5.0 v= 8.2  c*=keep_fast    safe=SSSSSS         2.4s
+ambiguous_light          s19  t= 5.5 v= 8.2  c*=keep_fast    safe=SSSSSS         2.6s
+ambiguous_light          s19  t= 6.0 v= 8.1  c*=keep_fast    safe=SSSSSS         2.7s
+ambiguous_light          s19  t= 6.5 v= 8.1  c*=keep_fast    safe=SSSSSS         2.8s
+ambiguous_light          s19  t= 7.0 v= 8.1  c*=keep_fast    safe=SSSSSS         3.0s
+
+family                   decisions retained
+ambiguous_light                 60       30
+
+wrote out/phase2_val/ambiguous_light_15.jsonl

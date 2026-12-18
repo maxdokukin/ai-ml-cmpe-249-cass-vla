@@ -1,0 +1,6 @@
+train: 25036 rows, 0 without flip features
+val: 2222 rows, 0 without flip features
+val   low  n=2222  random 0.3938  uncertainty_margin 0.4179  ego_speed 0.3990  candidate_spread 0.3987  fixed_schedule 0.3936  scene_only 0.4980  candidate_only 0.5087  plandiscrim 0.5166  fair_ceiling 0.5528
+test: 2235 rows, 0 without flip features
+test  low  n=2235  random 0.3575  uncertainty_margin 0.3843  ego_speed 0.3806  candidate_spread 0.3805  fixed_schedule 0.3679  scene_only 0.4566  candidate_only 0.4715  plandiscrim 0.4808  fair_ceiling 0.5127
+{"val": {"H1": true, "H2": true}, "test": {"H1": true, "H2": true}}

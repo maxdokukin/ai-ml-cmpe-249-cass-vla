@@ -1,0 +1,60 @@
+occluded_cross_traffic   s15  t= 3.0 v= 6.0  c*=keep_fast    safe=SSSSSS         7.3s
+occluded_cross_traffic   s15  t= 3.5 v= 7.0  c*=keep_fast    safe=SSSSSS         7.3s
+occluded_cross_traffic   s15  t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         7.7s
+occluded_cross_traffic   s15  t= 4.5 v= 8.2  c*=keep_fast    safe=SSSSSS         8.1s
+occluded_cross_traffic   s15  t= 5.0 v= 8.2  c*=keep_fast    safe=SSSSSS         8.4s
+occluded_cross_traffic   s15  t= 5.5 v= 8.2  c*=keep_fast    safe=SSSSSS         8.8s
+occluded_cross_traffic   s15  t= 6.0 v= 8.1  c*=keep_fast    safe=SSSSSS         9.1s
+occluded_cross_traffic   s15  t= 6.5 v= 8.1  c*=keep_fast    safe=SSSSSS         9.5s
+occluded_cross_traffic   s15  t= 7.0 v= 8.1  c*=keep_fast    safe=SSSSSS         9.8s
+occluded_cross_traffic   s15  t= 7.5 v= 8.1  c*=keep_fast    safe=SSSSSS         10.2s
+occluded_cross_traffic   s15  t= 8.0 v= 8.1  c*=keep_fast    safe=SSSSSS         10.6s
+occluded_cross_traffic   s16  t= 3.0 v= 5.9  c*=keep_fast    safe=SSSSSS         7.2s
+occluded_cross_traffic   s16  t= 3.5 v= 7.0  c*=change_left  safe=S.SSSS RETAIN  7.3s
+occluded_cross_traffic   s16  t= 4.0 v= 8.0  c*=change_right safe=S.SSSS RETAIN  7.7s
+occluded_cross_traffic   s16  t= 4.5 v= 8.2  c*=change_right safe=..SS.S RETAIN  7.9s
+occluded_cross_traffic   s16  t= 5.0 v= 8.3  c*=change_right safe=..SS.S RETAIN  8.2s
+occluded_cross_traffic   s16  t= 5.5 v= 8.2  c*=change_right safe=..SS.S RETAIN  8.5s
+occluded_cross_traffic   s16  t= 6.0 v= 8.2  c*=change_right safe=S.SS.S RETAIN  5.3s
+occluded_cross_traffic   s16  t= 6.5 v= 8.1  c*=change_right safe=S.SS.S RETAIN  4.9s
+occluded_cross_traffic   s16  t= 7.0 v= 8.1  c*=change_right safe=S.SS.S RETAIN  5.3s
+occluded_cross_traffic   s16  t= 7.5 v= 8.1  c*=change_right safe=S.SS.S RETAIN  5.5s
+occluded_cross_traffic   s16  t= 8.0 v= 8.1  c*=change_right safe=S.SS.S RETAIN  5.7s
+occluded_cross_traffic   s17  t= 3.0 v= 5.9  c*=keep_fast    safe=SSSSSS         3.0s
+occluded_cross_traffic   s17  t= 3.5 v= 7.0  c*=keep_fast    safe=SSSSSS         3.0s
+occluded_cross_traffic   s17  t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         3.1s
+occluded_cross_traffic   s17  t= 4.5 v= 8.2  c*=keep_fast    safe=SSSSSS         3.3s
+occluded_cross_traffic   s17  t= 5.0 v= 8.2  c*=keep_fast    safe=SSSSSS         3.4s
+occluded_cross_traffic   s17  t= 5.5 v= 8.2  c*=keep_fast    safe=SSSSSS         3.5s
+occluded_cross_traffic   s17  t= 6.0 v= 8.2  c*=keep_fast    safe=SSSSSS         3.7s
+occluded_cross_traffic   s17  t= 6.5 v= 8.1  c*=keep_fast    safe=SSSSSS         3.8s
+occluded_cross_traffic   s17  t= 7.0 v= 8.1  c*=keep_fast    safe=SSSSSS         4.0s
+occluded_cross_traffic   s17  t= 7.5 v= 8.1  c*=keep_fast    safe=SSSSSS         4.1s
+occluded_cross_traffic   s17  t= 8.0 v= 8.1  c*=keep_fast    safe=SSSSSS         4.3s
+occluded_cross_traffic   s18  t= 3.0 v= 6.0  c*=keep_fast    safe=SSSSSS         3.9s
+occluded_cross_traffic   s18  t= 3.5 v= 7.0  c*=keep_fast    safe=SSSSSS         4.0s
+occluded_cross_traffic   s18  t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         4.2s
+occluded_cross_traffic   s18  t= 4.5 v= 8.2  c*=keep_fast    safe=SSSSSS         4.4s
+occluded_cross_traffic   s18  t= 5.0 v= 8.2  c*=keep_fast    safe=SSSSSS         4.5s
+occluded_cross_traffic   s18  t= 5.5 v= 8.2  c*=keep_fast    safe=SSSSSS         4.8s
+occluded_cross_traffic   s18  t= 6.0 v= 8.1  c*=keep_fast    safe=SSSSSS         4.9s
+occluded_cross_traffic   s18  t= 6.5 v= 8.1  c*=keep_fast    safe=SSSSSS         5.1s
+occluded_cross_traffic   s18  t= 7.0 v= 8.1  c*=keep_fast    safe=SSSSSS         5.2s
+occluded_cross_traffic   s18  t= 7.5 v= 8.1  c*=keep_fast    safe=SSSSSS         5.2s
+occluded_cross_traffic   s18  t= 8.0 v= 8.1  c*=keep_fast    safe=SSSSSS         5.3s
+occluded_cross_traffic   s19  t= 3.0 v= 6.0  c*=change_left  safe=S.SSSS RETAIN  2.8s
+occluded_cross_traffic   s19  t= 3.5 v= 7.0  c*=change_left  safe=S.SSSS RETAIN  2.8s
+occluded_cross_traffic   s19  t= 4.0 v= 8.0  c*=change_right safe=S.SS.S RETAIN  2.9s
+occluded_cross_traffic   s19  t= 4.5 v= 8.2  c*=change_right safe=S.SS.S RETAIN  3.0s
+occluded_cross_traffic   s19  t= 5.0 v= 8.2  c*=change_right safe=S.SS.S RETAIN  3.1s
+occluded_cross_traffic   s19  t= 5.5 v= 8.2  c*=change_right safe=S.SS.S RETAIN  3.3s
+occluded_cross_traffic   s19  t= 6.0 v= 8.1  c*=change_right safe=S.SS.S RETAIN  3.2s
+occluded_cross_traffic   s19  t= 6.5 v= 8.1  c*=change_right safe=S.SS.S RETAIN  3.4s
+occluded_cross_traffic   s19  t= 7.0 v= 8.1  c*=change_right safe=S.SS.S RETAIN  3.6s
+occluded_cross_traffic   s19  t= 7.5 v= 8.1  c*=change_right safe=S.SSSS RETAIN  3.7s
+occluded_cross_traffic   s19  t= 8.0 v= 8.1  c*=change_right safe=S.SSSS RETAIN  3.8s
+
+family                   decisions retained
+occluded_cross_traffic          55       21
+
+wrote out/phase2_val/occluded_cross_traffic_15.jsonl

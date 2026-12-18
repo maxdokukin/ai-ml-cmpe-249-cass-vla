@@ -1,0 +1,118 @@
+{
+ "tau": {
+  "low": 0.3701,
+  "mid": 0.276,
+  "high": 0.12725
+ },
+ "budget": 0.6,
+ "rule": "call the argmax tool if the init-seed-mean predicted gain exceeds tau; tau = max(0, cut giving a 0.6 share of val decisions)",
+ "threshold_split": "out/v2_dataset val.jsonl (held out from training)",
+ "diagnostics": {
+  "low": {
+   "val": {
+    "n": 2222,
+    "quantile_cut": 0.24396,
+    "share_above_0": 0.8209,
+    "call_rate_at_tau": 0.5999
+   },
+   "train_in_sample": {
+    "n": 34718,
+    "quantile_cut": 0.25693,
+    "share_above_0": 0.842,
+    "call_rate_at_tau": 0.6
+   }
+  },
+  "mid": {
+   "val": {
+    "n": 2222,
+    "quantile_cut": 0.15923,
+    "share_above_0": 0.7961,
+    "call_rate_at_tau": 0.5999
+   },
+   "train_in_sample": {
+    "n": 34718,
+    "quantile_cut": 0.17666,
+    "share_above_0": 0.8063,
+    "call_rate_at_tau": 0.6
+   }
+  },
+  "high": {
+   "val": {
+    "n": 2222,
+    "quantile_cut": 0.08928,
+    "share_above_0": 0.7349,
+    "call_rate_at_tau": 0.5999
+   },
+   "train_in_sample": {
+    "n": 34718,
+    "quantile_cut": 0.10648,
+    "share_above_0": 0.7483,
+    "call_rate_at_tau": 0.6
+   }
+  }
+ },
+ "train_dirs": [
+  "v2_dataset",
+  "v2_extra_ds",
+  "v3_extra_ds"
+ ],
+ "train_expgain": [
+  "v2_expgain.jsonl",
+  "v2_extra_expgain.jsonl",
+  "v3_extra_expgain.jsonl"
+ ],
+ "n_train": 34718,
+ "init_seeds": [
+  0,
+  1,
+  2
+ ],
+ "hyper": {
+  "hidden": 32,
+  "steps": 300,
+  "lr": 0.01,
+  "l2": 0.001
+ },
+ "feature_names": [
+  "ego_speed",
+  "n_visible",
+  "n_visible_ped",
+  "nearest_visible",
+  "light_known",
+  "light_green",
+  "light_yellow",
+  "light_red",
+  "has_stop",
+  "stop_dist",
+  "margin",
+  "frac_pred_safe",
+  "top_clearance",
+  "top_ttc",
+  "n_near_threshold",
+  "range_uncertainty_near_top",
+  "endpoint_spread",
+  "progress_spread",
+  "occl_top",
+  "occl_mean",
+  "occl_max",
+  "stop_in_reach_light_unknown",
+  "top_is_change",
+  "top_keep",
+  "top_keep_fast",
+  "top_decelerate",
+  "top_stop",
+  "top_change_left",
+  "top_change_right",
+  "div_time",
+  "div_occl",
+  "div_actor_near",
+  "div_lateral",
+  "div_progress",
+  "runner_safe",
+  "runner_clearance",
+  "runner_ttc",
+  "runner_is_change",
+  "light_splits_top2"
+ ],
+ "git": "ffbcebc09a610bf98afc38ef8c6b5d72f6936d50"
+}

@@ -1,0 +1,829 @@
+{
+ "n_train": 34718,
+ "report_budgets": [
+  0.1,
+  0.2,
+  0.3,
+  0.5
+ ],
+ "results": {
+  "final/high": {
+   "random": {
+    "mean_acc": 0.2719,
+    "mean_unsafe": 0.6216,
+    "by_budget": {
+     "0.1": {
+      "acc": 0.2397,
+      "unsafe": 0.6558,
+      "harm_rate": 0.185,
+      "benefit_captured": 0.064
+     },
+     "0.2": {
+      "acc": 0.2479,
+      "unsafe": 0.6473,
+      "harm_rate": 0.1836,
+      "benefit_captured": 0.1274
+     },
+     "0.3": {
+      "acc": 0.2556,
+      "unsafe": 0.6386,
+      "harm_rate": 0.1849,
+      "benefit_captured": 0.1896
+     },
+     "0.5": {
+      "acc": 0.2717,
+      "unsafe": 0.6219,
+      "harm_rate": 0.1844,
+      "benefit_captured": 0.3154
+     }
+    }
+   },
+   "uncertainty_margin": {
+    "mean_acc": 0.2881,
+    "curve": [
+     0.2311,
+     0.2207,
+     0.2133,
+     0.218,
+     0.2288,
+     0.2401,
+     0.249,
+     0.2554,
+     0.2698,
+     0.2833,
+     0.291,
+     0.3014,
+     0.3118,
+     0.3231,
+     0.33,
+     0.3382,
+     0.3449,
+     0.3482,
+     0.3533,
+     0.3496,
+     0.35
+    ],
+    "mean_unsafe": 0.6038,
+    "unsafe_curve": [
+     0.6651,
+     0.6757,
+     0.6831,
+     0.6818,
+     0.6718,
+     0.6596,
+     0.6516,
+     0.6461,
+     0.6272,
+     0.6094,
+     0.6015,
+     0.5854,
+     0.5713,
+     0.5586,
+     0.5466,
+     0.5356,
+     0.5319,
+     0.5346,
+     0.5315,
+     0.5542,
+     0.5576
+    ],
+    "by_budget": {
+     "0.1": {
+      "acc": 0.2133,
+      "unsafe": 0.6831,
+      "harm_rate": 0.4735,
+      "benefit_captured": 0.0314
+     },
+     "0.2": {
+      "acc": 0.2288,
+      "unsafe": 0.6718,
+      "harm_rate": 0.3231,
+      "benefit_captured": 0.1177
+     },
+     "0.3": {
+      "acc": 0.249,
+      "unsafe": 0.6516,
+      "harm_rate": 0.2631,
+      "benefit_captured": 0.2259
+     },
+     "0.5": {
+      "acc": 0.291,
+      "unsafe": 0.6015,
+      "harm_rate": 0.1954,
+      "benefit_captured": 0.4196
+     }
+    },
+    "by_family": {
+     "ambiguous_light": 0.4006,
+     "lane_blockage": 0.4758,
+     "lead_brake_cutin": 0.1837,
+     "merge_closing_speed": 0.2563,
+     "occluded_cross_traffic": 0.2167,
+     "occluded_pedestrian": 0.3288
+    }
+   },
+   "ego_speed": {
+    "mean_acc": 0.2893,
+    "curve": [
+     0.2311,
+     0.2386,
+     0.2447,
+     0.2543,
+     0.2594,
+     0.2664,
+     0.2696,
+     0.2774,
+     0.278,
+     0.2817,
+     0.287,
+     0.2913,
+     0.2988,
+     0.3076,
+     0.31,
+     0.3139,
+     0.3176,
+     0.3249,
+     0.3294,
+     0.3429,
+     0.35
+    ],
+    "mean_unsafe": 0.6074,
+    "unsafe_curve": [
+     0.6651,
+     0.6574,
+     0.6506,
+     0.6408,
+     0.6343,
+     0.6278,
+     0.6247,
+     0.6174,
+     0.6159,
+     0.6113,
+     0.6078,
+     0.6049,
+     0.597,
+     0.5884,
+     0.5862,
+     0.5833,
+     0.5788,
+     0.5743,
+     0.5711,
+     0.5597,
+     0.5576
+    ],
+    "by_budget": {
+     "0.1": {
+      "acc": 0.2447,
+      "unsafe": 0.6506,
+      "harm_rate": 0.1306,
+      "benefit_captured": 0.076
+     },
+     "0.2": {
+      "acc": 0.2594,
+      "unsafe": 0.6343,
+      "harm_rate": 0.1417,
+      "benefit_captured": 0.147
+     },
+     "0.3": {
+      "acc": 0.2696,
+      "unsafe": 0.6247,
+      "harm_rate": 0.1394,
+      "benefit_captured": 0.2121
+     },
+     "0.5": {
+      "acc": 0.287,
+      "unsafe": 0.6078,
+      "harm_rate": 0.1387,
+      "benefit_captured": 0.3334
+     }
+    },
+    "by_family": {
+     "ambiguous_light": 0.4008,
+     "lane_blockage": 0.4436,
+     "lead_brake_cutin": 0.2159,
+     "merge_closing_speed": 0.2625,
+     "occluded_cross_traffic": 0.2564,
+     "occluded_pedestrian": 0.2572
+    }
+   },
+   "candidate_spread": {
+    "mean_acc": 0.2895,
+    "curve": [
+     0.2311,
+     0.2384,
+     0.2439,
+     0.2541,
+     0.2598,
+     0.2662,
+     0.2696,
+     0.2772,
+     0.2792,
+     0.2833,
+     0.2886,
+     0.2929,
+     0.2988,
+     0.3074,
+     0.3098,
+     0.3137,
+     0.3176,
+     0.3249,
+     0.33,
+     0.3422,
+     0.35
+    ],
+    "mean_unsafe": 0.6073,
+    "unsafe_curve": [
+     0.6651,
+     0.6582,
+     0.6516,
+     0.6406,
+     0.6343,
+     0.6284,
+     0.6241,
+     0.6174,
+     0.6162,
+     0.6096,
+     0.6066,
+     0.6033,
+     0.5974,
+     0.5886,
+     0.5866,
+     0.5835,
+     0.5794,
+     0.5741,
+     0.5707,
+     0.5603,
+     0.5576
+    ],
+    "by_budget": {
+     "0.1": {
+      "acc": 0.2439,
+      "unsafe": 0.6516,
+      "harm_rate": 0.1367,
+      "benefit_captured": 0.0758
+     },
+     "0.2": {
+      "acc": 0.2598,
+      "unsafe": 0.6343,
+      "harm_rate": 0.1386,
+      "benefit_captured": 0.1484
+     },
+     "0.3": {
+      "acc": 0.2696,
+      "unsafe": 0.6241,
+      "harm_rate": 0.1394,
+      "benefit_captured": 0.2116
+     },
+     "0.5": {
+      "acc": 0.2886,
+      "unsafe": 0.6066,
+      "harm_rate": 0.1383,
+      "benefit_captured": 0.3354
+     }
+    },
+    "by_family": {
+     "ambiguous_light": 0.4006,
+     "lane_blockage": 0.4432,
+     "lead_brake_cutin": 0.2169,
+     "merge_closing_speed": 0.2622,
+     "occluded_cross_traffic": 0.2562,
+     "occluded_pedestrian": 0.2573
+    }
+   },
+   "fixed_schedule": {
+    "mean_acc": 0.2834,
+    "curve": [
+     0.2311,
+     0.2311,
+     0.2329,
+     0.2513,
+     0.2464,
+     0.2484,
+     0.2637,
+     0.2658,
+     0.2605,
+     0.2778,
+     0.2855,
+     0.289,
+     0.2986,
+     0.301,
+     0.3019,
+     0.319,
+     0.3127,
+     0.3155,
+     0.3327,
+     0.3357,
+     0.35
+    ],
+    "mean_unsafe": 0.6157,
+    "unsafe_curve": [
+     0.6651,
+     0.6653,
+     0.6627,
+     0.6445,
+     0.6474,
+     0.6508,
+     0.6337,
+     0.6351,
+     0.6341,
+     0.6215,
+     0.6153,
+     0.61,
+     0.5994,
+     0.5964,
+     0.598,
+     0.5839,
+     0.5862,
+     0.587,
+     0.569,
+     0.5662,
+     0.5576
+    ],
+    "by_budget": {
+     "0.1": {
+      "acc": 0.2329,
+      "unsafe": 0.6627,
+      "harm_rate": 0.1184,
+      "benefit_captured": 0.0183
+     },
+     "0.2": {
+      "acc": 0.2464,
+      "unsafe": 0.6474,
+      "harm_rate": 0.1822,
+      "benefit_captured": 0.1044
+     },
+     "0.3": {
+      "acc": 0.2637,
+      "unsafe": 0.6337,
+      "harm_rate": 0.163,
+      "benefit_captured": 0.1939
+     },
+     "0.5": {
+      "acc": 0.2855,
+      "unsafe": 0.6153,
+      "harm_rate": 0.1726,
+      "benefit_captured": 0.3734
+     }
+    },
+    "by_family": {
+     "ambiguous_light": 0.3908,
+     "lane_blockage": 0.4551,
+     "lead_brake_cutin": 0.1966,
+     "merge_closing_speed": 0.2426,
+     "occluded_cross_traffic": 0.2411,
+     "occluded_pedestrian": 0.2938
+    }
+   },
+   "scene_only": {
+    "mean_acc": 0.3376,
+    "curve": [
+     0.2311,
+     0.2518,
+     0.2709,
+     0.2858,
+     0.2972,
+     0.3058,
+     0.317,
+     0.3299,
+     0.3399,
+     0.3486,
+     0.3556,
+     0.3629,
+     0.3701,
+     0.377,
+     0.383,
+     0.3847,
+     0.3846,
+     0.3824,
+     0.3778,
+     0.3683,
+     0.3649
+    ],
+    "mean_unsafe": 0.5557,
+    "unsafe_curve": [
+     0.6651,
+     0.6407,
+     0.6219,
+     0.6087,
+     0.5989,
+     0.591,
+     0.5786,
+     0.5624,
+     0.5518,
+     0.542,
+     0.5344,
+     0.5265,
+     0.5196,
+     0.5128,
+     0.5073,
+     0.5057,
+     0.5095,
+     0.5139,
+     0.5174,
+     0.5291,
+     0.5314
+    ],
+    "by_budget": {
+     "0.1": {
+      "acc": 0.2709,
+      "unsafe": 0.6219,
+      "harm_rate": 0.134,
+      "benefit_captured": 0.1582
+     },
+     "0.2": {
+      "acc": 0.2972,
+      "unsafe": 0.5989,
+      "harm_rate": 0.1559,
+      "benefit_captured": 0.283
+     },
+     "0.3": {
+      "acc": 0.317,
+      "unsafe": 0.5786,
+      "harm_rate": 0.1561,
+      "benefit_captured": 0.3809
+     },
+     "0.5": {
+      "acc": 0.3556,
+      "unsafe": 0.5344,
+      "harm_rate": 0.1426,
+      "benefit_captured": 0.573
+     }
+    },
+    "by_family": {
+     "ambiguous_light": 0.5123,
+     "lane_blockage": 0.5382,
+     "lead_brake_cutin": 0.2268,
+     "merge_closing_speed": 0.2775,
+     "occluded_cross_traffic": 0.2654,
+     "occluded_pedestrian": 0.3547
+    },
+    "by_seed": [
+     0.3376,
+     0.3374,
+     0.3379
+    ]
+   },
+   "candidate_only": {
+    "mean_acc": 0.3541,
+    "curve": [
+     0.2311,
+     0.2524,
+     0.2772,
+     0.2982,
+     0.3172,
+     0.3322,
+     0.3442,
+     0.3546,
+     0.3661,
+     0.3762,
+     0.3848,
+     0.3926,
+     0.3993,
+     0.4039,
+     0.4057,
+     0.4033,
+     0.3994,
+     0.3902,
+     0.3809,
+     0.3699,
+     0.3561
+    ],
+    "mean_unsafe": 0.5447,
+    "unsafe_curve": [
+     0.6651,
+     0.6396,
+     0.6207,
+     0.6024,
+     0.583,
+     0.5692,
+     0.5562,
+     0.5456,
+     0.5336,
+     0.5233,
+     0.5137,
+     0.505,
+     0.497,
+     0.4924,
+     0.4936,
+     0.4997,
+     0.5051,
+     0.5129,
+     0.5196,
+     0.527,
+     0.5354
+    ],
+    "by_budget": {
+     "0.1": {
+      "acc": 0.2772,
+      "unsafe": 0.6207,
+      "harm_rate": 0.1279,
+      "benefit_captured": 0.1679
+     },
+     "0.2": {
+      "acc": 0.3172,
+      "unsafe": 0.583,
+      "harm_rate": 0.0772,
+      "benefit_captured": 0.3241
+     },
+     "0.3": {
+      "acc": 0.3442,
+      "unsafe": 0.5562,
+      "harm_rate": 0.0664,
+      "benefit_captured": 0.4409
+     },
+     "0.5": {
+      "acc": 0.3848,
+      "unsafe": 0.5137,
+      "harm_rate": 0.0786,
+      "benefit_captured": 0.6395
+     }
+    },
+    "by_family": {
+     "ambiguous_light": 0.5385,
+     "lane_blockage": 0.5854,
+     "lead_brake_cutin": 0.223,
+     "merge_closing_speed": 0.2851,
+     "occluded_cross_traffic": 0.2642,
+     "occluded_pedestrian": 0.4027
+    },
+    "by_seed": [
+     0.3541,
+     0.3537,
+     0.3532
+    ]
+   },
+   "plandiscrim": {
+    "mean_acc": 0.3588,
+    "curve": [
+     0.2311,
+     0.2531,
+     0.2799,
+     0.2995,
+     0.3186,
+     0.3344,
+     0.3475,
+     0.3618,
+     0.373,
+     0.3833,
+     0.3935,
+     0.4013,
+     0.4074,
+     0.4113,
+     0.4113,
+     0.4085,
+     0.4031,
+     0.395,
+     0.3864,
+     0.3738,
+     0.3613
+    ],
+    "mean_unsafe": 0.5395,
+    "unsafe_curve": [
+     0.6651,
+     0.6389,
+     0.619,
+     0.5996,
+     0.5811,
+     0.5658,
+     0.5512,
+     0.5367,
+     0.5251,
+     0.5137,
+     0.503,
+     0.4947,
+     0.4888,
+     0.4866,
+     0.4904,
+     0.496,
+     0.5016,
+     0.5072,
+     0.5121,
+     0.5224,
+     0.5309
+    ],
+    "by_budget": {
+     "0.1": {
+      "acc": 0.2799,
+      "unsafe": 0.619,
+      "harm_rate": 0.1149,
+      "benefit_captured": 0.1801
+     },
+     "0.2": {
+      "acc": 0.3186,
+      "unsafe": 0.5811,
+      "harm_rate": 0.0727,
+      "benefit_captured": 0.3294
+     },
+     "0.3": {
+      "acc": 0.3475,
+      "unsafe": 0.5512,
+      "harm_rate": 0.058,
+      "benefit_captured": 0.4539
+     },
+     "0.5": {
+      "acc": 0.3935,
+      "unsafe": 0.503,
+      "harm_rate": 0.0658,
+      "benefit_captured": 0.6546
+     }
+    },
+    "by_family": {
+     "ambiguous_light": 0.533,
+     "lane_blockage": 0.5903,
+     "lead_brake_cutin": 0.2322,
+     "merge_closing_speed": 0.297,
+     "occluded_cross_traffic": 0.271,
+     "occluded_pedestrian": 0.3963
+    },
+    "by_seed": [
+     0.3588,
+     0.3585,
+     0.3595
+    ]
+   },
+   "plandiscrim_flip": {
+    "mean_acc": 0.3599,
+    "curve": [
+     0.2311,
+     0.2543,
+     0.2801,
+     0.3006,
+     0.3195,
+     0.334,
+     0.3474,
+     0.36,
+     0.3745,
+     0.3867,
+     0.397,
+     0.4055,
+     0.4108,
+     0.4119,
+     0.4114,
+     0.4102,
+     0.4066,
+     0.398,
+     0.3888,
+     0.3723,
+     0.3574
+    ],
+    "mean_unsafe": 0.5385,
+    "unsafe_curve": [
+     0.6651,
+     0.6379,
+     0.6191,
+     0.5981,
+     0.5805,
+     0.5653,
+     0.5511,
+     0.5387,
+     0.5249,
+     0.5117,
+     0.5017,
+     0.4916,
+     0.4864,
+     0.4876,
+     0.4913,
+     0.4947,
+     0.4968,
+     0.5031,
+     0.5084,
+     0.5216,
+     0.5319
+    ],
+    "by_budget": {
+     "0.1": {
+      "acc": 0.2801,
+      "unsafe": 0.6191,
+      "harm_rate": 0.1116,
+      "benefit_captured": 0.181
+     },
+     "0.2": {
+      "acc": 0.3195,
+      "unsafe": 0.5805,
+      "harm_rate": 0.0758,
+      "benefit_captured": 0.3321
+     },
+     "0.3": {
+      "acc": 0.3474,
+      "unsafe": 0.5511,
+      "harm_rate": 0.0607,
+      "benefit_captured": 0.4585
+     },
+     "0.5": {
+      "acc": 0.397,
+      "unsafe": 0.5017,
+      "harm_rate": 0.0589,
+      "benefit_captured": 0.6658
+     }
+    },
+    "by_family": {
+     "ambiguous_light": 0.5337,
+     "lane_blockage": 0.5979,
+     "lead_brake_cutin": 0.2324,
+     "merge_closing_speed": 0.2967,
+     "occluded_cross_traffic": 0.2722,
+     "occluded_pedestrian": 0.3949
+    },
+    "by_seed": [
+     0.3599,
+     0.3596,
+     0.3604
+    ]
+   },
+   "knowno": {
+    "0.05": {
+     "threshold": Infinity,
+     "call_rate": 1.0,
+     "acc": 0.35,
+     "plandiscrim_at_nearest_budget": 0.3613,
+     "nearest_budget": 1.0
+    },
+    "0.1": {
+     "threshold": 7.0872,
+     "call_rate": 0.9982,
+     "acc": 0.3504,
+     "plandiscrim_at_nearest_budget": 0.3613,
+     "nearest_budget": 1.0
+    },
+    "0.2": {
+     "threshold": 6.9229,
+     "call_rate": 0.9976,
+     "acc": 0.3504,
+     "plandiscrim_at_nearest_budget": 0.3613,
+     "nearest_budget": 1.0
+    }
+   },
+   "fair_ceiling": {
+    "mean_acc": 0.3867,
+    "mean_unsafe": 0.5247
+   },
+   "always_on": {
+    "acc": 0.3586,
+    "unsafe": 0.4936
+   },
+   "h3_always_on": {
+    "scene_only": {
+     "reached": true,
+     "budget": 0.55,
+     "acc": 0.3629,
+     "unsafe": 0.5265,
+     "always_on_unsafe": 0.4936
+    },
+    "candidate_only": {
+     "reached": true,
+     "budget": 0.4,
+     "acc": 0.3661,
+     "unsafe": 0.5336,
+     "always_on_unsafe": 0.4936
+    },
+    "plandiscrim": {
+     "reached": true,
+     "budget": 0.35,
+     "acc": 0.3618,
+     "unsafe": 0.5367,
+     "always_on_unsafe": 0.4936
+    },
+    "plandiscrim_flip": {
+     "reached": true,
+     "budget": 0.35,
+     "acc": 0.36,
+     "unsafe": 0.5387,
+     "always_on_unsafe": 0.4936
+    }
+   },
+   "comparisons": {
+    "plandiscrim_vs_uncertainty_margin": {
+     "mean_diff": 0.0707,
+     "ci95_by_seed": [
+      0.0615,
+      0.0789
+     ],
+     "ci_lower_above_0": true
+    },
+    "plandiscrim_vs_scene_only": {
+     "mean_diff": 0.0212,
+     "ci95_by_seed": [
+      0.0173,
+      0.025
+     ],
+     "ci_lower_above_0": true
+    },
+    "plandiscrim_flip_vs_plandiscrim": {
+     "mean_diff": 0.0011,
+     "ci95_by_seed": [
+      -0.0002,
+      0.0024
+     ],
+     "ci_lower_above_0": false
+    }
+   }
+  }
+ },
+ "hypotheses": {
+  "final": {
+   "H1": true,
+   "H2": true,
+   "S1": false
+  }
+ }
+}

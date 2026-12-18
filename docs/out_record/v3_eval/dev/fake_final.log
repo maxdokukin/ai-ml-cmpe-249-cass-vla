@@ -1,0 +1,6 @@
+train: 25036 rows, 0 without flip features
+final: 2235 rows, 0 without flip features
+final low  n=2235  random 0.3575  uncertainty_margin 0.3843  ego_speed 0.3806  candidate_spread 0.3805  fixed_schedule 0.3679  scene_only 0.4566  candidate_only 0.4715  plandiscrim 0.4808  fair_ceiling 0.5127
+final mid  n=2235  random 0.2996  uncertainty_margin 0.3263  ego_speed 0.3210  candidate_spread 0.3211  fixed_schedule 0.3128  scene_only 0.3775  candidate_only 0.4030  plandiscrim 0.4073  fair_ceiling 0.4412
+final high n=2235  random 0.2489  uncertainty_margin 0.2561  ego_speed 0.2637  candidate_spread 0.2636  fixed_schedule 0.2568  scene_only 0.3089  candidate_only 0.3275  plandiscrim 0.3325  fair_ceiling 0.3647
+{"final": {"H1": true, "H2": true}}

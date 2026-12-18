@@ -1,0 +1,7 @@
+val  low  n=2222  geometry 0.5166  scene_only 0.4980  vlm_only 0.4801  geometry_vlm 0.5180  fair_ceiling 0.5528
+val  mid  n=2222  geometry 0.4543  scene_only 0.4344  vlm_only 0.4124  geometry_vlm 0.4552  fair_ceiling 0.4930
+val  high n=2222  geometry 0.3683  scene_only 0.3433  vlm_only 0.3320  geometry_vlm 0.3691  fair_ceiling 0.3975
+test low  n=2235  geometry 0.4808  scene_only 0.4566  vlm_only 0.4359  geometry_vlm 0.4801  fair_ceiling 0.5127
+test mid  n=2235  geometry 0.4073  scene_only 0.3775  vlm_only 0.3592  geometry_vlm 0.4083  fair_ceiling 0.4412
+test high n=2235  geometry 0.3325  scene_only 0.3089  vlm_only 0.2942  geometry_vlm 0.3372  fair_ceiling 0.3647
+geometry+VLM beats geometry in 5 of 6 cells; rule met: False

@@ -1,0 +1,35 @@
+lead_brake_cutin         s17  t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         3.4s
+lead_brake_cutin         s17  t= 4.5 v= 8.2  c*=keep_fast    safe=SSSSSS         3.2s
+lead_brake_cutin         s17  t= 5.0 v= 8.2  c*=keep_fast    safe=SSSSSS         3.4s
+lead_brake_cutin         s17  t= 5.5 v= 8.2  c*=keep_fast    safe=SSSSSS         3.5s
+lead_brake_cutin         s17  t= 6.0 v= 8.2  c*=keep_fast    safe=SSSSSS         3.6s
+lead_brake_cutin         s17  t= 6.5 v= 8.1  c*=keep_fast    safe=SSSSSS         3.7s
+lead_brake_cutin         s17  t= 7.0 v= 8.1  c*=keep_fast    safe=SSSSSS         3.9s
+lead_brake_cutin         s17  t= 7.5 v= 8.1  c*=keep_fast    safe=SSSSSS         4.0s
+lead_brake_cutin         s17  t= 8.0 v= 8.1  c*=keep_fast    safe=SSSSSS         4.2s
+lead_brake_cutin         s17  t= 8.5 v= 8.1  c*=keep_fast    safe=SSSSSS         4.3s
+lead_brake_cutin         s17  t= 9.0 v= 8.1  c*=keep_fast    safe=SSSSSS         4.4s
+lead_brake_cutin         s17  t= 9.5 v= 8.0  c*=keep_fast    safe=SSSSSS         4.5s
+lead_brake_cutin         s17  t=10.0 v= 8.0  c*=keep_fast    safe=SSSSSS         4.6s
+lead_brake_cutin         s17  t=10.5 v= 8.0  c*=keep_fast    safe=SSSSSS         4.7s
+lead_brake_cutin         s17  t=11.0 v= 8.0  c*=keep_fast    safe=SSSSSS         4.8s
+lead_brake_cutin         s17  t=11.5 v= 8.0  c*=keep_fast    safe=SSSSSS         5.0s
+lead_brake_cutin         s17  t=12.0 v= 8.0  c*=keep_fast    safe=SSSSSS         5.0s
+lead_brake_cutin         s17  t=12.5 v= 8.0  c*=keep_fast    safe=SSSSSS         5.2s
+lead_brake_cutin         s17  t=13.0 v= 8.0  c*=keep_fast    safe=SSSSSS         5.4s
+lead_brake_cutin         s17  t=13.5 v= 8.0  c*=keep_fast    safe=SSSSSS         5.5s
+lead_brake_cutin         s17  t=14.0 v= 8.0  c*=keep_fast    safe=SSSSSS         5.6s
+lead_brake_cutin         s17  t=14.5 v= 8.0  c*=keep_fast    safe=SSSSSS         5.7s
+lead_brake_cutin         s17  t=15.0 v= 8.0  c*=keep_fast    safe=SSSSSS         5.9s
+lead_brake_cutin         s17  t=15.5 v= 8.0  c*=keep_fast    safe=SSSSSS         6.0s
+lead_brake_cutin         s17  t=16.0 v= 8.0  c*=keep_fast    safe=SSSSSS         6.1s
+lead_brake_cutin         s17  t=16.5 v= 8.0  c*=keep_fast    safe=SSSSSS         6.2s
+lead_brake_cutin         s17  t=17.0 v= 8.0  c*=change_right safe=SSSSSS         6.2s
+lead_brake_cutin         s17  t=17.5 v= 8.0  c*=keep_fast    safe=SSSSSS         6.3s
+lead_brake_cutin         s17  t=18.0 v= 8.0  c*=keep_fast    safe=SSSSSS         6.3s
+lead_brake_cutin         s17  t=18.5 v= 8.0  c*=change_left  safe=SSSSSS         6.2s
+
+family                   decisions retained
+lead_brake_cutin                30        0
+
+wrote out/phase2_val/lead_brake_cutin_17.jsonl

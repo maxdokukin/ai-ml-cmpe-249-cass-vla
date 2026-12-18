@@ -1,0 +1,153 @@
+{
+ "label": "exploratory, on the second final (seeds 1060-1159, seen); not pre-registered",
+ "n_train": 34718,
+ "controls_follow": "scripts/eval_vlm.py: train and test blocks changed separately, rng=default_rng(len(rows))",
+ "results": {
+  "final/low": {
+   "signed": {
+    "mean_acc": 0.5001
+   },
+   "real": {
+    "mean_acc": 0.5163,
+    "diff_vs_signed": 0.0163,
+    "ci95": [
+     0.0129,
+     0.0196
+    ]
+   },
+   "shuffle": {
+    "mean_acc": 0.5029,
+    "diff_vs_signed": 0.0028,
+    "ci95": [
+     -0.0002,
+     0.0056
+    ]
+   },
+   "shuffle_family": {
+    "mean_acc": 0.5073,
+    "diff_vs_signed": 0.0073,
+    "ci95": [
+     0.0042,
+     0.0101
+    ]
+   },
+   "family": {
+    "mean_acc": 0.5088,
+    "diff_vs_signed": 0.0087,
+    "ci95": [
+     0.0063,
+     0.0112
+    ]
+   }
+  },
+  "final/mid": {
+   "signed": {
+    "mean_acc": 0.4473
+   },
+   "real": {
+    "mean_acc": 0.4589,
+    "diff_vs_signed": 0.0115,
+    "ci95": [
+     0.0084,
+     0.0149
+    ]
+   },
+   "shuffle": {
+    "mean_acc": 0.4477,
+    "diff_vs_signed": 0.0004,
+    "ci95": [
+     -0.0019,
+     0.0027
+    ]
+   },
+   "shuffle_family": {
+    "mean_acc": 0.4516,
+    "diff_vs_signed": 0.0042,
+    "ci95": [
+     0.0016,
+     0.0069
+    ]
+   },
+   "family": {
+    "mean_acc": 0.4527,
+    "diff_vs_signed": 0.0053,
+    "ci95": [
+     0.0025,
+     0.0079
+    ]
+   }
+  },
+  "final/high": {
+   "signed": {
+    "mean_acc": 0.3752
+   },
+   "real": {
+    "mean_acc": 0.3851,
+    "diff_vs_signed": 0.0099,
+    "ci95": [
+     0.0073,
+     0.0126
+    ]
+   },
+   "shuffle": {
+    "mean_acc": 0.3751,
+    "diff_vs_signed": -0.0001,
+    "ci95": [
+     -0.0016,
+     0.0013
+    ]
+   },
+   "shuffle_family": {
+    "mean_acc": 0.3789,
+    "diff_vs_signed": 0.0037,
+    "ci95": [
+     0.0015,
+     0.0059
+    ]
+   },
+   "family": {
+    "mean_acc": 0.3809,
+    "diff_vs_signed": 0.0057,
+    "ci95": [
+     0.0035,
+     0.0079
+    ]
+   }
+  }
+ },
+ "reproduction": {
+  "low": {
+   "signed": [
+    0.5001,
+    0.5001
+   ],
+   "real": [
+    0.5163,
+    0.5163
+   ],
+   "ok": true
+  },
+  "mid": {
+   "signed": [
+    0.4473,
+    0.4473
+   ],
+   "real": [
+    0.4589,
+    0.4589
+   ],
+   "ok": true
+  },
+  "high": {
+   "signed": [
+    0.3752,
+    0.3752
+   ],
+   "real": [
+    0.3851,
+    0.3851
+   ],
+   "ok": true
+  }
+ }
+}

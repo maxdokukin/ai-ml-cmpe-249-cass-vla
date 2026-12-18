@@ -1,0 +1,31 @@
+Counter({'OK': 496, 'NO_ARXIV': 119, 'MISMATCH': 30})
+MISMATCH 2507.20879 | DriveAgent-R1 (anchor; v3 details) | DriveAgent-R1: Advancing VLM-based Autonomous Driving with Active Perc
+MISMATCH 2512.24426 | Counterfactual VLA / ELF-VLA (anchors, metadata only) | Counterfactual VLA: Self-Reflective Vision-Language-Action Model with 
+MISMATCH 2503.08162 | FASIONAD++ (Fast-Slow fusion with uncertainty-triggered slow system) | FASIONAD++ : Integrating High-Level Instruction and Information Bottle
+MISMATCH 2507.23318 | FastDriveVLA, SToRM, MVPruner (token pruning for driving VLMs) | FastDriveVLA: Efficient End-to-End Driving via Plug-and-Play Reconstru
+MISMATCH 2605.29438 | ElegantVLA, A1, Think Less Act Early (adaptive computation in VLAs) | ElegantVLA: Learning When to Think for Efficient Vision-Language-Actio
+MISMATCH 2603.14523 | VLA-Thinker / SCALE / UPS-type uncertainty-triggered looking in roboti | VLA-Thinker: Boosting Vision-Language-Action Models through Thinking-w
+MISMATCH 2605.18603 | AdaTurn / WATCH / Starve to Perceive / ACTIVE-o3 / CropVLM (budgeted a | Starve to Perceive: Taming Lazy Perception in VLMs with Constrained Vi
+MISMATCH 1909.08792 | Context-Aware Conformal Prediction for VLM-Based Driving Scene QA (CA- | Agent Prioritization for Autonomous Navigation
+MISMATCH 2604.27366 | Judge, Then Drive (anchor, extra detail only) | Judge, Then Drive: A Critic-Centric Vision Language Action Framework f
+MISMATCH 2512.24426 | Counterfactual VLA (anchor, id resolved) | Counterfactual VLA: Self-Reflective Vision-Language-Action Model with 
+MISMATCH 2501.04003 | Are VLMs Ready for Autonomous Driving? (DriveBench) | Are VLMs Ready for Autonomous Driving? An Empirical Study from the Rel
+MISMATCH 2608.22975 | Budget-Constrained Embodied Perception (ASP) | Budget-Constrained Embodied Perception: Four Resource Walls and a Pre-
+MISMATCH 2509.15968 | CoReVLA / DriveFine / DriveVLA-M0 / HERMES | CoReVLA: A Dual-Stage End-to-End Autonomous Driving Framework for Long
+MISMATCH 2609.15322 | Planning in the Backbone: DiffAdapterVLA | Planning in the Backbone: DiffAdapterVLA for Native Continuous Traject
+MISMATCH 2410.22313 | Anchors fetched (older, not in known_papers.txt) | Senna: Bridging Large Vision-Language Models and End-to-End Autonomous
+MISMATCH 2606.06219 | CLEAR (arXiv v1 title; v2 retitled Vault): Cognition and Latent Evalua | Vault: One-Step Latent Generation with Positive-Anchored Rewards for A
+MISMATCH 2606.21399 | Calibration Is Not Control (arXiv:2606.21399; full html read) | Calibration Is Not Control: Intervention Value for LLM-Agent Oversight
+MISMATCH 2609.30818 | Planner-Breaker, CornerBench, Bench2Drive-Plan, RegAD, HazardArena (ch | Evaluation Is All You Need for Multi-Modal Autonomous Driving
+MISMATCH 2608.08907 | ToolVision (arXiv:2608.08907; cs.CV; Aug 2026; code: promised, "We wil | ToolVision: Learning When and How to Use Visual Tools with Capability-
+MISMATCH 2611.04943 | OPO, Observation Policy Optimization (arXiv:2611.04943; cs.CV; 03 Nov  | Learning Where to Look: Observation Policy Optimization for Thinking w
+MISMATCH 2609.24290 | When and How Should an Agent Clarify? CIGAsk | When and How Should an Agent Clarify? CIGAsk: Teaching LLMs to Clarify
+MISMATCH 2610.28184 | Perceives but Doesn't Brake (arXiv:2610.28184), full text read | Perceives but Doesn't Brake: A Perception-Action Binding Gap in Reason
+MISMATCH 2610.23262 | Expand-and-Prune (arXiv:2610.23262), full text read (main text; append | Expand-and-Prune: Test-Time Candidate-Space Adaptation for End-to-End 
+MISMATCH 2610.21434 | Policy-Aligned Predictive Verification, PAV (arXiv:2610.21434), full t | Policy-Aligned Predictive Verification for Adaptive VLA Action-Chunk E
+MISMATCH 2406.18665 | LLM routing and cascade references cited by Calibrate-Then-Delegate (R | RouteLLM: Learning to Route LLMs with Preference Data
+MISMATCH 2507.20879 | Baseline recipe for our MetaDrive setup: "BoE-EVSI plug-in selector" | DriveAgent-R1: Advancing VLM-based Autonomous Driving with Active Perc
+MISMATCH 2307.01928 | Baseline recipe: what a faithful trigger in MetaDrive needs | Robots That Ask For Help: Uncertainty Alignment for Large Language Mod
+MISMATCH 2602.22474 | Baseline recipe: KnowNo trigger over our K candidates | When to Act, Ask, or Learn: Uncertainty-Aware Policy Steering
+MISMATCH 2605.30660 | Baseline recipe (mapping to our K candidates and tools) | BOKBO (Best of K Bad Options): Calibrated Abstention for VLA Policies
+MISMATCH 2609.35910 | Lead 5. Was there an arXiv version of the OpenReview-only competitors? | The Decision Value of Perception Compute

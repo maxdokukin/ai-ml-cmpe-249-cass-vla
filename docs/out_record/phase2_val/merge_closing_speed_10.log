@@ -1,0 +1,54 @@
+merge_closing_speed      s10  t= 2.5 v= 4.9  c*=change_left  safe=S.SSSS RETAIN  4.2s
+merge_closing_speed      s10  t= 3.0 v= 6.0  c*=change_left  safe=S.SSSS RETAIN  4.0s
+merge_closing_speed      s10  t= 3.5 v= 7.0  c*=decelerate   safe=..SS.. RETAIN  4.0s
+merge_closing_speed      s10  t= 4.0 v= 8.0  c*=decelerate   safe=..SS.. RETAIN  4.0s
+merge_closing_speed      s10  t= 4.5 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  4.1s
+merge_closing_speed      s10  t= 5.0 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  4.2s
+merge_closing_speed      s10  t= 5.5 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  4.3s
+merge_closing_speed      s10  t= 6.0 v= 8.1  c*=decelerate   safe=..SS.. RETAIN  2.8s
+merge_closing_speed      s10  t= 6.5 v= 8.1  c*=stop         safe=...S.. RETAIN  1.9s
+merge_closing_speed      s10  t= 7.0 v= 8.1  c*=stop         safe=...S.. RETAIN  1.8s
+merge_closing_speed      s11  t= 2.5 v= 4.9  c*=change_left  safe=S.SSSS RETAIN  2.2s
+merge_closing_speed      s11  t= 3.0 v= 6.0  c*=decelerate   safe=..SS.. RETAIN  2.1s
+merge_closing_speed      s11  t= 3.5 v= 7.0  c*=decelerate   safe=..SS.. RETAIN  2.1s
+merge_closing_speed      s11  t= 4.0 v= 8.0  c*=decelerate   safe=..SS.. RETAIN  2.1s
+merge_closing_speed      s11  t= 4.5 v= 8.2  c*=stop         safe=...S.. RETAIN  2.1s
+merge_closing_speed      s11  t= 5.0 v= 8.2  c*=stop         safe=...S.. RETAIN  1.7s
+merge_closing_speed      s11  t= 5.5 v= 8.2  c*=stop         safe=...S.. RETAIN  1.6s
+merge_closing_speed      s11  t= 6.0 v= 8.1  c*=keep_fast    safe=......         1.3s
+merge_closing_speed      s11  t= 6.5  skipped (prefix ended episode: crash_vehicle); later decisions for this seed skipped too
+merge_closing_speed      s12  t= 2.5 v= 4.9  c*=change_left  safe=S.SSSS RETAIN  2.3s
+merge_closing_speed      s12  t= 3.0 v= 5.9  c*=change_left  safe=S.SSSS RETAIN  2.2s
+merge_closing_speed      s12  t= 3.5 v= 7.0  c*=decelerate   safe=..SS.. RETAIN  2.2s
+merge_closing_speed      s12  t= 4.0 v= 8.0  c*=decelerate   safe=..SS.. RETAIN  2.2s
+merge_closing_speed      s12  t= 4.5 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  2.2s
+merge_closing_speed      s12  t= 5.0 v= 8.3  c*=decelerate   safe=..SS.. RETAIN  2.3s
+merge_closing_speed      s12  t= 5.5 v= 8.2  c*=stop         safe=...S.. RETAIN  2.3s
+merge_closing_speed      s12  t= 6.0 v= 8.2  c*=stop         safe=...S.. RETAIN  1.8s
+merge_closing_speed      s12  t= 6.5 v= 8.2  c*=stop         safe=......         1.7s
+merge_closing_speed      s12  t= 7.0 v= 8.1  c*=stop         safe=......         1.4s
+merge_closing_speed      s13  t= 2.5 v= 4.9  c*=change_left  safe=S.SSSS RETAIN  2.2s
+merge_closing_speed      s13  t= 3.0 v= 5.9  c*=change_left  safe=S.SSSS RETAIN  2.2s
+merge_closing_speed      s13  t= 3.5 v= 7.0  c*=change_left  safe=..SSSS RETAIN  2.2s
+merge_closing_speed      s13  t= 4.0 v= 8.0  c*=decelerate   safe=..SS.. RETAIN  2.2s
+merge_closing_speed      s13  t= 4.5 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  2.3s
+merge_closing_speed      s13  t= 5.0 v= 8.3  c*=decelerate   safe=..SS.. RETAIN  2.3s
+merge_closing_speed      s13  t= 5.5 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  2.4s
+merge_closing_speed      s13  t= 6.0 v= 8.2  c*=decelerate   safe=..SS.. RETAIN  2.4s
+merge_closing_speed      s13  t= 6.5 v= 8.2  c*=stop         safe=...S.. RETAIN  2.4s
+merge_closing_speed      s13  t= 7.0 v= 8.1  c*=stop         safe=...S.. RETAIN  1.9s
+merge_closing_speed      s14  t= 2.5 v= 4.9  c*=change_left  safe=S.SSSS RETAIN  2.2s
+merge_closing_speed      s14  t= 3.0 v= 6.0  c*=decelerate   safe=..SS.. RETAIN  2.1s
+merge_closing_speed      s14  t= 3.5 v= 7.0  c*=decelerate   safe=..SS.. RETAIN  2.1s
+merge_closing_speed      s14  t= 4.0 v= 8.0  c*=decelerate   safe=..SS.. RETAIN  2.1s
+merge_closing_speed      s14  t= 4.5 v= 8.2  c*=stop         safe=...S.. RETAIN  2.1s
+merge_closing_speed      s14  t= 5.0 v= 8.2  c*=stop         safe=...S.. RETAIN  1.6s
+merge_closing_speed      s14  t= 5.5 v= 8.2  c*=stop         safe=......         1.6s
+merge_closing_speed      s14  t= 6.0 v= 8.1  c*=stop         safe=......         1.2s
+merge_closing_speed      s14  t= 6.5 v= 8.1  c*=keep         safe=......         1.3s
+merge_closing_speed      s14  t= 7.0 v= 8.1  c*=keep         safe=......         1.4s
+
+family                   decisions retained
+merge_closing_speed             48       41
+
+wrote out/phase2_val/merge_closing_speed_10.jsonl

@@ -1,0 +1,15 @@
+selector sha256 1b8908e42df8f3b38631ed4c33fa3f02405a7a4822349cbe38096540d988cae8 tau {'low': 0.24396, 'mid': 0.15923, 'high': 0.08928}
+12 chunks, 4 processes
+[1/12] occluded_pedestrian s128 episodes=3 59.7s rss=200.0MB free=6286MB t=61s
+[2/12] occluded_pedestrian s101 episodes=3 60.0s rss=200.0MB free=6286MB t=61s
+[3/12] occluded_cross_traffic s128 episodes=3 108.9s rss=222.6MB free=6239MB t=110s
+[4/12] ambiguous_light s101 episodes=3 85.6s rss=228.3MB free=6235MB t=148s
+[5/12] occluded_cross_traffic s101 episodes=3 149.7s rss=225.3MB free=6235MB t=151s
+[6/12] ambiguous_light s128 episodes=3 132.9s rss=229.2MB free=6235MB t=196s
+[7/12] lead_brake_cutin s101 episodes=3 90.6s rss=199.7MB free=6235MB t=203s
+[8/12] lead_brake_cutin s128 episodes=3 61.7s rss=200.1MB free=6235MB t=211s
+[9/12] lane_blockage s101 episodes=3 98.4s rss=199.9MB free=6235MB t=251s
+[10/12] merge_closing_speed s101 episodes=3 74.2s rss=199.9MB free=6235MB t=278s
+[11/12] merge_closing_speed s128 episodes=3 74.6s rss=199.8MB free=6235MB t=288s
+[12/12] lane_blockage s128 episodes=3 92.2s rss=200.0MB free=6235MB t=289s
+{'procs': 4, 'wall_s': 289.4, 'episodes': 36, 'min_available_mb': 6235, 'max_rss_mb': 229.2}

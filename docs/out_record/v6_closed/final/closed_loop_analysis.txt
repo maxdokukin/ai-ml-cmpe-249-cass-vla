@@ -1,0 +1,25 @@
+| Hypothesis | Rule | low | mid | high | Result |
+|---|---|---|---|---|---|
+| L1 | upper 95% bound of collision diff signed - always_on < +0.02, all levels | +0.0725 [+0.0583, +0.0867] FAIL | +0.0817 [+0.0658, +0.0975] FAIL | +0.0483 [+0.0308, +0.0667] FAIL | FAIL |
+| L2 | upper 95% bound of collision diff signed - none < 0, all levels | -0.2367 [-0.2608, -0.2133] ok | -0.2008 [-0.2242, -0.1775] ok | -0.1800 [-0.2050, -0.1558] ok | PASS |
+| L3 | pooled signed calls/decision in [0.55, 0.65], all levels | 0.592 ok | 0.609 ok | 0.619 ok | PASS |
+| L4 | upper 95% bound of any_event diff signed - always_on < +0.02, all levels | +0.0767 [+0.0600, +0.0933] FAIL | +0.0875 [+0.0708, +0.1042] FAIL | +0.0558 [+0.0375, +0.0742] FAIL | FAIL |
+| L5 | lower 95% bound of odometer_m diff signed - always_on > -2.5, all levels | -1.5736 [-2.5229, -0.6496] FAIL | -1.0712 [-2.1457, -0.0093] ok | +0.7016 [-0.4229, +1.8659] ok | FAIL |
+
+Descriptive (difference, 95% CI):
+
+| | low | mid | high |
+|---|---|---|---|
+| D2 always_on - none, collision | -0.3092 [-0.3308, -0.2875] | -0.2825 [-0.3050, -0.2608] | -0.2283 [-0.2525, -0.2042] |
+| D1 ambiguous_light, signed - always_on, collision | +0.0000 [+0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] | +0.0200 [+0.0000, +0.0450] |
+| D1 lane_blockage, signed - always_on, collision | +0.0000 [+0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] | +0.0000 [-0.0150, +0.0150] |
+| D1 lead_brake_cutin, signed - always_on, collision | +0.3950 [+0.3200, +0.4750] | +0.3850 [+0.3000, +0.4700] | +0.1550 [+0.0700, +0.2400] |
+| D1 merge_closing_speed, signed - always_on, collision | +0.0200 [+0.0050, +0.0400] | +0.0450 [+0.0200, +0.0750] | +0.0650 [+0.0150, +0.1150] |
+| D1 occluded_cross_traffic, signed - always_on, collision | +0.0050 [-0.0250, +0.0350] | +0.0250 [+0.0000, +0.0500] | +0.0400 [+0.0100, +0.0700] |
+| D1 occluded_pedestrian, signed - always_on, collision | +0.0150 [+0.0000, +0.0350] | +0.0350 [+0.0150, +0.0600] | +0.0100 [-0.0150, +0.0350] |
+| D3 none: red_light n / off_road n / late collisions | 57 / 0 / 166 of 396 | 57 / 0 / 166 of 396 | 57 / 0 / 166 of 396 |
+| D3 always_on: red_light n / off_road n / late collisions | 1 / 8 / 5 of 25 | 0 / 6 / 11 of 57 | 2 / 1 / 33 of 122 |
+| D3 signed: red_light n / off_road n / late collisions | 10 / 4 / 21 of 112 | 10 / 3 / 29 of 155 | 7 / 5 / 46 of 180 |
+
+Seeds analysed 200; prefix_ended scenarios dropped 0; harness error/suspect rows kept 0; sensitivity not robust for: none.
+Primary H1 (script L2, signed - none collision): PASS; intervals computed: 33.

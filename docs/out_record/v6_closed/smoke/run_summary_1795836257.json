@@ -1,0 +1,465 @@
+{
+ "procs": 4,
+ "wall_s": 129.7,
+ "episodes": 420,
+ "min_available_mb": 6130,
+ "max_rss_mb": 202.0,
+ "chunks": [
+  {
+   "family": "occluded_pedestrian",
+   "first": 188,
+   "episodes": 7,
+   "wall": 4.7,
+   "peak_rss_mb": 199.2
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 101,
+   "episodes": 7,
+   "wall": 4.8,
+   "peak_rss_mb": 199.8
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 128,
+   "episodes": 7,
+   "wall": 4.9,
+   "peak_rss_mb": 200.3
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 161,
+   "episodes": 7,
+   "wall": 5.0,
+   "peak_rss_mb": 199.8
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 282,
+   "episodes": 7,
+   "wall": 4.6,
+   "peak_rss_mb": 200.0
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 224,
+   "episodes": 7,
+   "wall": 4.8,
+   "peak_rss_mb": 199.7
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 255,
+   "episodes": 7,
+   "wall": 4.9,
+   "peak_rss_mb": 199.7
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 313,
+   "episodes": 7,
+   "wall": 4.9,
+   "peak_rss_mb": 199.9
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 373,
+   "episodes": 7,
+   "wall": 4.6,
+   "peak_rss_mb": 199.3
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 343,
+   "episodes": 7,
+   "wall": 4.8,
+   "peak_rss_mb": 200.1
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 128,
+   "episodes": 7,
+   "wall": 6.6,
+   "peak_rss_mb": 201.8
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 101,
+   "episodes": 7,
+   "wall": 8.5,
+   "peak_rss_mb": 202.0
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 188,
+   "episodes": 7,
+   "wall": 9.6,
+   "peak_rss_mb": 201.4
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 161,
+   "episodes": 7,
+   "wall": 9.8,
+   "peak_rss_mb": 201.3
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 224,
+   "episodes": 7,
+   "wall": 13.9,
+   "peak_rss_mb": 201.6
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 255,
+   "episodes": 7,
+   "wall": 12.7,
+   "peak_rss_mb": 201.6
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 282,
+   "episodes": 7,
+   "wall": 9.3,
+   "peak_rss_mb": 201.5
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 313,
+   "episodes": 7,
+   "wall": 8.5,
+   "peak_rss_mb": 201.1
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 343,
+   "episodes": 7,
+   "wall": 6.3,
+   "peak_rss_mb": 201.3
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 101,
+   "episodes": 7,
+   "wall": 6.6,
+   "peak_rss_mb": 201.1
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 161,
+   "episodes": 7,
+   "wall": 4.9,
+   "peak_rss_mb": 201.5
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 373,
+   "episodes": 7,
+   "wall": 11.2,
+   "peak_rss_mb": 201.5
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 128,
+   "episodes": 7,
+   "wall": 9.7,
+   "peak_rss_mb": 201.7
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 255,
+   "episodes": 7,
+   "wall": 4.8,
+   "peak_rss_mb": 201.7
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 224,
+   "episodes": 7,
+   "wall": 5.8,
+   "peak_rss_mb": 201.4
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 188,
+   "episodes": 7,
+   "wall": 8.6,
+   "peak_rss_mb": 201.6
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 282,
+   "episodes": 7,
+   "wall": 8.0,
+   "peak_rss_mb": 201.9
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 313,
+   "episodes": 7,
+   "wall": 4.9,
+   "peak_rss_mb": 201.5
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 343,
+   "episodes": 7,
+   "wall": 5.2,
+   "peak_rss_mb": 201.1
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 373,
+   "episodes": 7,
+   "wall": 7.3,
+   "peak_rss_mb": 201.5
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 128,
+   "episodes": 7,
+   "wall": 6.1,
+   "peak_rss_mb": 200.3
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 101,
+   "episodes": 7,
+   "wall": 7.2,
+   "peak_rss_mb": 200.1
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 161,
+   "episodes": 7,
+   "wall": 5.5,
+   "peak_rss_mb": 199.5
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 188,
+   "episodes": 7,
+   "wall": 6.8,
+   "peak_rss_mb": 199.4
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 255,
+   "episodes": 7,
+   "wall": 6.1,
+   "peak_rss_mb": 200.0
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 224,
+   "episodes": 7,
+   "wall": 6.6,
+   "peak_rss_mb": 199.8
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 282,
+   "episodes": 7,
+   "wall": 7.7,
+   "peak_rss_mb": 200.4
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 313,
+   "episodes": 7,
+   "wall": 5.9,
+   "peak_rss_mb": 200.0
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 373,
+   "episodes": 7,
+   "wall": 4.9,
+   "peak_rss_mb": 199.5
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 343,
+   "episodes": 7,
+   "wall": 6.5,
+   "peak_rss_mb": 200.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 101,
+   "episodes": 7,
+   "wall": 7.7,
+   "peak_rss_mb": 200.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 128,
+   "episodes": 7,
+   "wall": 9.0,
+   "peak_rss_mb": 199.8
+  },
+  {
+   "family": "lane_blockage",
+   "first": 161,
+   "episodes": 7,
+   "wall": 7.9,
+   "peak_rss_mb": 199.5
+  },
+  {
+   "family": "lane_blockage",
+   "first": 188,
+   "episodes": 7,
+   "wall": 8.1,
+   "peak_rss_mb": 199.5
+  },
+  {
+   "family": "lane_blockage",
+   "first": 224,
+   "episodes": 7,
+   "wall": 8.1,
+   "peak_rss_mb": 200.1
+  },
+  {
+   "family": "lane_blockage",
+   "first": 282,
+   "episodes": 7,
+   "wall": 8.1,
+   "peak_rss_mb": 200.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 255,
+   "episodes": 7,
+   "wall": 8.9,
+   "peak_rss_mb": 199.7
+  },
+  {
+   "family": "lane_blockage",
+   "first": 313,
+   "episodes": 7,
+   "wall": 8.3,
+   "peak_rss_mb": 200.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 343,
+   "episodes": 7,
+   "wall": 9.2,
+   "peak_rss_mb": 200.3
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 101,
+   "episodes": 7,
+   "wall": 5.7,
+   "peak_rss_mb": 199.6
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 128,
+   "episodes": 7,
+   "wall": 6.1,
+   "peak_rss_mb": 200.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 373,
+   "episodes": 7,
+   "wall": 8.9,
+   "peak_rss_mb": 199.7
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 161,
+   "episodes": 7,
+   "wall": 5.9,
+   "peak_rss_mb": 199.5
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 188,
+   "episodes": 7,
+   "wall": 5.3,
+   "peak_rss_mb": 199.7
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 224,
+   "episodes": 7,
+   "wall": 6.2,
+   "peak_rss_mb": 199.8
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 255,
+   "episodes": 7,
+   "wall": 5.8,
+   "peak_rss_mb": 199.7
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 282,
+   "episodes": 7,
+   "wall": 5.8,
+   "peak_rss_mb": 199.9
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 313,
+   "episodes": 7,
+   "wall": 6.0,
+   "peak_rss_mb": 200.0
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 343,
+   "episodes": 7,
+   "wall": 5.9,
+   "peak_rss_mb": 200.0
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 373,
+   "episodes": 7,
+   "wall": 5.7,
+   "peak_rss_mb": 199.7
+  }
+ ],
+ "args": {
+  "cmd": "run",
+  "out": "out/v6_closed/smoke",
+  "start_seed": 0,
+  "seeds": 5,
+  "seed_list": [
+   101,
+   128,
+   161,
+   188,
+   224,
+   255,
+   282,
+   313,
+   343,
+   373
+  ],
+  "families": null,
+  "levels": [
+   "low",
+   "mid",
+   "high"
+  ],
+  "policies": [
+   "none",
+   "always_on",
+   "signed"
+  ],
+  "chunk": 5,
+  "procs": 4,
+  "oracle_labels": false,
+  "min_free_mb": 800.0,
+  "final_run": false
+ },
+ "selector_sha256": "1b8908e42df8f3b38631ed4c33fa3f02405a7a4822349cbe38096540d988cae8",
+ "git": "ffbcebc09a610bf98afc38ef8c6b5d72f6936d50"
+}

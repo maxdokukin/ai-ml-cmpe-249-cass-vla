@@ -1,0 +1,88 @@
+1
+00:00:00,200 --> 00:00:03,622
+I am Max Dokukin, and my question is: which perception tool
+
+2
+00:00:03,622 --> 00:00:05,800
+should a driving planner call, and when?
+
+3
+00:00:06,200 --> 00:00:08,785
+In unclear scenes, like a hidden pedestrian
+
+4
+00:00:08,785 --> 00:00:11,000
+or an unclear light, tools help.
+
+5
+00:00:11,000 --> 00:00:13,585
+But always-on calls all three tools at
+
+6
+00:00:13,585 --> 00:00:15,800
+every decision, and that is costly.
+
+7
+00:00:16,200 --> 00:00:20,519
+My learned selector looks at the candidate maneuvers, predicts how much
+
+8
+00:00:20,519 --> 00:00:24,837
+each tool would help, and calls the best tool only when
+
+9
+00:00:24,837 --> 00:00:26,800
+that gain is above zero.
+
+10
+00:00:27,200 --> 00:00:29,138
+Here it runs in the simulator.
+
+11
+00:00:29,138 --> 00:00:32,046
+A pedestrian steps out from behind a parked car.
+
+12
+00:00:32,046 --> 00:00:34,308
+With no tools, the car hits them.
+
+13
+00:00:34,308 --> 00:00:37,215
+Ours checks depth three times and stops in time.
+
+14
+00:00:37,215 --> 00:00:39,800
+Always-on is safe too, but needs twenty-seven calls.
+
+15
+00:00:40,200 --> 00:00:42,036
+It is not perfect.
+
+16
+00:00:42,036 --> 00:00:47,086
+When the car ahead brakes and cuts in, our selector asks
+
+17
+00:00:47,086 --> 00:00:48,923
+too late and crashes.
+
+18
+00:00:48,923 --> 00:00:50,300
+Always-on avoids it.
+
+19
+00:00:50,700 --> 00:00:54,704
+Over all test runs, a fifth of the tool calls cuts
+
+20
+00:00:54,704 --> 00:00:56,888
+crashes from thirty-three to thirteen percent.
+
+21
+00:00:56,888 --> 00:00:57,980
+Always-on reaches five.
+
+22
+00:00:57,980 --> 00:00:59,800
+Closing that gap is next.
+

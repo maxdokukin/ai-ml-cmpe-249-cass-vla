@@ -1,0 +1,35 @@
+lane_blockage            s10  t= 1.5 v= 2.9  c*=change_left  safe=S.SSSS RETAIN  3.8s
+lane_blockage            s10  t= 2.0 v= 3.9  c*=change_left  safe=S.SSSS RETAIN  3.6s
+lane_blockage            s10  t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.6s
+lane_blockage            s10  t= 3.0 v= 6.0  c*=decelerate   safe=..SS.. RETAIN  3.3s
+lane_blockage            s10  t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  3.1s
+lane_blockage            s10  t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.4s
+lane_blockage            s11  t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.2s
+lane_blockage            s11  t= 2.0 v= 3.9  c*=change_left  safe=S.SSSS RETAIN  3.2s
+lane_blockage            s11  t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.2s
+lane_blockage            s11  t= 3.0 v= 6.0  c*=decelerate   safe=..SS.. RETAIN  3.0s
+lane_blockage            s11  t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  4.5s
+lane_blockage            s11  t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  3.7s
+lane_blockage            s12  t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  5.8s
+lane_blockage            s12  t= 2.0 v= 3.8  c*=change_left  safe=S.SSS. RETAIN  5.6s
+lane_blockage            s12  t= 2.5 v= 4.9  c*=stop         safe=...S.. RETAIN  5.6s
+lane_blockage            s12  t= 3.0 v= 5.9  c*=stop         safe=...S.. RETAIN  5.4s
+lane_blockage            s12  t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  3.7s
+lane_blockage            s12  t= 4.0 v= 8.0  c*=stop         safe=......         2.0s
+lane_blockage            s13  t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.1s
+lane_blockage            s13  t= 2.0 v= 3.8  c*=change_left  safe=..SSSS RETAIN  3.0s
+lane_blockage            s13  t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.0s
+lane_blockage            s13  t= 3.0 v= 5.9  c*=decelerate   safe=..SS.. RETAIN  2.9s
+lane_blockage            s13  t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  2.9s
+lane_blockage            s13  t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.7s
+lane_blockage            s14  t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.5s
+lane_blockage            s14  t= 2.0 v= 3.9  c*=change_left  safe=..SSS. RETAIN  3.4s
+lane_blockage            s14  t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.2s
+lane_blockage            s14  t= 3.0 v= 6.0  c*=stop         safe=...S.. RETAIN  3.0s
+lane_blockage            s14  t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  2.7s
+lane_blockage            s14  t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.0s
+
+family                   decisions retained
+lane_blockage                   30       29
+
+wrote out/phase2_val/lane_blockage_10.jsonl

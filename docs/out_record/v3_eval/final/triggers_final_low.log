@@ -1,0 +1,4 @@
+train: 34718 rows, 0 without flip features
+final: 4903 rows, 0 without flip features
+final low  n=4903  random 0.3835  uncertainty_margin 0.4058  ego_speed 0.3902  candidate_spread 0.3903  fixed_schedule 0.3812  scene_only 0.4788  candidate_only 0.4901  plandiscrim 0.4990  plandiscrim_flip 0.4990  fair_ceiling 0.5413
+{"final": {"H1": true, "H2": true, "S1": false}}

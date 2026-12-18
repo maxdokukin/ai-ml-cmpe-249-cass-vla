@@ -1,0 +1,444 @@
+{
+ "levels": {
+  "low": {
+   "signed_minus_always_on_collision": {
+    "mean": 0.0725,
+    "lo": 0.058333333333333334,
+    "hi": 0.08666666666666667,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_minus_none_collision": {
+    "mean": -0.23666666666666666,
+    "lo": -0.2608333333333333,
+    "hi": -0.21333333333333335,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_minus_always_on_any_event": {
+    "mean": 0.07666666666666666,
+    "lo": 0.06,
+    "hi": 0.09333333333333334,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_minus_always_on_odometer_m": {
+    "mean": -1.5735666666666668,
+    "lo": -2.5228575,
+    "hi": -0.6496045833333338,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "always_on_minus_none_collision": {
+    "mean": -0.30916666666666665,
+    "lo": -0.3308333333333333,
+    "hi": -0.2875,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_calls_per_decision": 0.5924399714715904,
+   "signed_calls_per_decision_in_window": 0.6320277111644018,
+   "d1_by_family": {
+    "ambiguous_light": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "lane_blockage": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "lead_brake_cutin": {
+     "mean": 0.395,
+     "lo": 0.32,
+     "hi": 0.475,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "merge_closing_speed": {
+     "mean": 0.02,
+     "lo": 0.005,
+     "hi": 0.04,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "occluded_cross_traffic": {
+     "mean": 0.005,
+     "lo": -0.025,
+     "hi": 0.035,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "occluded_pedestrian": {
+     "mean": 0.015,
+     "lo": 0.0,
+     "hi": 0.035,
+     "n_seeds": 200,
+     "n_episodes": 200
+    }
+   },
+   "d3": {
+    "none": {
+     "n": 1200,
+     "red_light_n": 57,
+     "off_road_n": 0,
+     "red_light_rate": 0.0475,
+     "off_road_rate": 0.0,
+     "collisions": 396,
+     "collisions_late": 166,
+     "late_share": 0.41919191919191917
+    },
+    "always_on": {
+     "n": 1200,
+     "red_light_n": 1,
+     "off_road_n": 8,
+     "red_light_rate": 0.0008333333333333334,
+     "off_road_rate": 0.006666666666666667,
+     "collisions": 25,
+     "collisions_late": 5,
+     "late_share": 0.2
+    },
+    "signed": {
+     "n": 1200,
+     "red_light_n": 10,
+     "off_road_n": 4,
+     "red_light_rate": 0.008333333333333333,
+     "off_road_rate": 0.0033333333333333335,
+     "collisions": 112,
+     "collisions_late": 21,
+     "late_share": 0.1875
+    }
+   }
+  },
+  "mid": {
+   "signed_minus_always_on_collision": {
+    "mean": 0.08166666666666667,
+    "lo": 0.06583333333333333,
+    "hi": 0.0975,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_minus_none_collision": {
+    "mean": -0.20083333333333334,
+    "lo": -0.22416666666666665,
+    "hi": -0.1775,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_minus_always_on_any_event": {
+    "mean": 0.0875,
+    "lo": 0.07083333333333333,
+    "hi": 0.10416666666666667,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_minus_always_on_odometer_m": {
+    "mean": -1.0712333333333333,
+    "lo": -2.14573625,
+    "hi": -0.009271666666666935,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "always_on_minus_none_collision": {
+    "mean": -0.2825,
+    "lo": -0.305,
+    "hi": -0.2608333333333333,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_calls_per_decision": 0.6087169842178428,
+   "signed_calls_per_decision_in_window": 0.6386090796191527,
+   "d1_by_family": {
+    "ambiguous_light": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "lane_blockage": {
+     "mean": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "lead_brake_cutin": {
+     "mean": 0.385,
+     "lo": 0.3,
+     "hi": 0.47,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "merge_closing_speed": {
+     "mean": 0.045,
+     "lo": 0.02,
+     "hi": 0.075,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "occluded_cross_traffic": {
+     "mean": 0.025,
+     "lo": 0.0,
+     "hi": 0.05,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "occluded_pedestrian": {
+     "mean": 0.035,
+     "lo": 0.015,
+     "hi": 0.06,
+     "n_seeds": 200,
+     "n_episodes": 200
+    }
+   },
+   "d3": {
+    "none": {
+     "n": 1200,
+     "red_light_n": 57,
+     "off_road_n": 0,
+     "red_light_rate": 0.0475,
+     "off_road_rate": 0.0,
+     "collisions": 396,
+     "collisions_late": 166,
+     "late_share": 0.41919191919191917
+    },
+    "always_on": {
+     "n": 1200,
+     "red_light_n": 0,
+     "off_road_n": 6,
+     "red_light_rate": 0.0,
+     "off_road_rate": 0.005,
+     "collisions": 57,
+     "collisions_late": 11,
+     "late_share": 0.19298245614035087
+    },
+    "signed": {
+     "n": 1200,
+     "red_light_n": 10,
+     "off_road_n": 3,
+     "red_light_rate": 0.008333333333333333,
+     "off_road_rate": 0.0025,
+     "collisions": 155,
+     "collisions_late": 29,
+     "late_share": 0.1870967741935484
+    }
+   }
+  },
+  "high": {
+   "signed_minus_always_on_collision": {
+    "mean": 0.04833333333333333,
+    "lo": 0.030833333333333334,
+    "hi": 0.06666666666666667,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_minus_none_collision": {
+    "mean": -0.18,
+    "lo": -0.205,
+    "hi": -0.15583333333333332,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_minus_always_on_any_event": {
+    "mean": 0.05583333333333333,
+    "lo": 0.0375,
+    "hi": 0.07416666666666667,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_minus_always_on_odometer_m": {
+    "mean": 0.7015833333333333,
+    "lo": -0.42288874999999965,
+    "hi": 1.8658552083333333,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "always_on_minus_none_collision": {
+    "mean": -0.22833333333333333,
+    "lo": -0.2525,
+    "hi": -0.20416666666666666,
+    "n_seeds": 200,
+    "n_episodes": 1200
+   },
+   "signed_calls_per_decision": 0.6187877284379393,
+   "signed_calls_per_decision_in_window": 0.6589797344514325,
+   "d1_by_family": {
+    "ambiguous_light": {
+     "mean": 0.02,
+     "lo": 0.0,
+     "hi": 0.045,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "lane_blockage": {
+     "mean": 0.0,
+     "lo": -0.015,
+     "hi": 0.015,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "lead_brake_cutin": {
+     "mean": 0.155,
+     "lo": 0.07,
+     "hi": 0.24,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "merge_closing_speed": {
+     "mean": 0.065,
+     "lo": 0.015,
+     "hi": 0.115,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "occluded_cross_traffic": {
+     "mean": 0.04,
+     "lo": 0.01,
+     "hi": 0.07,
+     "n_seeds": 200,
+     "n_episodes": 200
+    },
+    "occluded_pedestrian": {
+     "mean": 0.01,
+     "lo": -0.015,
+     "hi": 0.035,
+     "n_seeds": 200,
+     "n_episodes": 200
+    }
+   },
+   "d3": {
+    "none": {
+     "n": 1200,
+     "red_light_n": 57,
+     "off_road_n": 0,
+     "red_light_rate": 0.0475,
+     "off_road_rate": 0.0,
+     "collisions": 396,
+     "collisions_late": 166,
+     "late_share": 0.41919191919191917
+    },
+    "always_on": {
+     "n": 1200,
+     "red_light_n": 2,
+     "off_road_n": 1,
+     "red_light_rate": 0.0016666666666666668,
+     "off_road_rate": 0.0008333333333333334,
+     "collisions": 122,
+     "collisions_late": 33,
+     "late_share": 0.27049180327868855
+    },
+    "signed": {
+     "n": 1200,
+     "red_light_n": 7,
+     "off_road_n": 5,
+     "red_light_rate": 0.005833333333333334,
+     "off_road_rate": 0.004166666666666667,
+     "collisions": 180,
+     "collisions_late": 46,
+     "late_share": 0.25555555555555554
+    }
+   }
+  }
+ },
+ "n_boot": 10000,
+ "hypotheses": {
+  "L1": {
+   "passed": false,
+   "per_level": {
+    "low": false,
+    "mid": false,
+    "high": false
+   },
+   "rule": "upper 95% bound of collision diff signed - always_on < +0.02, all levels"
+  },
+  "L2": {
+   "passed": true,
+   "per_level": {
+    "low": true,
+    "mid": true,
+    "high": true
+   },
+   "rule": "upper 95% bound of collision diff signed - none < 0, all levels"
+  },
+  "L4": {
+   "passed": false,
+   "per_level": {
+    "low": false,
+    "mid": false,
+    "high": false
+   },
+   "rule": "upper 95% bound of any_event diff signed - always_on < +0.02, all levels"
+  },
+  "L5": {
+   "passed": false,
+   "per_level": {
+    "low": false,
+    "mid": true,
+    "high": true
+   },
+   "rule": "lower 95% bound of odometer_m diff signed - always_on > -2.5, all levels"
+  },
+  "L3": {
+   "passed": true,
+   "per_level": {
+    "low": true,
+    "mid": true,
+    "high": true
+   },
+   "rule": "pooled signed calls/decision in [0.55, 0.65], all levels"
+  }
+ },
+ "verdict": {
+  "primary_H1": true
+ },
+ "exclusions": {
+  "prefix_ended_family_seed": [],
+  "n_prefix_ended_scenarios": 0,
+  "n_rows_total": 10800,
+  "n_rows_analysed": 10800,
+  "n_seeds_analysed": 200,
+  "n_episodes_analysed_by_policy_level": {
+   "none/low": 1200,
+   "none/mid": 1200,
+   "none/high": 1200,
+   "always_on/low": 1200,
+   "always_on/mid": 1200,
+   "always_on/high": 1200,
+   "signed/low": 1200,
+   "signed/mid": 1200,
+   "signed/high": 1200
+  },
+  "harness_error_or_suspect_kept_in_primary": [],
+  "end_reasons_simulated": {
+   "arrive_dest": 1773,
+   "collision": 1047,
+   "off_road": 27,
+   "time_limit": 5553
+  }
+ },
+ "sensitivity_drop_harness_family_seeds": {
+  "dropped_family_seeds": [],
+  "passed": {
+   "L1": false,
+   "L2": true,
+   "L4": false,
+   "L5": false,
+   "L3": true
+  },
+  "robust": {
+   "L1": true,
+   "L2": true,
+   "L4": true,
+   "L5": true,
+   "L3": true
+  }
+ },
+ "l5_margin_m": 2.5,
+ "n_intervals_computed": 33
+}

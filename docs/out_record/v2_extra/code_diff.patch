@@ -1,0 +1,382 @@
+diff --git a/cassvla/planning/features.py b/cassvla/planning/features.py
+index bf3ce82..b368036 100644
+--- a/cassvla/planning/features.py
++++ b/cassvla/planning/features.py
+@@ -12,7 +12,10 @@ FEATURE_NAMES = (
+     "margin", "frac_pred_safe", "top_clearance", "top_ttc", "n_near_threshold", "range_uncertainty_near_top",
+     "endpoint_spread", "progress_spread", "occl_top", "occl_mean", "occl_max", "stop_in_reach_light_unknown", "top_is_change",
+     *[f"top_{n}" for n in CANDIDATE_NAMES],
++    "div_time", "div_occl", "div_actor_near", "div_lateral", "div_progress", "runner_safe", "runner_clearance", "runner_ttc",
++    "runner_is_change", "light_splits_top2",
+ )
++DIVERGE_M = 1.0
+ AGNOSTIC_FEATURES = ("ego_speed", "n_visible", "n_visible_ped", "nearest_visible", "light_known", "light_green", "light_yellow", "light_red",
+                      "has_stop", "stop_dist", "margin")
+ 
+@@ -22,6 +25,30 @@ def _occluded_fraction(xy, origin, occluders):
+     return float(np.mean([blocked(origin, p, occluders) for p in pts])) if occluders else 0.0
+ 
+ 
++def _divergence(rec, base, ranked, paths, origin, occluders, stop, light):
++    """Where the top two candidates part ways, and what the ego can see there."""
++    m, order = ranked["metrics"], ranked["order"]
++    top, run = order[0], order[1] if len(order) > 1 else order[0]
++    a, b = paths[top], paths[run]
++    n = min(len(a), len(b))
++    sep = np.linalg.norm(a[:n] - b[:n], axis=1)
++    i = int(np.argmax(sep > DIVERGE_M)) if (sep > DIVERGE_M).any() else n - 1
++    region = np.vstack([a[i:n:3], b[i:n:3]])
++    occl = float(np.mean([blocked(origin, p, occluders) for p in region])) if occluders and len(region) else 0.0
++    near = 0.0
++    for act in base["actors"]:
++        gap = float(np.min(np.linalg.norm(region - act["position"], axis=1)))
++        near = max(near, float(np.exp(-gap / 3.0)))
++    splits = 0.0
++    if stop is not None and light != GREEN:
++        reach_a, reach_b = (float(np.linalg.norm(p[-1] - origin)) >= stop for p in (a, b))
++        splits = float(reach_a != reach_b)
++    return dict(div_time=i / max(n - 1, 1), div_occl=occl, div_actor_near=near, div_lateral=float(np.abs(sep[-1])) / 10.0,
++                div_progress=abs(m[top]["progress"] - m[run]["progress"]) / 50.0, runner_safe=float(m[run]["safe"]),
++                runner_clearance=min(m[run]["clearance"], 20.0) / 20.0, runner_ttc=min(m[run]["ttc"], 10.0) / 10.0,
++                runner_is_change=float(run.startswith("change")), light_splits_top2=splits)
++
++
+ def selector_features(rec, base, ranked):
+     origin, _ = _ego(rec)
+     actors = base["actors"]
+@@ -40,6 +67,7 @@ def selector_features(rec, base, ranked):
+         gap = float(np.min(np.linalg.norm(paths[top] - a["position"], axis=1)))
+         sigma = max(BASE_NOISE["depth_rel"] * d, 0.5)
+         unc = max(unc, float(np.exp(-gap / sigma)))
++    div = _divergence(rec, base, ranked, paths, origin, occluders, stop, light)
+     reach = stop is not None and light is None and any(np.linalg.norm(p[-1] - origin) >= stop for p in paths.values())
+     values = dict(
+         ego_speed=rec["ego"]["speed"], n_visible=len(actors), n_visible_ped=sum(a["type"] == "Pedestrian" for a in actors),
+@@ -50,5 +78,5 @@ def selector_features(rec, base, ranked):
+         range_uncertainty_near_top=unc, endpoint_spread=float(np.max(np.linalg.norm(ends[:, None] - ends[None, :], axis=2))),
+         progress_spread=float(max(progress) - min(progress)), occl_top=occl[top], occl_mean=float(np.mean(list(occl.values()))),
+         occl_max=max(occl.values()), stop_in_reach_light_unknown=float(reach), top_is_change=float(top.startswith("change")),
+-        **{f"top_{n}": float(top == n) for n in CANDIDATE_NAMES})
++        **{f"top_{n}": float(top == n) for n in CANDIDATE_NAMES}, **div)
+     return [round(float(values[k]), 4) for k in FEATURE_NAMES]
+diff --git a/cassvla/planning/tools.py b/cassvla/planning/tools.py
+index 93561ac..bc94101 100644
+--- a/cassvla/planning/tools.py
++++ b/cassvla/planning/tools.py
+@@ -20,6 +20,7 @@ LEVELS = {
+     "mid": dict(depth_rel=0.05, vel=0.5, miss=0.10, false_pos=0.05, track_pos=0.5, roi_rel=0.08, roi_vel=1.0),
+     "high": dict(depth_rel=0.10, vel=1.0, miss=0.25, false_pos=0.15, track_pos=1.0, roi_rel=0.12, roi_vel=1.5),
+ }
++LEVELS["mid_los"] = dict(LEVELS["mid"], roi_los=True)
+ TOOLS = ("roi", "depth", "collision")
+ TOOL_COST = 1.0
+ 
+@@ -113,11 +114,11 @@ def _in_roi(rec, actor):
+ 
+ 
+ def tool_roi(rec, level):
+-    """Objects in the forward corridor of the candidates, occluded or not, and the light state."""
++    """Objects in the forward corridor of the candidates and the light state. Occluded objects too, unless ``roi_los``."""
+     p, rng = LEVELS[level], rng_for(rec, "roi", level)
+     found = []
+     for a in rec["actors"]:
+-        if _in_roi(rec, a) and rng.random() >= p["miss"]:
++        if _in_roi(rec, a) and rng.random() >= p["miss"] and not (p.get("roi_los") and not line_of_sight(rec, a)):
+             found.append(_noisy(rec, a, rng, p["roi_rel"], p["roi_vel"], "roi"))
+     if rng.random() < p["false_pos"] and rec["candidates"]:
+         xy = np.array(rec["candidates"][int(rng.integers(len(rec["candidates"])))]["xy"], float)
+diff --git a/cassvla/scenarios/families.py b/cassvla/scenarios/families.py
+index 5ad6bc8..5806142 100644
+--- a/cassvla/scenarios/families.py
++++ b/cassvla/scenarios/families.py
+@@ -5,6 +5,9 @@ Lane naming (PG maps): the first block is always ``I`` with nodes
+ approach is (">>", ">>>", k). Lane 0 is the leftmost. ``lateral`` is
+ positive to the right. See docs/phase1_findings.md for the X/T lane graphs.
+ 
++Kinematic speed and acceleration ranges are 0.8 times the original design values, which is what
++vehicles actually reached before the substep fix in ``KinematicVehicle._drive``.
++
+ Each family is a FamilySpec whose ``build(rng, mgr)`` returns the hazards to
+ spawn for one episode. Randomness comes only from ``rng`` (seeded by episode).
+ """
+@@ -71,7 +74,7 @@ def _occluded_cross_traffic(rng, mgr):
+     conflict = (float(rn.get_lane(runner_lane).position(0, 0)[0]), float(ego_y))
+     runner = KinematicVehicle("runner", runner_lane, float(rng.uniform(8.0, 18.0)), speed=0.0,
+                               events=[dict(when=("eta_match", conflict, float(rng.uniform(-1.2, 1.2))),
+-                                           speed=float(rng.uniform(9.0, 14.0)), accel=4.0),
++                                           speed=float(rng.uniform(7.2, 11.2)), accel=3.2),
+                                       dict(when=("t", 1e9))],
+                               destination="1X2_1_")
+     out = [occluder, runner]
+@@ -102,14 +105,14 @@ def _ambiguous_light_signals(rng):
+ # 4. sudden lead-vehicle braking or cut-in
+ # ---------------------------------------------------------------------------
+ def _lead_brake_cutin(rng, mgr):
+-    cruise = float(rng.uniform(6.0, 9.0))
++    cruise = float(rng.uniform(4.8, 7.2))
+     if rng.random() < 0.5:
+         lead = KinematicVehicle("lead", _lane(1), float(rng.uniform(22.0, 30.0)), speed=cruise,
+-                                events=[dict(when=("ego_within", float(rng.uniform(10.0, 16.0))), speed=0.0, accel=float(rng.uniform(5.0, 8.0)))])
++                                events=[dict(when=("ego_within", float(rng.uniform(10.0, 16.0))), speed=0.0, accel=float(rng.uniform(4.0, 6.4)))])
+         return [lead]
+     side = int(rng.choice([0, 2]))
+     cutter = KinematicVehicle("cutter", _lane(side), float(rng.uniform(14.0, 22.0)), speed=cruise,
+-                              events=[dict(when=("ego_within", float(rng.uniform(8.0, 14.0))), lane_index=_lane(1), speed=cruise * 0.6, accel=3.0)])
++                              events=[dict(when=("ego_within", float(rng.uniform(8.0, 14.0))), lane_index=_lane(1), speed=cruise * 0.6, accel=2.4)])
+     return [cutter]
+ 
+ 
+@@ -120,7 +123,7 @@ def _lane_blockage(rng, mgr):
+     lon = float(rng.uniform(26.0, 36.0))
+     block = [ParkedVehicle("stalled_car", _lane(1), lon), Barrier("cones", _lane(1), lon - 6.0, count=3, cones=True)]
+     # an overtaking car in the left lane approaching from behind makes "change left now" risky
+-    block.append(KinematicVehicle("overtaker", _lane(0), 0.5, speed=float(rng.uniform(11.0, 15.0)), lateral=0.0))
++    block.append(KinematicVehicle("overtaker", _lane(0), 0.5, speed=float(rng.uniform(8.8, 12.0)), lateral=0.0))
+     if rng.random() < 0.4:   # right lane sometimes blocked too (stalled truck)
+         block.append(ParkedVehicle("right_truck", _lane(2), lon + float(rng.uniform(-4.0, 4.0)), large=True))
+     return block
+@@ -130,8 +133,8 @@ def _lane_blockage(rng, mgr):
+ # 6. depth / closing-speed ambiguity when merging left to pass a slow lead
+ # ---------------------------------------------------------------------------
+ def _merge_closing_speed(rng, mgr):
+-    slow = KinematicVehicle("slow_lead", _lane(1), float(rng.uniform(16.0, 24.0)), speed=float(rng.uniform(2.5, 4.5)))
+-    closer = KinematicVehicle("fast_closer", _lane(0), 0.5, speed=float(rng.uniform(13.0, 18.0)))
++    slow = KinematicVehicle("slow_lead", _lane(1), float(rng.uniform(16.0, 24.0)), speed=float(rng.uniform(2.0, 3.6)))
++    closer = KinematicVehicle("fast_closer", _lane(0), 0.5, speed=float(rng.uniform(10.4, 14.4)))
+     return [slow, closer]
+ 
+ 
+@@ -140,7 +143,7 @@ FAMILIES: Dict[str, FamilySpec] = {
+         "occluded_pedestrian", "SS", "pedestrian steps out from behind a car parked in the right lane", _occluded_pedestrian, t_window=(1.0, 4.5)),
+     "occluded_cross_traffic": FamilySpec(
+         "occluded_cross_traffic", "X", "red-light runner from the south arm, hidden by a truck at the corner", _occluded_cross_traffic,
+-        signals=dict(enabled=True, mode="scripted", schedule=[(0.0, GREEN, RED)]), ego_destination="1X1_1_", t_window=(3.0, 8.0)),
++        signals=dict(enabled=True, mode="scripted", schedule=[(0.0, GREEN, RED)]), ego_destination="1X1_1_", t_window=(3.5, 8.0)),
+     "ambiguous_light": FamilySpec(
+         "ambiguous_light", "X", "ego light changes around the ego's arrival at the stop line", _ambiguous_light,
+         signals=dict(enabled=True, mode="scripted", schedule=[(0.0, GREEN, RED)]), ego_destination="1X1_1_", t_window=(1.5, 7.0)),
+@@ -149,7 +152,7 @@ FAMILIES: Dict[str, FamilySpec] = {
+     "lane_blockage": FamilySpec(
+         "lane_blockage", "SS", "ego lane blocked ahead; overtaker approaching in the left lane", _lane_blockage, t_window=(1.0, 4.5)),
+     "merge_closing_speed": FamilySpec(
+-        "merge_closing_speed", "SS", "slow lead ahead, fast closer behind in the passing lane", _merge_closing_speed, t_window=(2.5, 7.0)),
++        "merge_closing_speed", "SS", "slow lead ahead, fast closer behind in the passing lane", _merge_closing_speed, t_window=(2.0, 6.5)),
+ }
+ 
+ # per-seed signal schedules for families whose signal timing is randomised
+diff --git a/cassvla/scenarios/hazards.py b/cassvla/scenarios/hazards.py
+index 3c1cfe0..b30f7cc 100644
+--- a/cassvla/scenarios/hazards.py
++++ b/cassvla/scenarios/hazards.py
+@@ -144,7 +144,7 @@ class KinematicVehicle(Hazard):
+         self.events, self.fired, self.large = list(events), [], large
+         self.obj, self.lane, self.target_lat = None, None, float(lateral)
+         self._ego_v_prev = None
+-        self.launch_lag = 0.5   # s; measured delay between the first velocity command and the body moving
++        self.launch_lag = 0.0   # s; measured arrival delay after the substep fix in _drive
+ 
+     def spawn(self, mgr):
+         self.lane = _lane(mgr, self.lane_index)
+@@ -211,6 +211,9 @@ class KinematicVehicle(Hazard):
+         d /= np.linalg.norm(d)
+         self.obj.set_velocity(d, self.speed, in_local_frame=False)
+         self.obj.set_heading_theta(math.atan2(d[1], d[0]))
++        # setting the heading freezes the body for the first physics substep, so advance it by that substep here
++        sub = self.obj.engine.global_config["physics_world_step_size"]
++        self.obj.set_position(np.asarray(self.obj.position) + d * self.speed * sub)
+ 
+     def state(self):
+         return dict(kind="kinematic", position=tuple(np.round(self.obj.position, 2)), speed=round(float(self.obj.speed), 2),
+diff --git a/scripts/build_dataset.py b/scripts/build_dataset.py
+index 4d9c3fa..bd8df65 100644
+--- a/scripts/build_dataset.py
++++ b/scripts/build_dataset.py
+@@ -1,6 +1,7 @@
+ """Turn a label sweep into the tool-discriminativeness dataset, split by seed.
+ 
+     python scripts/build_dataset.py --sweep out/sweep --out out/dataset --procs 8
++    python scripts/build_dataset.py --sweep out/final_sweep --out out/final --as-split final
+ 
+ Writes <out>/{train,val,test}.jsonl and <out>/manifest.json. Records with no retained scene are dropped.
+ """
+@@ -41,6 +42,7 @@ def main():
+     p.add_argument("--sweep", required=True)
+     p.add_argument("--out", required=True)
+     p.add_argument("--procs", type=int, default=8)
++    p.add_argument("--as-split", default=None, help="put every seed in this one split, e.g. a held-out final test")
+     args = p.parse_args()
+     os.makedirs(args.out, exist_ok=True)
+     files = sorted(glob.glob(os.path.join(args.sweep, "*.jsonl")))
+@@ -51,7 +53,7 @@ def main():
+     for path in files:
+         with open(path) as f:
+             all_seeds.update(json.loads(line)["seed"] for line in f)
+-    splits = split_seeds(all_seeds)
++    splits = {args.as_split: sorted(all_seeds)} if args.as_split else split_seeds(all_seeds)
+     which = {s: k for k, v in splits.items() for s in v}
+     counts = {}
+     handles = {k: open(os.path.join(args.out, f"{k}.jsonl"), "w") for k in splits}
+diff --git a/scripts/eval_baselines.py b/scripts/eval_baselines.py
+index 73cb046..fe311d2 100644
+--- a/scripts/eval_baselines.py
++++ b/scripts/eval_baselines.py
+@@ -1,6 +1,7 @@
+ """Accuracy against query cost for the selection policies, on a dataset from build_dataset.py.
+ 
+     python scripts/eval_baselines.py --data out/dataset --split test --out out/eval
++    python scripts/eval_baselines.py --data out/dataset --test-data out/final --split final --out out/eval
+ 
+ Every policy shares the same ranker and tools. The geometry selector here has no VLA features.
+ """
+@@ -14,7 +15,7 @@ import numpy as np
+ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+ TOOLS = ("roi", "depth", "collision")
+ BUDGETS = np.round(np.arange(0.0, 1.0001, 0.05), 2)
+-LEVELS = ("low", "mid", "high")
++LEVELS = ("low", "mid", "high", "mid_los")
+ N_RANDOM, N_BOOT = 50, 1000
+ 
+ 
+@@ -51,7 +52,35 @@ def fit_selector(Xtr, gain):
+     return mu, sd, models
+ 
+ 
++def fit_mlp(Xtr, gain, hidden=32, epochs=300, lr=0.01, l2=1e-3, seed=0):
++    """One hidden layer, one sigmoid output per tool, class-balanced loss, full-batch Adam. Settings fixed in advance."""
++    rng = np.random.default_rng(seed)
++    mu, sd = Xtr.mean(axis=0), Xtr.std(axis=0) + 1e-6
++    Z = (Xtr - mu) / sd
++    pos = np.clip(gain.mean(axis=0), 1e-3, 1 - 1e-3)
++    wt = np.where(gain > 0, 0.5 / pos, 0.5 / (1 - pos))
++    params = [rng.normal(0, 1 / np.sqrt(Z.shape[1]), (Z.shape[1], hidden)), np.zeros(hidden),
++              rng.normal(0, 1 / np.sqrt(hidden), (hidden, gain.shape[1])), np.zeros(gain.shape[1])]
++    m1, m2 = [np.zeros_like(q) for q in params], [np.zeros_like(q) for q in params]
++    for step in range(1, epochs + 1):
++        W1, b1, W2, b2 = params
++        h = np.maximum(Z @ W1 + b1, 0)
++        p = 1 / (1 + np.exp(-(h @ W2 + b2)))
++        g = wt * (p - gain) / len(Z)
++        gh = (g @ W2.T) * (h > 0)
++        grads = [Z.T @ gh + l2 * W1, gh.sum(axis=0), h.T @ g + l2 * W2, g.sum(axis=0)]
++        for k, (q, gr) in enumerate(zip(params, grads)):
++            m1[k] = 0.9 * m1[k] + 0.1 * gr
++            m2[k] = 0.999 * m2[k] + 0.001 * gr * gr
++            q -= lr * (m1[k] / (1 - 0.9 ** step)) / (np.sqrt(m2[k] / (1 - 0.999 ** step)) + 1e-8)
++    return ("mlp", mu, sd, params)
++
++
+ def predict(model, X):
++    if isinstance(model[0], str):
++        _, mu, sd, (W1, b1, W2, b2) = model
++        h = np.maximum((X - mu) / sd @ W1 + b1, 0)
++        return 1 / (1 + np.exp(-(h @ W2 + b2)))
+     mu, sd, models = model
+     Z = (X - mu) / sd
+     return np.stack([1 / (1 + np.exp(-(Z @ w + b))) for w, b in models], axis=1)
+@@ -97,7 +126,7 @@ def seed_boot(diff, seeds, rng):
+     return [round(float(np.percentile(stats, q)), 4) for q in (2.5, 97.5)]
+ 
+ 
+-def evaluate(train, test, level, key, agnostic_idx):
++def evaluate(train, test, level, key, agnostic_idx, base_cols):
+     a0, u0, at, ut, aa, ua = tables(test, level, key)
+     a0_tr, _, at_tr, _, _, _ = tables(train, level, key)
+     Xtr = np.array([r["features"] for r in train], float)
+@@ -130,6 +159,11 @@ def evaluate(train, test, level, key, agnostic_idx):
+     scene_order, scene_tool = rank_desc(prob_a.max(axis=1), rng), prob_a.argmax(axis=1)
+     results["scene_only_learned"] = curve(scene_order, scene_tool, a0, u0, at, ut)
+ 
++    for name, cols, fit in (("plandiscrim_mlp", list(range(Xtr.shape[1])), fit_mlp), ("scene_only_mlp", agn_cols, fit_mlp),
++                            ("plandiscrim_no_divergence", base_cols, fit_selector)):
++        pr = predict(fit(Xtr[:, cols], gain_tr), Xte[:, cols])
++        results[name] = curve(rank_desc(pr.max(axis=1), rng), pr.argmax(axis=1), a0, u0, at, ut)
++
+     gain = at - a0[:, None]
+     fixes = gain.max(axis=1) > 0
+     best = gain.argmax(axis=1)
+@@ -144,6 +178,12 @@ def evaluate(train, test, level, key, agnostic_idx):
+     fixed = np.full(len(a0), best_tool)
+     vs_margin = gain_ci(pd_order, pd_tool, margin_order, fixed, a0, u0, at, ut, seeds, rng)
+     vs_scene = gain_ci(pd_order, pd_tool, scene_order, scene_tool, a0, u0, at, ut, seeds, rng)
++    mlp_orders = {}
++    for name, cols in (("plandiscrim_mlp", list(range(Xtr.shape[1]))), ("scene_only_mlp", agn_cols)):
++        pr = predict(fit_mlp(Xtr[:, cols], gain_tr), Xte[:, cols])
++        mlp_orders[name] = (rank_desc(pr.max(axis=1), np.random.default_rng(1)), pr.argmax(axis=1))
++    vs_scene_mlp = gain_ci(*mlp_orders["plandiscrim_mlp"], *mlp_orders["scene_only_mlp"], a0, u0, at, ut, seeds, rng)
++    vs_margin_mlp = gain_ci(*mlp_orders["plandiscrim_mlp"], margin_order, fixed, a0, u0, at, ut, seeds, rng)
+ 
+     pred_q = prob.max(axis=1) >= 0.5
+     abstain_truth = ~fixes
+@@ -175,6 +215,7 @@ def evaluate(train, test, level, key, agnostic_idx):
+         curves={k: [[round(float(x), 4) for x in pt] for pt in v] for k, v in results.items()},
+         auc={k: round(float(np.mean([pt[0] for pt in v])), 4) for k, v in results.items()},
+         plandiscrim_minus_uncertainty=vs_margin, plandiscrim_minus_scene_only=vs_scene,
++        mlp_minus_uncertainty=vs_margin_mlp, mlp_minus_scene_only_mlp=vs_scene_mlp,
+         abstention=dict(precision=round(prec, 3), recall=round(rec_ab, 3), base_rate=round(float(abstain_truth.mean()), 3)),
+         families=fam)
+ 
+@@ -184,16 +225,18 @@ def main():
+     p.add_argument("--data", required=True)
+     p.add_argument("--split", default="val")
+     p.add_argument("--out", required=True)
++    p.add_argument("--test-data", default=None, help="read the evaluated split from here instead of --data")
+     args = p.parse_args()
+     with open(os.path.join(args.data, "manifest.json")) as f:
+         man = json.load(f)
+     names = man["feature_names"]
+     agnostic_idx = {k: names.index(k) for k in man["agnostic_features"]}
+-    train, test = load(args.data, "train"), load(args.data, args.split)
++    base_cols = [i for i, k in enumerate(names) if not k.startswith(("div_", "runner_", "light_splits"))]
++    train, test = load(args.data, "train"), load(args.test_data or args.data, args.split)
+     os.makedirs(args.out, exist_ok=True)
+     report = {}
+     for key in ("correct", "correct_tol"):
+-        report[key] = {lv: evaluate(train, test, lv, key, agnostic_idx) for lv in LEVELS}
++        report[key] = {lv: evaluate(train, test, lv, key, agnostic_idx, base_cols) for lv in LEVELS if lv in train[0]["levels"]}
+     path = os.path.join(args.out, f"{args.split}.json")
+     with open(path, "w") as f:
+         json.dump(report, f, indent=1)
+diff --git a/tests/test_hazards.py b/tests/test_hazards.py
+index 7ac7d83..94ed15f 100644
+--- a/tests/test_hazards.py
++++ b/tests/test_hazards.py
+@@ -42,7 +42,7 @@ def test_cut_in_reaches_ego_lane():
+             cut_ins += 1
+             ego_y = float(env.agent.position[1])
+             ys = []
+-            for _ in range(150):
++            for _ in range(200):
+                 env.step([0.0, 0.5])
+                 ys.append(env.hazards.get_state()["hazards"]["cutter"]["position"][1])
+             assert min(abs(y - ego_y) for y in ys) < 0.5, f"seed {seed}: cutter stayed at {ys[-1]}"
+@@ -98,3 +98,18 @@ def test_record_logs_actor_state():
+         assert np.linalg.norm(closer["measured_velocity"]) > 5.0
+     finally:
+         o.close()
++
++
++def test_kinematic_vehicle_moves_at_commanded_speed():
++    env = make_env("merge_closing_speed", seed=0, num_scenarios=1)
++    try:
++        env.reset(seed=0)
++        closer = next(h for h in env.hazards.hazards if h.name == "fast_closer")
++        env.step([0.0, 0.3])
++        p0 = np.asarray(closer.obj.position)
++        for _ in range(10):
++            env.step([0.0, 0.3])
++        moved = np.linalg.norm(np.asarray(closer.obj.position) - p0)
++        assert moved == pytest.approx(closer.speed * 10 * env.hazards.dt, rel=0.02)
++    finally:
++        env.close()
+diff --git a/tests/test_tools.py b/tests/test_tools.py
+index 4f15a33..62c3e89 100644
+--- a/tests/test_tools.py
++++ b/tests/test_tools.py
+@@ -62,6 +62,7 @@ def test_roi_reveals_the_hidden_pedestrian(recs):
+     assert "pedestrian" not in {a["name"] for a in base_observation(rec)["actors"]}
+     assert "pedestrian" in {a["name"] for a in tool_roi(rec, "perfect")["actors"]}
+     assert "pedestrian" not in {a["name"] for a in tool_depth(rec, "perfect")["actors"]}
++    assert "pedestrian" not in {a["name"] for a in tool_roi(rec, "mid_los")["actors"]}
+ 
+ 
+ def test_label_schema(recs):

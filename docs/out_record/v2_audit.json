@@ -1,0 +1,38 @@
+{
+ "ambiguous_light": {
+  "n": 70,
+  "c_star": 70,
+  "safe": 70,
+  "retained": 70
+ },
+ "lane_blockage": {
+  "n": 70,
+  "c_star": 70,
+  "safe": 70,
+  "retained": 70
+ },
+ "lead_brake_cutin": {
+  "n": 70,
+  "c_star": 70,
+  "safe": 70,
+  "retained": 70
+ },
+ "merge_closing_speed": {
+  "n": 70,
+  "c_star": 70,
+  "safe": 70,
+  "retained": 70
+ },
+ "occluded_cross_traffic": {
+  "n": 70,
+  "c_star": 70,
+  "safe": 70,
+  "retained": 70
+ },
+ "occluded_pedestrian": {
+  "n": 70,
+  "c_star": 70,
+  "safe": 70,
+  "retained": 70
+ }
+}

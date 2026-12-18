@@ -1,0 +1,225 @@
+{
+ "tau": {
+  "low": 0.3701,
+  "mid": 0.276,
+  "high": 0.12725
+ },
+ "budget": 0.6,
+ "rule": "call the argmax tool if the init-seed-mean predicted gain exceeds tau; tau = max(0, cut giving 0.6 of closed-loop decisions a call), set by closed-loop calibration",
+ "threshold_split": "out/v2_dataset val.jsonl (held out from training)",
+ "diagnostics": {
+  "low": {
+   "val": {
+    "n": 2222,
+    "quantile_cut": 0.24396,
+    "share_above_0": 0.8209,
+    "call_rate_at_tau": 0.5999
+   },
+   "train_in_sample": {
+    "n": 34718,
+    "quantile_cut": 0.25693,
+    "share_above_0": 0.842,
+    "call_rate_at_tau": 0.6
+   }
+  },
+  "mid": {
+   "val": {
+    "n": 2222,
+    "quantile_cut": 0.15923,
+    "share_above_0": 0.7961,
+    "call_rate_at_tau": 0.5999
+   },
+   "train_in_sample": {
+    "n": 34718,
+    "quantile_cut": 0.17666,
+    "share_above_0": 0.8063,
+    "call_rate_at_tau": 0.6
+   }
+  },
+  "high": {
+   "val": {
+    "n": 2222,
+    "quantile_cut": 0.08928,
+    "share_above_0": 0.7349,
+    "call_rate_at_tau": 0.5999
+   },
+   "train_in_sample": {
+    "n": 34718,
+    "quantile_cut": 0.10648,
+    "share_above_0": 0.7483,
+    "call_rate_at_tau": 0.6
+   }
+  }
+ },
+ "train_dirs": [
+  "v2_dataset",
+  "v2_extra_ds",
+  "v3_extra_ds"
+ ],
+ "train_expgain": [
+  "v2_expgain.jsonl",
+  "v2_extra_expgain.jsonl",
+  "v3_extra_expgain.jsonl"
+ ],
+ "n_train": 34718,
+ "init_seeds": [
+  0,
+  1,
+  2
+ ],
+ "hyper": {
+  "hidden": 32,
+  "steps": 300,
+  "lr": 0.01,
+  "l2": 0.001
+ },
+ "feature_names": [
+  "ego_speed",
+  "n_visible",
+  "n_visible_ped",
+  "nearest_visible",
+  "light_known",
+  "light_green",
+  "light_yellow",
+  "light_red",
+  "has_stop",
+  "stop_dist",
+  "margin",
+  "frac_pred_safe",
+  "top_clearance",
+  "top_ttc",
+  "n_near_threshold",
+  "range_uncertainty_near_top",
+  "endpoint_spread",
+  "progress_spread",
+  "occl_top",
+  "occl_mean",
+  "occl_max",
+  "stop_in_reach_light_unknown",
+  "top_is_change",
+  "top_keep",
+  "top_keep_fast",
+  "top_decelerate",
+  "top_stop",
+  "top_change_left",
+  "top_change_right",
+  "div_time",
+  "div_occl",
+  "div_actor_near",
+  "div_lateral",
+  "div_progress",
+  "runner_safe",
+  "runner_clearance",
+  "runner_ttc",
+  "runner_is_change",
+  "light_splits_top2"
+ ],
+ "git": "ffbcebc09a610bf98afc38ef8c6b5d72f6936d50",
+ "tau_open_loop": {
+  "low": 0.24396,
+  "mid": 0.15923,
+  "high": 0.08928
+ },
+ "closed_loop_calibration": {
+  "seeds": [
+   106,
+   108,
+   139,
+   141,
+   154,
+   155,
+   163,
+   180,
+   188,
+   192,
+   202,
+   217,
+   232,
+   243,
+   250,
+   251,
+   256,
+   272,
+   276,
+   301,
+   307,
+   315,
+   317,
+   332,
+   364,
+   366,
+   375,
+   381,
+   386,
+   391
+  ],
+  "tolerance": 0.02,
+  "iterations": [
+   {
+    "iteration": 0,
+    "selector_sha256": "1b8908e42df8f3b38631ed4c33fa3f02405a7a4822349cbe38096540d988cae8",
+    "tau": {
+     "low": 0.24396,
+     "mid": 0.15923,
+     "high": 0.08928
+    },
+    "levels": {
+     "low": {
+      "call_rate": 0.7057,
+      "n_decisions": 1903,
+      "n_episodes": 180,
+      "next_tau": 0.3701,
+      "converged": false
+     },
+     "mid": {
+      "call_rate": 0.7083,
+      "n_decisions": 1851,
+      "n_episodes": 180,
+      "next_tau": 0.276,
+      "converged": false
+     },
+     "high": {
+      "call_rate": 0.6735,
+      "n_decisions": 1844,
+      "n_episodes": 180,
+      "next_tau": 0.12725,
+      "converged": false
+     }
+    }
+   },
+   {
+    "iteration": 1,
+    "selector_sha256": "6fc26473cd134352fde3c2a4123e0940668a717709960e480441edd024b91687",
+    "tau": {
+     "low": 0.3701,
+     "mid": 0.276,
+     "high": 0.12725
+    },
+    "levels": {
+     "low": {
+      "call_rate": 0.6016,
+      "n_decisions": 1870,
+      "n_episodes": 180,
+      "next_tau": 0.37245,
+      "converged": true
+     },
+     "mid": {
+      "call_rate": 0.6054,
+      "n_decisions": 1812,
+      "n_episodes": 180,
+      "next_tau": 0.28305,
+      "converged": true
+     },
+     "high": {
+      "call_rate": 0.608,
+      "n_decisions": 1811,
+      "n_episodes": 180,
+      "next_tau": 0.1334,
+      "converged": true
+     }
+    }
+   }
+  ],
+  "not_converged": []
+ }
+}

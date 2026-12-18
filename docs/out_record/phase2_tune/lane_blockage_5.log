@@ -1,0 +1,61 @@
+lane_blockage            s5   t= 0.5 v= 0.8  c*=keep_fast    safe=SSSSSS         3.1s
+lane_blockage            s5   t= 1.0 v= 1.8  c*=change_left  safe=S.SSSS RETAIN  3.0s
+lane_blockage            s5   t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.0s
+lane_blockage            s5   t= 2.0 v= 3.9  c*=decelerate   safe=..SS.. RETAIN  3.1s
+lane_blockage            s5   t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  2.9s
+lane_blockage            s5   t= 3.0 v= 5.9  c*=stop         safe=...S.. RETAIN  2.9s
+lane_blockage            s5   t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  2.7s
+lane_blockage            s5   t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  1.8s
+lane_blockage            s5   t= 4.5 v= 8.2  c*=stop         safe=......         1.3s
+lane_blockage            s5   t= 5.0 v= 8.2  c*=keep_fast    safe=......         1.1s
+lane_blockage            s5   t= 5.5  skipped (prefix ended episode: crash_object); later decisions for this seed skipped too
+lane_blockage            s6   t= 0.5 v= 0.8  c*=keep_fast    safe=SSSSSS         3.0s
+lane_blockage            s6   t= 1.0 v= 1.8  c*=keep_fast    safe=SSSSSS         3.0s
+lane_blockage            s6   t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.0s
+lane_blockage            s6   t= 2.0 v= 3.9  c*=change_left  safe=S.SSS. RETAIN  3.0s
+lane_blockage            s6   t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.0s
+lane_blockage            s6   t= 3.0 v= 5.9  c*=decelerate   safe=..SS.. RETAIN  2.9s
+lane_blockage            s6   t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  2.8s
+lane_blockage            s6   t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.0s
+lane_blockage            s6   t= 4.5 v= 8.2  c*=stop         safe=......         1.5s
+lane_blockage            s6   t= 5.0 v= 8.2  c*=change_left  safe=......         1.2s
+lane_blockage            s6   t= 5.5  skipped (prefix ended episode: crash_object); later decisions for this seed skipped too
+lane_blockage            s7   t= 0.5 v= 0.7  c*=keep_fast    safe=SSSSSS         3.5s
+lane_blockage            s7   t= 1.0 v= 1.7  c*=keep_fast    safe=SSSSSS         3.5s
+lane_blockage            s7   t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.5s
+lane_blockage            s7   t= 2.0 v= 3.8  c*=change_left  safe=S.SSS. RETAIN  3.5s
+lane_blockage            s7   t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.4s
+lane_blockage            s7   t= 3.0 v= 5.9  c*=decelerate   safe=..SS.. RETAIN  3.2s
+lane_blockage            s7   t= 3.5 v= 6.9  c*=stop         safe=...S.. RETAIN  2.9s
+lane_blockage            s7   t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.2s
+lane_blockage            s7   t= 4.5 v= 8.2  c*=keep_fast    safe=......         1.6s
+lane_blockage            s7   t= 5.0 v= 8.3  c*=decelerate   safe=......         1.3s
+lane_blockage            s7   t= 5.5  skipped (prefix ended episode: crash_object); later decisions for this seed skipped too
+lane_blockage            s8   t= 0.5 v= 0.7  c*=keep_fast    safe=SSSSSS         3.0s
+lane_blockage            s8   t= 1.0 v= 1.7  c*=keep_fast    safe=SSSSSS         2.9s
+lane_blockage            s8   t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.0s
+lane_blockage            s8   t= 2.0 v= 3.8  c*=change_left  safe=S.SSSS RETAIN  3.0s
+lane_blockage            s8   t= 2.5 v= 4.8  c*=decelerate   safe=..SS.. RETAIN  3.0s
+lane_blockage            s8   t= 3.0 v= 5.9  c*=decelerate   safe=..SS.. RETAIN  3.0s
+lane_blockage            s8   t= 3.5 v= 6.9  c*=stop         safe=...S.. RETAIN  2.9s
+lane_blockage            s8   t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.7s
+lane_blockage            s8   t= 4.5 v= 8.2  c*=stop         safe=...S.. RETAIN  1.9s
+lane_blockage            s8   t= 5.0 v= 8.3  c*=stop         safe=......         1.4s
+lane_blockage            s8   t= 5.5 v= 8.2  c*=change_right safe=......         1.2s
+lane_blockage            s8   t= 6.0  skipped (prefix ended episode: crash_object); later decisions for this seed skipped too
+lane_blockage            s9   t= 0.5 v= 0.8  c*=keep_fast    safe=SSSSSS         3.0s
+lane_blockage            s9   t= 1.0 v= 1.8  c*=keep_fast    safe=SSSSSS         2.9s
+lane_blockage            s9   t= 1.5 v= 2.9  c*=change_left  safe=S.SSSS RETAIN  3.0s
+lane_blockage            s9   t= 2.0 v= 3.9  c*=change_left  safe=S.SSS. RETAIN  3.0s
+lane_blockage            s9   t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.0s
+lane_blockage            s9   t= 3.0 v= 6.0  c*=stop         safe=...S.. RETAIN  2.9s
+lane_blockage            s9   t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  2.8s
+lane_blockage            s9   t= 4.0 v= 8.0  c*=stop         safe=......         2.0s
+lane_blockage            s9   t= 4.5 v= 8.2  c*=stop         safe=......         1.8s
+lane_blockage            s9   t= 5.0 v= 8.2  c*=decelerate   safe=......         1.3s
+lane_blockage            s9   t= 5.5  skipped (prefix ended episode: crash_object); later decisions for this seed skipped too
+
+family                   decisions retained
+lane_blockage                   51       31
+
+wrote out/phase2_tune/lane_blockage_5.jsonl

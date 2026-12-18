@@ -1,0 +1,7 @@
+val   low  n=2222  random 0.3938  uncertainty_margin 0.4179  ego_speed 0.3990  candidate_spread 0.3987  fixed_schedule 0.3936  scene_only 0.4968  candidate_only 0.5055  plandiscrim 0.5146  fair_ceiling 0.5528
+val   mid  n=2222  random 0.3410  uncertainty_margin 0.3699  ego_speed 0.3476  candidate_spread 0.3472  fixed_schedule 0.3479  scene_only 0.4329  candidate_only 0.4443  plandiscrim 0.4498  fair_ceiling 0.4930
+val   high n=2222  random 0.2823  uncertainty_margin 0.2915  ego_speed 0.2855  candidate_spread 0.2850  fixed_schedule 0.2875  scene_only 0.3420  candidate_only 0.3598  plandiscrim 0.3677  fair_ceiling 0.3975
+test  low  n=2235  random 0.3575  uncertainty_margin 0.3843  ego_speed 0.3806  candidate_spread 0.3805  fixed_schedule 0.3679  scene_only 0.4564  candidate_only 0.4710  plandiscrim 0.4808  fair_ceiling 0.5127
+test  mid  n=2235  random 0.2996  uncertainty_margin 0.3263  ego_speed 0.3210  candidate_spread 0.3211  fixed_schedule 0.3128  scene_only 0.3789  candidate_only 0.4011  plandiscrim 0.4074  fair_ceiling 0.4412
+test  high n=2235  random 0.2489  uncertainty_margin 0.2561  ego_speed 0.2637  candidate_spread 0.2636  fixed_schedule 0.2568  scene_only 0.3091  candidate_only 0.3265  plandiscrim 0.3330  fair_ceiling 0.3647
+{"val": {"H1": true, "H2": true}, "test": {"H1": true, "H2": true}}

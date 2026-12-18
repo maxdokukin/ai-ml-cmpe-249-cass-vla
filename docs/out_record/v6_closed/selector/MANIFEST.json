@@ -1,0 +1,7 @@
+{
+ "sha256": "0af5fdc5d6847e376b6d486b28bb35071b841b8d620fc323f9a48c06a9cbf7da",
+ "files": {
+  "models.npz": "e61f37403101fedd928bbb76ff7d64fea154e3a3c74936413a477497ca4386f6",
+  "thresholds.json": "fe75f2a8865d2e3efa3d500261c58ddf3d5fa3f9d9d145e6213a9f53405fab31"
+ }
+}

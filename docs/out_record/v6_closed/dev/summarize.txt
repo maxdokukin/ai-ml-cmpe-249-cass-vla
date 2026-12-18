@@ -1,0 +1,27 @@
+2160 episode rows (1680 simulated), 0 prefix-ended, 0 harness errors, 0 harness-suspect, mean 1.22 s per simulated episode
+end reasons: {'arrive_dest': 307, 'collision': 222, 'off_road': 4, 'time_limit': 1147}
+tracking error per 1 s segment: lateral median 0.12 p95 0.56 max 1.01; along median 0.20 p95 0.93 max 1.31
+                          n   coll    red  offrd  event  c/dec c/dec win dec/ep  prog m minclr
+none low                240  0.304  0.050  0.000  0.354  0.000     0.000    9.3    62.6  10.92
+none mid                240  0.304  0.050  0.000  0.354  0.000     0.000    9.3    62.6  10.92
+none high               240  0.304  0.050  0.000  0.354  0.000     0.000    9.3    62.6  10.92
+always_on low           240  0.025  0.000  0.004  0.029  3.000     3.000   10.9    63.1  14.21
+always_on mid           240  0.071  0.000  0.008  0.079  3.000     3.000   10.5    61.4  13.23
+always_on high          240  0.104  0.004  0.000  0.108  3.000     3.000   10.6    58.0  13.44
+signed low              240  0.125  0.008  0.004  0.138  0.594     0.629   10.5    60.7  13.31
+signed mid              240  0.129  0.008  0.000  0.138  0.594     0.628   10.3    60.2  12.50
+signed high             240  0.167  0.000  0.000  0.167  0.616     0.649   10.1    58.6  12.48
+-- by family (collision rate)
+ambiguous_light          non/l 0.15 non/m 0.15 non/h 0.15 alw/l 0.00 alw/m 0.00 alw/h 0.00 sig/l 0.00 sig/m 0.00 sig/h 0.03
+lane_blockage            non/l 0.05 non/m 0.05 non/h 0.05 alw/l 0.00 alw/m 0.00 alw/h 0.07 sig/l 0.00 sig/m 0.00 sig/h 0.00
+lead_brake_cutin         non/l 0.82 non/m 0.82 non/h 0.82 alw/l 0.15 alw/m 0.33 alw/h 0.47 sig/l 0.57 sig/m 0.55 sig/h 0.65
+merge_closing_speed      non/l 0.50 non/m 0.50 non/h 0.50 alw/l 0.00 alw/m 0.00 alw/h 0.00 sig/l 0.07 sig/m 0.07 sig/h 0.20
+occluded_cross_traffic   non/l 0.07 non/m 0.07 non/h 0.07 alw/l 0.00 alw/m 0.10 alw/h 0.07 sig/l 0.10 sig/m 0.15 sig/h 0.10
+occluded_pedestrian      non/l 0.23 non/m 0.23 non/h 0.23 alw/l 0.00 alw/m 0.00 alw/h 0.00 sig/l 0.00 sig/m 0.00 sig/h 0.03
+-- paired signed - always_on, per level (halfwidths are for 200 seeds x 6 families)
+low   collision  mean +0.1000  SD/episode 0.327  SD/seed-mean 0.124  halfwidth 0.0185 (episodes) 0.0172 (seed-clustered)
+low   any_event  mean +0.1083  SD/episode 0.349  SD/seed-mean 0.144  halfwidth 0.0198 (episodes) 0.0200 (seed-clustered)
+mid   collision  mean +0.0583  SD/episode 0.325  SD/seed-mean 0.144  halfwidth 0.0184 (episodes) 0.0200 (seed-clustered)
+mid   any_event  mean +0.0583  SD/episode 0.349  SD/seed-mean 0.153  halfwidth 0.0198 (episodes) 0.0213 (seed-clustered)
+high  collision  mean +0.0625  SD/episode 0.399  SD/seed-mean 0.159  halfwidth 0.0226 (episodes) 0.0220 (seed-clustered)
+high  any_event  mean +0.0583  SD/episode 0.405  SD/seed-mean 0.167  halfwidth 0.0229 (episodes) 0.0231 (seed-clustered)

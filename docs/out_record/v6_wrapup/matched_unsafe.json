@@ -1,0 +1,1772 @@
+{
+ "note": "descriptive, on the second final (seeds 1060-1159); budgets 0.1/0.3/1.0 not pre-registered, 0.6 is P4's budget",
+ "budgets": [
+  0.1,
+  0.3,
+  0.6,
+  1.0
+ ],
+ "ci": "95% paired seed bootstrap, 1000 resamples (eval_baselines.seed_boot, rng 0), difference to always_on",
+ "max_abs_dev_vs_stored_curve": {
+  "geom": 0.0001000000000000445,
+  "vlm": 9.999999999998899e-05
+ },
+ "levels": {
+  "low": {
+   "same_budget": {
+    "signed-uncertainty_margin": {
+     "0.1": {
+      "acc_diff": 0.0774,
+      "acc_diff_ci95": [
+       0.0704,
+       0.0846
+      ],
+      "unsafe_diff": -0.0771,
+      "unsafe_diff_ci95": [
+       -0.0846,
+       -0.0694
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.1344,
+      "acc_diff_ci95": [
+       0.1234,
+       0.1457
+      ],
+      "unsafe_diff": -0.1336,
+      "unsafe_diff_ci95": [
+       -0.1435,
+       -0.1238
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.145,
+      "acc_diff_ci95": [
+       0.1322,
+       0.1598
+      ],
+      "unsafe_diff": -0.1341,
+      "unsafe_diff_ci95": [
+       -0.1464,
+       -0.1224
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0446,
+      "acc_diff_ci95": [
+       0.0342,
+       0.0559
+      ],
+      "unsafe_diff": -0.0571,
+      "unsafe_diff_ci95": [
+       -0.0689,
+       -0.0453
+      ]
+     }
+    },
+    "signed-signed_scene": {
+     "0.1": {
+      "acc_diff": 0.0072,
+      "acc_diff_ci95": [
+       0.0008,
+       0.0133
+      ],
+      "unsafe_diff": -0.0035,
+      "unsafe_diff_ci95": [
+       -0.0098,
+       0.0022
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.0257,
+      "acc_diff_ci95": [
+       0.0154,
+       0.0357
+      ],
+      "unsafe_diff": -0.0061,
+      "unsafe_diff_ci95": [
+       -0.0162,
+       0.004
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.0301,
+      "acc_diff_ci95": [
+       0.0237,
+       0.0369
+      ],
+      "unsafe_diff": -0.0284,
+      "unsafe_diff_ci95": [
+       -0.0346,
+       -0.0222
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0078,
+      "acc_diff_ci95": [
+       0.0027,
+       0.0129
+      ],
+      "unsafe_diff": -0.0079,
+      "unsafe_diff_ci95": [
+       -0.0134,
+       -0.0028
+      ]
+     }
+    },
+    "signed-frozen": {
+     "0.1": {
+      "acc_diff": -0.0041,
+      "acc_diff_ci95": [
+       -0.0083,
+       0.0001
+      ],
+      "unsafe_diff": 0.0001,
+      "unsafe_diff_ci95": [
+       -0.0038,
+       0.0041
+      ]
+     },
+     "0.3": {
+      "acc_diff": -0.0059,
+      "acc_diff_ci95": [
+       -0.0147,
+       0.0028
+      ],
+      "unsafe_diff": 0.003,
+      "unsafe_diff_ci95": [
+       -0.0058,
+       0.0114
+      ]
+     },
+     "0.6": {
+      "acc_diff": -0.0019,
+      "acc_diff_ci95": [
+       -0.0065,
+       0.0028
+      ],
+      "unsafe_diff": -0.0058,
+      "unsafe_diff_ci95": [
+       -0.0095,
+       -0.0019
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0272,
+      "acc_diff_ci95": [
+       0.0205,
+       0.0344
+      ],
+      "unsafe_diff": -0.0266,
+      "unsafe_diff_ci95": [
+       -0.0325,
+       -0.0206
+      ]
+     }
+    },
+    "signed_vlm-signed": {
+     "0.1": {
+      "acc_diff": 0.0065,
+      "acc_diff_ci95": [
+       0.0004,
+       0.0131
+      ],
+      "unsafe_diff": -0.004,
+      "unsafe_diff_ci95": [
+       -0.0107,
+       0.0023
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.0251,
+      "acc_diff_ci95": [
+       0.0157,
+       0.0348
+      ],
+      "unsafe_diff": -0.0226,
+      "unsafe_diff_ci95": [
+       -0.0319,
+       -0.0142
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.0164,
+      "acc_diff_ci95": [
+       0.0109,
+       0.0218
+      ],
+      "unsafe_diff": -0.0119,
+      "unsafe_diff_ci95": [
+       -0.0163,
+       -0.0068
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0129,
+      "acc_diff_ci95": [
+       0.0083,
+       0.0176
+      ],
+      "unsafe_diff": -0.0112,
+      "unsafe_diff_ci95": [
+       -0.0153,
+       -0.0072
+      ]
+     }
+    }
+   },
+   "n_decisions": 4922,
+   "n_seeds": 100,
+   "always_on": {
+    "acc": 0.5853,
+    "unsafe": 0.3145,
+    "calls_per_decision": 3
+   },
+   "methods": {
+    "signed": {
+     "0.1": {
+      "acc": 0.3117,
+      "unsafe": 0.58,
+      "call_rate": 0.1,
+      "acc_diff": -0.2737,
+      "acc_diff_ci95": [
+       -0.2885,
+       -0.2604
+      ],
+      "unsafe_diff": 0.2655,
+      "unsafe_diff_ci95": [
+       0.2497,
+       0.2817
+      ]
+     },
+     "0.3": {
+      "acc": 0.4539,
+      "unsafe": 0.4506,
+      "call_rate": 0.3001,
+      "acc_diff": -0.1314,
+      "acc_diff_ci95": [
+       -0.1462,
+       -0.1165
+      ],
+      "unsafe_diff": 0.1361,
+      "unsafe_diff_ci95": [
+       0.1192,
+       0.1519
+      ]
+     },
+     "0.6": {
+      "acc": 0.5918,
+      "unsafe": 0.3015,
+      "call_rate": 0.6,
+      "acc_diff": 0.0064,
+      "acc_diff_ci95": [
+       -0.0016,
+       0.0153
+      ],
+      "unsafe_diff": -0.013,
+      "unsafe_diff_ci95": [
+       -0.0211,
+       -0.0046
+      ]
+     },
+     "1.0": {
+      "acc": 0.6025,
+      "unsafe": 0.2987,
+      "call_rate": 0.8478,
+      "acc_diff": 0.0172,
+      "acc_diff_ci95": [
+       0.0102,
+       0.0248
+      ],
+      "unsafe_diff": -0.0158,
+      "unsafe_diff_ci95": [
+       -0.0225,
+       -0.009
+      ]
+     }
+    },
+    "frozen": {
+     "0.1": {
+      "acc": 0.3157,
+      "unsafe": 0.5798,
+      "call_rate": 0.1,
+      "acc_diff": -0.2696,
+      "acc_diff_ci95": [
+       -0.2838,
+       -0.2561
+      ],
+      "unsafe_diff": 0.2653,
+      "unsafe_diff_ci95": [
+       0.2498,
+       0.2813
+      ]
+     },
+     "0.3": {
+      "acc": 0.4598,
+      "unsafe": 0.4476,
+      "call_rate": 0.3001,
+      "acc_diff": -0.1255,
+      "acc_diff_ci95": [
+       -0.1381,
+       -0.1134
+      ],
+      "unsafe_diff": 0.1331,
+      "unsafe_diff_ci95": [
+       0.1194,
+       0.146
+      ]
+     },
+     "0.6": {
+      "acc": 0.5937,
+      "unsafe": 0.3073,
+      "call_rate": 0.6,
+      "acc_diff": 0.0083,
+      "acc_diff_ci95": [
+       0.001,
+       0.0167
+      ],
+      "unsafe_diff": -0.0072,
+      "unsafe_diff_ci95": [
+       -0.015,
+       0.0012
+      ]
+     },
+     "1.0": {
+      "acc": 0.5753,
+      "unsafe": 0.3253,
+      "call_rate": 1.0,
+      "acc_diff": -0.01,
+      "acc_diff_ci95": [
+       -0.0163,
+       -0.0041
+      ],
+      "unsafe_diff": 0.0108,
+      "unsafe_diff_ci95": [
+       0.0054,
+       0.0166
+      ]
+     }
+    },
+    "signed_scene": {
+     "0.1": {
+      "acc": 0.3045,
+      "unsafe": 0.5834,
+      "call_rate": 0.1,
+      "acc_diff": -0.2808,
+      "acc_diff_ci95": [
+       -0.2958,
+       -0.2671
+      ],
+      "unsafe_diff": 0.2689,
+      "unsafe_diff_ci95": [
+       0.2526,
+       0.2847
+      ]
+     },
+     "0.3": {
+      "acc": 0.4283,
+      "unsafe": 0.4567,
+      "call_rate": 0.3001,
+      "acc_diff": -0.157,
+      "acc_diff_ci95": [
+       -0.1702,
+       -0.1441
+      ],
+      "unsafe_diff": 0.1422,
+      "unsafe_diff_ci95": [
+       0.1283,
+       0.1549
+      ]
+     },
+     "0.6": {
+      "acc": 0.5617,
+      "unsafe": 0.3299,
+      "call_rate": 0.6,
+      "acc_diff": -0.0236,
+      "acc_diff_ci95": [
+       -0.0322,
+       -0.0145
+      ],
+      "unsafe_diff": 0.0154,
+      "unsafe_diff_ci95": [
+       0.0064,
+       0.0241
+      ]
+     },
+     "1.0": {
+      "acc": 0.5947,
+      "unsafe": 0.3066,
+      "call_rate": 0.9394,
+      "acc_diff": 0.0094,
+      "acc_diff_ci95": [
+       0.0037,
+       0.0155
+      ],
+      "unsafe_diff": -0.0079,
+      "unsafe_diff_ci95": [
+       -0.0138,
+       -0.0021
+      ]
+     }
+    },
+    "uncertainty_margin": {
+     "0.1": {
+      "acc": 0.2343,
+      "unsafe": 0.657,
+      "call_rate": 0.1,
+      "acc_diff": -0.3511,
+      "acc_diff_ci95": [
+       -0.3668,
+       -0.3358
+      ],
+      "unsafe_diff": 0.3425,
+      "unsafe_diff_ci95": [
+       0.3262,
+       0.3599
+      ]
+     },
+     "0.3": {
+      "acc": 0.3196,
+      "unsafe": 0.5841,
+      "call_rate": 0.3001,
+      "acc_diff": -0.2657,
+      "acc_diff_ci95": [
+       -0.281,
+       -0.2503
+      ],
+      "unsafe_diff": 0.2696,
+      "unsafe_diff_ci95": [
+       0.2532,
+       0.2859
+      ]
+     },
+     "0.6": {
+      "acc": 0.4468,
+      "unsafe": 0.4356,
+      "call_rate": 0.6,
+      "acc_diff": -0.1386,
+      "acc_diff_ci95": [
+       -0.1509,
+       -0.1261
+      ],
+      "unsafe_diff": 0.1211,
+      "unsafe_diff_ci95": [
+       0.1094,
+       0.1332
+      ]
+     },
+     "1.0": {
+      "acc": 0.5579,
+      "unsafe": 0.3557,
+      "call_rate": 1.0,
+      "acc_diff": -0.0274,
+      "acc_diff_ci95": [
+       -0.0369,
+       -0.0183
+      ],
+      "unsafe_diff": 0.0412,
+      "unsafe_diff_ci95": [
+       0.0317,
+       0.0514
+      ]
+     }
+    },
+    "vlm_run/signed": {
+     "0.1": {
+      "acc": 0.3117,
+      "unsafe": 0.58,
+      "call_rate": 0.1,
+      "acc_diff": -0.2737,
+      "acc_diff_ci95": [
+       -0.2885,
+       -0.2604
+      ],
+      "unsafe_diff": 0.2655,
+      "unsafe_diff_ci95": [
+       0.2497,
+       0.2817
+      ]
+     },
+     "0.3": {
+      "acc": 0.4539,
+      "unsafe": 0.4506,
+      "call_rate": 0.3001,
+      "acc_diff": -0.1314,
+      "acc_diff_ci95": [
+       -0.1462,
+       -0.1165
+      ],
+      "unsafe_diff": 0.1361,
+      "unsafe_diff_ci95": [
+       0.1192,
+       0.1519
+      ]
+     },
+     "0.6": {
+      "acc": 0.5918,
+      "unsafe": 0.3015,
+      "call_rate": 0.6,
+      "acc_diff": 0.0064,
+      "acc_diff_ci95": [
+       -0.0016,
+       0.0153
+      ],
+      "unsafe_diff": -0.013,
+      "unsafe_diff_ci95": [
+       -0.0211,
+       -0.0046
+      ]
+     },
+     "1.0": {
+      "acc": 0.6025,
+      "unsafe": 0.2987,
+      "call_rate": 0.8478,
+      "acc_diff": 0.0172,
+      "acc_diff_ci95": [
+       0.0102,
+       0.0248
+      ],
+      "unsafe_diff": -0.0158,
+      "unsafe_diff_ci95": [
+       -0.0225,
+       -0.009
+      ]
+     }
+    },
+    "signed_vlm": {
+     "0.1": {
+      "acc": 0.3182,
+      "unsafe": 0.576,
+      "call_rate": 0.1,
+      "acc_diff": -0.2672,
+      "acc_diff_ci95": [
+       -0.2816,
+       -0.2534
+      ],
+      "unsafe_diff": 0.2615,
+      "unsafe_diff_ci95": [
+       0.2457,
+       0.2769
+      ]
+     },
+     "0.3": {
+      "acc": 0.4791,
+      "unsafe": 0.428,
+      "call_rate": 0.3001,
+      "acc_diff": -0.1063,
+      "acc_diff_ci95": [
+       -0.118,
+       -0.0948
+      ],
+      "unsafe_diff": 0.1135,
+      "unsafe_diff_ci95": [
+       0.1,
+       0.1266
+      ]
+     },
+     "0.6": {
+      "acc": 0.6082,
+      "unsafe": 0.2897,
+      "call_rate": 0.6,
+      "acc_diff": 0.0228,
+      "acc_diff_ci95": [
+       0.0159,
+       0.0299
+      ],
+      "unsafe_diff": -0.0249,
+      "unsafe_diff_ci95": [
+       -0.0318,
+       -0.0174
+      ]
+     },
+     "1.0": {
+      "acc": 0.6155,
+      "unsafe": 0.2874,
+      "call_rate": 0.8251,
+      "acc_diff": 0.0301,
+      "acc_diff_ci95": [
+       0.0242,
+       0.0366
+      ],
+      "unsafe_diff": -0.0271,
+      "unsafe_diff_ci95": [
+       -0.0333,
+       -0.0203
+      ]
+     }
+    }
+   }
+  },
+  "mid": {
+   "same_budget": {
+    "signed-uncertainty_margin": {
+     "0.1": {
+      "acc_diff": 0.075,
+      "acc_diff_ci95": [
+       0.0683,
+       0.0814
+      ],
+      "unsafe_diff": -0.0706,
+      "unsafe_diff_ci95": [
+       -0.0777,
+       -0.0629
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.1172,
+      "acc_diff_ci95": [
+       0.1055,
+       0.1308
+      ],
+      "unsafe_diff": -0.1264,
+      "unsafe_diff_ci95": [
+       -0.1383,
+       -0.1144
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.1309,
+      "acc_diff_ci95": [
+       0.1191,
+       0.1437
+      ],
+      "unsafe_diff": -0.124,
+      "unsafe_diff_ci95": [
+       -0.1359,
+       -0.1123
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0629,
+      "acc_diff_ci95": [
+       0.0527,
+       0.073
+      ],
+      "unsafe_diff": -0.0754,
+      "unsafe_diff_ci95": [
+       -0.0867,
+       -0.0651
+      ]
+     }
+    },
+    "signed-signed_scene": {
+     "0.1": {
+      "acc_diff": 0.0098,
+      "acc_diff_ci95": [
+       0.0041,
+       0.016
+      ],
+      "unsafe_diff": -0.005,
+      "unsafe_diff_ci95": [
+       -0.0102,
+       0.0003
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.0268,
+      "acc_diff_ci95": [
+       0.018,
+       0.036
+      ],
+      "unsafe_diff": -0.0133,
+      "unsafe_diff_ci95": [
+       -0.0216,
+       -0.0053
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.0352,
+      "acc_diff_ci95": [
+       0.029,
+       0.0422
+      ],
+      "unsafe_diff": -0.0297,
+      "unsafe_diff_ci95": [
+       -0.0355,
+       -0.0239
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0197,
+      "acc_diff_ci95": [
+       0.0131,
+       0.0258
+      ],
+      "unsafe_diff": -0.0185,
+      "unsafe_diff_ci95": [
+       -0.0246,
+       -0.0126
+      ]
+     }
+    },
+    "signed-frozen": {
+     "0.1": {
+      "acc_diff": 0.0012,
+      "acc_diff_ci95": [
+       -0.007,
+       0.0088
+      ],
+      "unsafe_diff": 0.0009,
+      "unsafe_diff_ci95": [
+       -0.007,
+       0.0085
+      ]
+     },
+     "0.3": {
+      "acc_diff": -0.0034,
+      "acc_diff_ci95": [
+       -0.0093,
+       0.0019
+      ],
+      "unsafe_diff": -0.0027,
+      "unsafe_diff_ci95": [
+       -0.0092,
+       0.0033
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.0025,
+      "acc_diff_ci95": [
+       -0.0017,
+       0.0069
+      ],
+      "unsafe_diff": -0.013,
+      "unsafe_diff_ci95": [
+       -0.017,
+       -0.009
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0476,
+      "acc_diff_ci95": [
+       0.0404,
+       0.0554
+      ],
+      "unsafe_diff": -0.047,
+      "unsafe_diff_ci95": [
+       -0.0539,
+       -0.0399
+      ]
+     }
+    },
+    "signed_vlm-signed": {
+     "0.1": {
+      "acc_diff": 0.0054,
+      "acc_diff_ci95": [
+       -0.001,
+       0.0119
+      ],
+      "unsafe_diff": -0.0062,
+      "unsafe_diff_ci95": [
+       -0.0136,
+       0.0003
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.0176,
+      "acc_diff_ci95": [
+       0.011,
+       0.0239
+      ],
+      "unsafe_diff": -0.011,
+      "unsafe_diff_ci95": [
+       -0.0178,
+       -0.0054
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.0118,
+      "acc_diff_ci95": [
+       0.0069,
+       0.017
+      ],
+      "unsafe_diff": -0.0041,
+      "unsafe_diff_ci95": [
+       -0.0086,
+       0.0004
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.01,
+      "acc_diff_ci95": [
+       0.0056,
+       0.0153
+      ],
+      "unsafe_diff": -0.0091,
+      "unsafe_diff_ci95": [
+       -0.014,
+       -0.0048
+      ]
+     }
+    }
+   },
+   "n_decisions": 4922,
+   "n_seeds": 100,
+   "always_on": {
+    "acc": 0.49,
+    "unsafe": 0.3881,
+    "calls_per_decision": 3
+   },
+   "methods": {
+    "signed": {
+     "0.1": {
+      "acc": 0.2993,
+      "unsafe": 0.5952,
+      "call_rate": 0.1,
+      "acc_diff": -0.1908,
+      "acc_diff_ci95": [
+       -0.2072,
+       -0.1745
+      ],
+      "unsafe_diff": 0.2072,
+      "unsafe_diff_ci95": [
+       0.1889,
+       0.2246
+      ]
+     },
+     "0.3": {
+      "acc": 0.41,
+      "unsafe": 0.4817,
+      "call_rate": 0.3001,
+      "acc_diff": -0.08,
+      "acc_diff_ci95": [
+       -0.0934,
+       -0.0663
+      ],
+      "unsafe_diff": 0.0937,
+      "unsafe_diff_ci95": [
+       0.0784,
+       0.1083
+      ]
+     },
+     "0.6": {
+      "acc": 0.5208,
+      "unsafe": 0.363,
+      "call_rate": 0.6,
+      "acc_diff": 0.0307,
+      "acc_diff_ci95": [
+       0.0212,
+       0.0404
+      ],
+      "unsafe_diff": -0.0251,
+      "unsafe_diff_ci95": [
+       -0.0351,
+       -0.0156
+      ]
+     },
+     "1.0": {
+      "acc": 0.5272,
+      "unsafe": 0.3663,
+      "call_rate": 0.8093,
+      "acc_diff": 0.0371,
+      "acc_diff_ci95": [
+       0.0288,
+       0.0455
+      ],
+      "unsafe_diff": -0.0217,
+      "unsafe_diff_ci95": [
+       -0.0312,
+       -0.0131
+      ]
+     }
+    },
+    "frozen": {
+     "0.1": {
+      "acc": 0.298,
+      "unsafe": 0.5943,
+      "call_rate": 0.1,
+      "acc_diff": -0.192,
+      "acc_diff_ci95": [
+       -0.2058,
+       -0.1784
+      ],
+      "unsafe_diff": 0.2062,
+      "unsafe_diff_ci95": [
+       0.1884,
+       0.222
+      ]
+     },
+     "0.3": {
+      "acc": 0.4134,
+      "unsafe": 0.4844,
+      "call_rate": 0.3001,
+      "acc_diff": -0.0767,
+      "acc_diff_ci95": [
+       -0.0885,
+       -0.0647
+      ],
+      "unsafe_diff": 0.0964,
+      "unsafe_diff_ci95": [
+       0.0827,
+       0.1097
+      ]
+     },
+     "0.6": {
+      "acc": 0.5183,
+      "unsafe": 0.376,
+      "call_rate": 0.6,
+      "acc_diff": 0.0282,
+      "acc_diff_ci95": [
+       0.0201,
+       0.0368
+      ],
+      "unsafe_diff": -0.0121,
+      "unsafe_diff_ci95": [
+       -0.0215,
+       -0.0026
+      ]
+     },
+     "1.0": {
+      "acc": 0.4795,
+      "unsafe": 0.4133,
+      "call_rate": 1.0,
+      "acc_diff": -0.0105,
+      "acc_diff_ci95": [
+       -0.0176,
+       -0.0029
+      ],
+      "unsafe_diff": 0.0253,
+      "unsafe_diff_ci95": [
+       0.019,
+       0.0313
+      ]
+     }
+    },
+    "signed_scene": {
+     "0.1": {
+      "acc": 0.2894,
+      "unsafe": 0.6002,
+      "call_rate": 0.1,
+      "acc_diff": -0.2006,
+      "acc_diff_ci95": [
+       -0.2165,
+       -0.1858
+      ],
+      "unsafe_diff": 0.2122,
+      "unsafe_diff_ci95": [
+       0.1938,
+       0.2297
+      ]
+     },
+     "0.3": {
+      "acc": 0.3832,
+      "unsafe": 0.4951,
+      "call_rate": 0.3001,
+      "acc_diff": -0.1069,
+      "acc_diff_ci95": [
+       -0.1182,
+       -0.0949
+      ],
+      "unsafe_diff": 0.107,
+      "unsafe_diff_ci95": [
+       0.092,
+       0.121
+      ]
+     },
+     "0.6": {
+      "acc": 0.4856,
+      "unsafe": 0.3927,
+      "call_rate": 0.6,
+      "acc_diff": -0.0045,
+      "acc_diff_ci95": [
+       -0.0136,
+       0.0053
+      ],
+      "unsafe_diff": 0.0046,
+      "unsafe_diff_ci95": [
+       -0.0051,
+       0.0133
+      ]
+     },
+     "1.0": {
+      "acc": 0.5074,
+      "unsafe": 0.3848,
+      "call_rate": 0.9065,
+      "acc_diff": 0.0174,
+      "acc_diff_ci95": [
+       0.01,
+       0.0243
+      ],
+      "unsafe_diff": -0.0033,
+      "unsafe_diff_ci95": [
+       -0.0099,
+       0.0036
+      ]
+     }
+    },
+    "uncertainty_margin": {
+     "0.1": {
+      "acc": 0.2243,
+      "unsafe": 0.6658,
+      "call_rate": 0.1,
+      "acc_diff": -0.2657,
+      "acc_diff_ci95": [
+       -0.2811,
+       -0.2504
+      ],
+      "unsafe_diff": 0.2777,
+      "unsafe_diff_ci95": [
+       0.258,
+       0.2959
+      ]
+     },
+     "0.3": {
+      "acc": 0.2928,
+      "unsafe": 0.6081,
+      "call_rate": 0.3001,
+      "acc_diff": -0.1973,
+      "acc_diff_ci95": [
+       -0.2119,
+       -0.1818
+      ],
+      "unsafe_diff": 0.22,
+      "unsafe_diff_ci95": [
+       0.2023,
+       0.2369
+      ]
+     },
+     "0.6": {
+      "acc": 0.3899,
+      "unsafe": 0.487,
+      "call_rate": 0.6,
+      "acc_diff": -0.1002,
+      "acc_diff_ci95": [
+       -0.1135,
+       -0.086
+      ],
+      "unsafe_diff": 0.0989,
+      "unsafe_diff_ci95": [
+       0.0853,
+       0.1127
+      ]
+     },
+     "1.0": {
+      "acc": 0.4642,
+      "unsafe": 0.4417,
+      "call_rate": 1.0,
+      "acc_diff": -0.0258,
+      "acc_diff_ci95": [
+       -0.0357,
+       -0.0163
+      ],
+      "unsafe_diff": 0.0536,
+      "unsafe_diff_ci95": [
+       0.0442,
+       0.0637
+      ]
+     }
+    },
+    "vlm_run/signed": {
+     "0.1": {
+      "acc": 0.2993,
+      "unsafe": 0.5952,
+      "call_rate": 0.1,
+      "acc_diff": -0.1908,
+      "acc_diff_ci95": [
+       -0.2072,
+       -0.1745
+      ],
+      "unsafe_diff": 0.2072,
+      "unsafe_diff_ci95": [
+       0.1889,
+       0.2246
+      ]
+     },
+     "0.3": {
+      "acc": 0.41,
+      "unsafe": 0.4817,
+      "call_rate": 0.3001,
+      "acc_diff": -0.08,
+      "acc_diff_ci95": [
+       -0.0934,
+       -0.0663
+      ],
+      "unsafe_diff": 0.0937,
+      "unsafe_diff_ci95": [
+       0.0784,
+       0.1083
+      ]
+     },
+     "0.6": {
+      "acc": 0.5208,
+      "unsafe": 0.363,
+      "call_rate": 0.6,
+      "acc_diff": 0.0307,
+      "acc_diff_ci95": [
+       0.0212,
+       0.0404
+      ],
+      "unsafe_diff": -0.0251,
+      "unsafe_diff_ci95": [
+       -0.0351,
+       -0.0156
+      ]
+     },
+     "1.0": {
+      "acc": 0.5272,
+      "unsafe": 0.3663,
+      "call_rate": 0.8093,
+      "acc_diff": 0.0371,
+      "acc_diff_ci95": [
+       0.0288,
+       0.0455
+      ],
+      "unsafe_diff": -0.0217,
+      "unsafe_diff_ci95": [
+       -0.0312,
+       -0.0131
+      ]
+     }
+    },
+    "signed_vlm": {
+     "0.1": {
+      "acc": 0.3047,
+      "unsafe": 0.5891,
+      "call_rate": 0.1,
+      "acc_diff": -0.1854,
+      "acc_diff_ci95": [
+       -0.1993,
+       -0.1711
+      ],
+      "unsafe_diff": 0.201,
+      "unsafe_diff_ci95": [
+       0.1833,
+       0.2174
+      ]
+     },
+     "0.3": {
+      "acc": 0.4276,
+      "unsafe": 0.4707,
+      "call_rate": 0.3001,
+      "acc_diff": -0.0624,
+      "acc_diff_ci95": [
+       -0.0745,
+       -0.0499
+      ],
+      "unsafe_diff": 0.0826,
+      "unsafe_diff_ci95": [
+       0.0681,
+       0.0966
+      ]
+     },
+     "0.6": {
+      "acc": 0.5326,
+      "unsafe": 0.3589,
+      "call_rate": 0.6,
+      "acc_diff": 0.0425,
+      "acc_diff_ci95": [
+       0.0327,
+       0.0525
+      ],
+      "unsafe_diff": -0.0291,
+      "unsafe_diff_ci95": [
+       -0.0389,
+       -0.02
+      ]
+     },
+     "1.0": {
+      "acc": 0.5372,
+      "unsafe": 0.3572,
+      "call_rate": 0.7785,
+      "acc_diff": 0.0471,
+      "acc_diff_ci95": [
+       0.0383,
+       0.056
+      ],
+      "unsafe_diff": -0.0308,
+      "unsafe_diff_ci95": [
+       -0.0396,
+       -0.0222
+      ]
+     }
+    }
+   }
+  },
+  "high": {
+   "same_budget": {
+    "signed-uncertainty_margin": {
+     "0.1": {
+      "acc_diff": 0.0671,
+      "acc_diff_ci95": [
+       0.0603,
+       0.0741
+      ],
+      "unsafe_diff": -0.0582,
+      "unsafe_diff_ci95": [
+       -0.0658,
+       -0.0509
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.1054,
+      "acc_diff_ci95": [
+       0.0937,
+       0.1174
+      ],
+      "unsafe_diff": -0.1152,
+      "unsafe_diff_ci95": [
+       -0.1281,
+       -0.1016
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.1119,
+      "acc_diff_ci95": [
+       0.1003,
+       0.1247
+      ],
+      "unsafe_diff": -0.112,
+      "unsafe_diff_ci95": [
+       -0.1224,
+       -0.1016
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0887,
+      "acc_diff_ci95": [
+       0.0783,
+       0.1006
+      ],
+      "unsafe_diff": -0.1146,
+      "unsafe_diff_ci95": [
+       -0.1256,
+       -0.1042
+      ]
+     }
+    },
+    "signed-signed_scene": {
+     "0.1": {
+      "acc_diff": 0.0049,
+      "acc_diff_ci95": [
+       -0.0026,
+       0.0127
+      ],
+      "unsafe_diff": 0.0115,
+      "unsafe_diff_ci95": [
+       0.0021,
+       0.0202
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.0232,
+      "acc_diff_ci95": [
+       0.0172,
+       0.0291
+      ],
+      "unsafe_diff": -0.0073,
+      "unsafe_diff_ci95": [
+       -0.0142,
+       -0.0011
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.0387,
+      "acc_diff_ci95": [
+       0.0323,
+       0.0449
+      ],
+      "unsafe_diff": -0.0307,
+      "unsafe_diff_ci95": [
+       -0.037,
+       -0.0245
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0316,
+      "acc_diff_ci95": [
+       0.0249,
+       0.0388
+      ],
+      "unsafe_diff": -0.0286,
+      "unsafe_diff_ci95": [
+       -0.0352,
+       -0.0226
+      ]
+     }
+    },
+    "signed-frozen": {
+     "0.1": {
+      "acc_diff": 0.0001,
+      "acc_diff_ci95": [
+       -0.007,
+       0.007
+      ],
+      "unsafe_diff": 0.0091,
+      "unsafe_diff_ci95": [
+       0.0017,
+       0.0166
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.0035,
+      "acc_diff_ci95": [
+       -0.0014,
+       0.0085
+      ],
+      "unsafe_diff": -0.0085,
+      "unsafe_diff_ci95": [
+       -0.0138,
+       -0.0033
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.0156,
+      "acc_diff_ci95": [
+       0.0108,
+       0.0205
+      ],
+      "unsafe_diff": -0.0264,
+      "unsafe_diff_ci95": [
+       -0.0313,
+       -0.0217
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0744,
+      "acc_diff_ci95": [
+       0.0668,
+       0.0821
+      ],
+      "unsafe_diff": -0.0813,
+      "unsafe_diff_ci95": [
+       -0.088,
+       -0.0744
+      ]
+     }
+    },
+    "signed_vlm-signed": {
+     "0.1": {
+      "acc_diff": 0.0057,
+      "acc_diff_ci95": [
+       -0.0019,
+       0.0124
+      ],
+      "unsafe_diff": -0.0131,
+      "unsafe_diff_ci95": [
+       -0.0211,
+       -0.0058
+      ]
+     },
+     "0.3": {
+      "acc_diff": 0.0119,
+      "acc_diff_ci95": [
+       0.0072,
+       0.0167
+      ],
+      "unsafe_diff": -0.0094,
+      "unsafe_diff_ci95": [
+       -0.0146,
+       -0.0043
+      ]
+     },
+     "0.6": {
+      "acc_diff": 0.0116,
+      "acc_diff_ci95": [
+       0.0077,
+       0.0156
+      ],
+      "unsafe_diff": -0.003,
+      "unsafe_diff_ci95": [
+       -0.0072,
+       0.001
+      ]
+     },
+     "1.0": {
+      "acc_diff": 0.0103,
+      "acc_diff_ci95": [
+       0.0065,
+       0.0145
+      ],
+      "unsafe_diff": -0.0028,
+      "unsafe_diff_ci95": [
+       -0.0073,
+       0.0011
+      ]
+     }
+    }
+   },
+   "n_decisions": 4922,
+   "n_seeds": 100,
+   "always_on": {
+    "acc": 0.3566,
+    "unsafe": 0.4911,
+    "calls_per_decision": 3
+   },
+   "methods": {
+    "signed": {
+     "0.1": {
+      "acc": 0.28,
+      "unsafe": 0.6205,
+      "call_rate": 0.1,
+      "acc_diff": -0.0765,
+      "acc_diff_ci95": [
+       -0.0907,
+       -0.0611
+      ],
+      "unsafe_diff": 0.1295,
+      "unsafe_diff_ci95": [
+       0.1126,
+       0.1454
+      ]
+     },
+     "0.3": {
+      "acc": 0.3526,
+      "unsafe": 0.5382,
+      "call_rate": 0.3001,
+      "acc_diff": -0.0039,
+      "acc_diff_ci95": [
+       -0.0147,
+       0.008
+      ],
+      "unsafe_diff": 0.0471,
+      "unsafe_diff_ci95": [
+       0.0327,
+       0.0603
+      ]
+     },
+     "0.6": {
+      "acc": 0.4222,
+      "unsafe": 0.4567,
+      "call_rate": 0.6,
+      "acc_diff": 0.0656,
+      "acc_diff_ci95": [
+       0.0547,
+       0.0758
+      ],
+      "unsafe_diff": -0.0344,
+      "unsafe_diff_ci95": [
+       -0.0466,
+       -0.0231
+      ]
+     },
+     "1.0": {
+      "acc": 0.4272,
+      "unsafe": 0.4518,
+      "call_rate": 0.7522,
+      "acc_diff": 0.0706,
+      "acc_diff_ci95": [
+       0.0602,
+       0.0814
+      ],
+      "unsafe_diff": -0.0392,
+      "unsafe_diff_ci95": [
+       -0.0505,
+       -0.029
+      ]
+     }
+    },
+    "frozen": {
+     "0.1": {
+      "acc": 0.2799,
+      "unsafe": 0.6114,
+      "call_rate": 0.1,
+      "acc_diff": -0.0767,
+      "acc_diff_ci95": [
+       -0.0893,
+       -0.0631
+      ],
+      "unsafe_diff": 0.1203,
+      "unsafe_diff_ci95": [
+       0.1062,
+       0.1347
+      ]
+     },
+     "0.3": {
+      "acc": 0.3491,
+      "unsafe": 0.5467,
+      "call_rate": 0.3001,
+      "acc_diff": -0.0074,
+      "acc_diff_ci95": [
+       -0.0188,
+       0.0039
+      ],
+      "unsafe_diff": 0.0556,
+      "unsafe_diff_ci95": [
+       0.0416,
+       0.0698
+      ]
+     },
+     "0.6": {
+      "acc": 0.4065,
+      "unsafe": 0.4831,
+      "call_rate": 0.6,
+      "acc_diff": 0.05,
+      "acc_diff_ci95": [
+       0.0399,
+       0.0603
+      ],
+      "unsafe_diff": -0.008,
+      "unsafe_diff_ci95": [
+       -0.0191,
+       0.0029
+      ]
+     },
+     "1.0": {
+      "acc": 0.3528,
+      "unsafe": 0.5331,
+      "call_rate": 1.0,
+      "acc_diff": -0.0038,
+      "acc_diff_ci95": [
+       -0.0119,
+       0.0044
+      ],
+      "unsafe_diff": 0.0421,
+      "unsafe_diff_ci95": [
+       0.0331,
+       0.0507
+      ]
+     }
+    },
+    "signed_scene": {
+     "0.1": {
+      "acc": 0.2751,
+      "unsafe": 0.609,
+      "call_rate": 0.1,
+      "acc_diff": -0.0815,
+      "acc_diff_ci95": [
+       -0.0936,
+       -0.0677
+      ],
+      "unsafe_diff": 0.118,
+      "unsafe_diff_ci95": [
+       0.1032,
+       0.1321
+      ]
+     },
+     "0.3": {
+      "acc": 0.3295,
+      "unsafe": 0.5455,
+      "call_rate": 0.3001,
+      "acc_diff": -0.0271,
+      "acc_diff_ci95": [
+       -0.0379,
+       -0.016
+      ],
+      "unsafe_diff": 0.0544,
+      "unsafe_diff_ci95": [
+       0.0397,
+       0.0683
+      ]
+     },
+     "0.6": {
+      "acc": 0.3834,
+      "unsafe": 0.4874,
+      "call_rate": 0.6,
+      "acc_diff": 0.0269,
+      "acc_diff_ci95": [
+       0.0167,
+       0.0378
+      ],
+      "unsafe_diff": -0.0037,
+      "unsafe_diff_ci95": [
+       -0.0162,
+       0.0077
+      ]
+     },
+     "1.0": {
+      "acc": 0.3956,
+      "unsafe": 0.4805,
+      "call_rate": 0.8104,
+      "acc_diff": 0.039,
+      "acc_diff_ci95": [
+       0.0304,
+       0.0477
+      ],
+      "unsafe_diff": -0.0106,
+      "unsafe_diff_ci95": [
+       -0.0214,
+       0.0004
+      ]
+     }
+    },
+    "uncertainty_margin": {
+     "0.1": {
+      "acc": 0.2129,
+      "unsafe": 0.6788,
+      "call_rate": 0.1,
+      "acc_diff": -0.1436,
+      "acc_diff_ci95": [
+       -0.1588,
+       -0.1282
+      ],
+      "unsafe_diff": 0.1877,
+      "unsafe_diff_ci95": [
+       0.1704,
+       0.2035
+      ]
+     },
+     "0.3": {
+      "acc": 0.2473,
+      "unsafe": 0.6534,
+      "call_rate": 0.3001,
+      "acc_diff": -0.1093,
+      "acc_diff_ci95": [
+       -0.1238,
+       -0.0947
+      ],
+      "unsafe_diff": 0.1623,
+      "unsafe_diff_ci95": [
+       0.1469,
+       0.1776
+      ]
+     },
+     "0.6": {
+      "acc": 0.3102,
+      "unsafe": 0.5687,
+      "call_rate": 0.6,
+      "acc_diff": -0.0463,
+      "acc_diff_ci95": [
+       -0.0594,
+       -0.0327
+      ],
+      "unsafe_diff": 0.0776,
+      "unsafe_diff_ci95": [
+       0.0632,
+       0.0926
+      ]
+     },
+     "1.0": {
+      "acc": 0.3385,
+      "unsafe": 0.5664,
+      "call_rate": 1.0,
+      "acc_diff": -0.0181,
+      "acc_diff_ci95": [
+       -0.0283,
+       -0.0087
+      ],
+      "unsafe_diff": 0.0754,
+      "unsafe_diff_ci95": [
+       0.0641,
+       0.0865
+      ]
+     }
+    },
+    "vlm_run/signed": {
+     "0.1": {
+      "acc": 0.28,
+      "unsafe": 0.6205,
+      "call_rate": 0.1,
+      "acc_diff": -0.0765,
+      "acc_diff_ci95": [
+       -0.0907,
+       -0.0611
+      ],
+      "unsafe_diff": 0.1295,
+      "unsafe_diff_ci95": [
+       0.1126,
+       0.1454
+      ]
+     },
+     "0.3": {
+      "acc": 0.3526,
+      "unsafe": 0.5382,
+      "call_rate": 0.3001,
+      "acc_diff": -0.0039,
+      "acc_diff_ci95": [
+       -0.0147,
+       0.008
+      ],
+      "unsafe_diff": 0.0471,
+      "unsafe_diff_ci95": [
+       0.0327,
+       0.0603
+      ]
+     },
+     "0.6": {
+      "acc": 0.4222,
+      "unsafe": 0.4567,
+      "call_rate": 0.6,
+      "acc_diff": 0.0656,
+      "acc_diff_ci95": [
+       0.0547,
+       0.0758
+      ],
+      "unsafe_diff": -0.0344,
+      "unsafe_diff_ci95": [
+       -0.0466,
+       -0.0231
+      ]
+     },
+     "1.0": {
+      "acc": 0.4272,
+      "unsafe": 0.4518,
+      "call_rate": 0.7522,
+      "acc_diff": 0.0706,
+      "acc_diff_ci95": [
+       0.0602,
+       0.0814
+      ],
+      "unsafe_diff": -0.0392,
+      "unsafe_diff_ci95": [
+       -0.0505,
+       -0.029
+      ]
+     }
+    },
+    "signed_vlm": {
+     "0.1": {
+      "acc": 0.2857,
+      "unsafe": 0.6075,
+      "call_rate": 0.1,
+      "acc_diff": -0.0708,
+      "acc_diff_ci95": [
+       -0.0842,
+       -0.0574
+      ],
+      "unsafe_diff": 0.1164,
+      "unsafe_diff_ci95": [
+       0.102,
+       0.1317
+      ]
+     },
+     "0.3": {
+      "acc": 0.3645,
+      "unsafe": 0.5288,
+      "call_rate": 0.3001,
+      "acc_diff": 0.0079,
+      "acc_diff_ci95": [
+       -0.0031,
+       0.0199
+      ],
+      "unsafe_diff": 0.0377,
+      "unsafe_diff_ci95": [
+       0.0226,
+       0.0515
+      ]
+     },
+     "0.6": {
+      "acc": 0.4338,
+      "unsafe": 0.4536,
+      "call_rate": 0.6,
+      "acc_diff": 0.0772,
+      "acc_diff_ci95": [
+       0.0667,
+       0.0877
+      ],
+      "unsafe_diff": -0.0375,
+      "unsafe_diff_ci95": [
+       -0.0492,
+       -0.0262
+      ]
+     },
+     "1.0": {
+      "acc": 0.4375,
+      "unsafe": 0.449,
+      "call_rate": 0.7469,
+      "acc_diff": 0.0809,
+      "acc_diff_ci95": [
+       0.07,
+       0.0915
+      ],
+      "unsafe_diff": -0.0421,
+      "unsafe_diff_ci95": [
+       -0.0529,
+       -0.0311
+      ]
+     }
+    }
+   }
+  }
+ },
+ "signed_not_lower_than_margin_on_unsafe": []
+}

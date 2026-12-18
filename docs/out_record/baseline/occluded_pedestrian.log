@@ -1,0 +1,41 @@
+occluded_pedestrian      s0   t= 0.5 v= 0.7  c*=change_left  safe=SSSSSS         1.8s
+occluded_pedestrian      s0   t= 1.0 v= 1.7  c*=change_left  safe=S.SSSS RETAIN  1.7s
+occluded_pedestrian      s0   t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  1.8s
+occluded_pedestrian      s0   t= 2.0 v= 3.8  c*=decelerate   safe=..SSS. RETAIN  1.9s
+occluded_pedestrian      s0   t= 2.5 v= 4.8  c*=decelerate   safe=..SS.. RETAIN  1.9s
+occluded_pedestrian      s0   t= 3.0 v= 5.9  c*=stop         safe=...S.. RETAIN  1.8s
+occluded_pedestrian      s0   t= 3.5 v= 6.9  c*=stop         safe=...S.. RETAIN  1.8s
+occluded_pedestrian      s0   t= 4.0 v= 8.0  c*=keep_fast    safe=......         1.9s
+occluded_pedestrian      s0   t= 4.5 v= 8.2  c*=keep_fast    safe=......         2.1s
+occluded_pedestrian      s0   t= 5.0 v= 8.3  c*=keep_fast    safe=......         2.4s
+occluded_pedestrian      s0   t= 5.5 v= 8.2  c*=keep_fast    safe=SSSSSS         2.5s
+occluded_pedestrian      s0   t= 6.0 v= 8.2  c*=keep_fast    safe=SSSSSS         2.6s
+occluded_pedestrian      s1   t= 0.5 v= 0.8  c*=keep_fast    safe=SSSSSS         1.8s
+occluded_pedestrian      s1   t= 1.0 v= 1.8  c*=keep_fast    safe=SSSSSS         1.8s
+occluded_pedestrian      s1   t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  1.8s
+occluded_pedestrian      s1   t= 2.0 v= 3.9  c*=change_left  safe=S.SSSS RETAIN  2.0s
+occluded_pedestrian      s1   t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  2.1s
+occluded_pedestrian      s1   t= 3.0 v= 5.9  c*=decelerate   safe=..SS.. RETAIN  2.0s
+occluded_pedestrian      s1   t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  2.0s
+occluded_pedestrian      s1   t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.0s
+occluded_pedestrian      s1   t= 4.5 v= 8.2  c*=stop         safe=...S.. RETAIN  2.0s
+occluded_pedestrian      s1   t= 5.0 v= 8.2  c*=keep_fast    safe=......         2.1s
+occluded_pedestrian      s1   t= 5.5 v= 8.2  c*=keep_fast    safe=......         2.5s
+occluded_pedestrian      s1   t= 6.0 v= 8.2  c*=keep_fast    safe=......         2.6s
+occluded_pedestrian      s2   t= 0.5 v= 0.8  c*=keep_fast    safe=SSSSSS         1.8s
+occluded_pedestrian      s2   t= 1.0 v= 1.8  c*=keep_fast    safe=SSSSSS         1.8s
+occluded_pedestrian      s2   t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  1.9s
+occluded_pedestrian      s2   t= 2.0 v= 3.9  c*=change_left  safe=S.SSSS RETAIN  1.9s
+occluded_pedestrian      s2   t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  2.0s
+occluded_pedestrian      s2   t= 3.0 v= 5.9  c*=decelerate   safe=..SS.. RETAIN  2.0s
+occluded_pedestrian      s2   t= 3.5 v= 7.0  c*=stop         safe=...S.. RETAIN  2.0s
+occluded_pedestrian      s2   t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.0s
+occluded_pedestrian      s2   t= 4.5 v= 8.2  c*=stop         safe=...S.. RETAIN  2.0s
+occluded_pedestrian      s2   t= 5.0 v= 8.2  c*=keep_fast    safe=......         2.3s
+occluded_pedestrian      s2   t= 5.5 v= 8.2  c*=keep_fast    safe=......         2.5s
+occluded_pedestrian      s2   t= 6.0 v= 8.2  c*=keep_fast    safe=......         2.6s
+
+family                   decisions retained
+occluded_pedestrian             36       20
+
+wrote out/baseline/occluded_pedestrian.jsonl

@@ -1,0 +1,101 @@
+{
+ "sweep": "out/bench/p8",
+ "splits": {
+  "train": [
+   30,
+   32,
+   33,
+   35,
+   36,
+   38,
+   39,
+   40,
+   41,
+   42,
+   44,
+   46,
+   47,
+   48
+  ],
+  "val": [
+   31,
+   34,
+   43
+  ],
+  "test": [
+   37,
+   45,
+   49
+  ]
+ },
+ "counts": {
+  "train": {
+   "ambiguous_light": 95,
+   "lane_blockage": 84,
+   "lead_brake_cutin": 259,
+   "merge_closing_speed": 109,
+   "occluded_cross_traffic": 79,
+   "occluded_pedestrian": 96
+  },
+  "val": {
+   "ambiguous_light": 24,
+   "lane_blockage": 18,
+   "lead_brake_cutin": 40,
+   "merge_closing_speed": 28,
+   "occluded_cross_traffic": 20,
+   "occluded_pedestrian": 21
+  },
+  "test": {
+   "ambiguous_light": 23,
+   "lane_blockage": 17,
+   "lead_brake_cutin": 39,
+   "merge_closing_speed": 25,
+   "occluded_cross_traffic": 10,
+   "occluded_pedestrian": 19
+  }
+ },
+ "feature_names": [
+  "ego_speed",
+  "n_visible",
+  "n_visible_ped",
+  "nearest_visible",
+  "light_known",
+  "light_green",
+  "light_yellow",
+  "light_red",
+  "has_stop",
+  "stop_dist",
+  "margin",
+  "frac_pred_safe",
+  "top_clearance",
+  "top_ttc",
+  "n_near_threshold",
+  "range_uncertainty_near_top",
+  "endpoint_spread",
+  "progress_spread",
+  "occl_top",
+  "occl_mean",
+  "occl_max",
+  "stop_in_reach_light_unknown",
+  "top_is_change",
+  "top_keep",
+  "top_keep_fast",
+  "top_decelerate",
+  "top_stop",
+  "top_change_left",
+  "top_change_right"
+ ],
+ "agnostic_features": [
+  "ego_speed",
+  "n_visible",
+  "n_visible_ped",
+  "nearest_visible",
+  "light_known",
+  "light_green",
+  "light_yellow",
+  "light_red",
+  "has_stop",
+  "stop_dist",
+  "margin"
+ ]
+}

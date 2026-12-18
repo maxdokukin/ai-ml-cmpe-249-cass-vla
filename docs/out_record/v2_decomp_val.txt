@@ -1,0 +1,21 @@
+low   fixable at zero noise 0.466 fixable 0.457  mlp tool fixes a fixable decision 0.850
+   mlp                      mean over budgets 0.5133   at 0.5 calls 0.5798
+   mlp_order+perfect_tool   mean over budgets 0.5190   at 0.5 calls 0.5851
+   mlp_order+best_tool      mean over budgets 0.5637   at 0.5 calls 0.6274
+   oracle_order+mlp_tool    mean over budgets 0.5284   at 0.5 calls 0.6347
+   noise_free_oracle        mean over budgets 0.5273   at 0.5 calls 0.6311
+   oracle                   mean over budgets 0.5896   at 0.5 calls 0.7043
+mid   fixable at zero noise 0.466 fixable 0.453  mlp tool fixes a fixable decision 0.682
+   mlp                      mean over budgets 0.4448   at 0.5 calls 0.5020
+   mlp_order+perfect_tool   mean over budgets 0.4498   at 0.5 calls 0.5063
+   mlp_order+best_tool      mean over budgets 0.5510   at 0.5 calls 0.6124
+   oracle_order+mlp_tool    mean over budgets 0.4629   at 0.5 calls 0.5554
+   noise_free_oracle        mean over budgets 0.4543   at 0.5 calls 0.5401
+   oracle                   mean over budgets 0.5863   at 0.5 calls 0.6998
+high  fixable at zero noise 0.466 fixable 0.355  mlp tool fixes a fixable decision 0.541
+   mlp                      mean over budgets 0.3591   at 0.5 calls 0.3980
+   mlp_order+perfect_tool   mean over budgets 0.3653   at 0.5 calls 0.4049
+   mlp_order+best_tool      mean over budgets 0.4848   at 0.5 calls 0.5270
+   oracle_order+mlp_tool    mean over budgets 0.3746   at 0.5 calls 0.4224
+   noise_free_oracle        mean over budgets 0.3631   at 0.5 calls 0.4277
+   oracle                   mean over budgets 0.5271   at 0.5 calls 0.5992

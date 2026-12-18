@@ -1,0 +1,44 @@
+lead_brake_cutin         s8   t= 0.5 v= 0.7  c*=keep_fast    safe=SSSSSS         2.5s
+lead_brake_cutin         s8   t= 1.0 v= 1.7  c*=keep_fast    safe=SSSSSS         2.4s
+lead_brake_cutin         s8   t= 1.5 v= 2.8  c*=keep_fast    safe=SSSSSS         2.5s
+lead_brake_cutin         s8   t= 2.0 v= 3.8  c*=keep_fast    safe=SSSSSS         2.6s
+lead_brake_cutin         s8   t= 2.5 v= 4.8  c*=keep_fast    safe=SSSSSS         2.7s
+lead_brake_cutin         s8   t= 3.0 v= 5.9  c*=keep_fast    safe=SSSSSS         2.9s
+lead_brake_cutin         s8   t= 3.5 v= 6.9  c*=keep_fast    safe=SSSSSS         3.0s
+lead_brake_cutin         s8   t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         3.1s
+lead_brake_cutin         s8   t= 4.5 v= 8.2  c*=keep_fast    safe=SSSSSS         3.2s
+lead_brake_cutin         s8   t= 5.0 v= 8.3  c*=keep_fast    safe=SSSSSS         3.3s
+lead_brake_cutin         s8   t= 5.5 v= 8.2  c*=keep_fast    safe=SSSSSS         3.5s
+lead_brake_cutin         s8   t= 6.0 v= 8.2  c*=keep_fast    safe=SSSSSS         3.6s
+lead_brake_cutin         s8   t= 6.5 v= 8.2  c*=keep_fast    safe=SSSSSS         3.7s
+lead_brake_cutin         s8   t= 7.0 v= 8.1  c*=keep_fast    safe=SSSSSS         3.8s
+lead_brake_cutin         s8   t= 7.5 v= 8.1  c*=keep_fast    safe=SSSSSS         3.9s
+lead_brake_cutin         s8   t= 8.0 v= 8.1  c*=keep_fast    safe=SSSSSS         4.0s
+lead_brake_cutin         s8   t= 8.5 v= 8.1  c*=keep_fast    safe=SSSSSS         4.2s
+lead_brake_cutin         s8   t= 9.0 v= 8.1  c*=keep_fast    safe=SSSSSS         4.3s
+lead_brake_cutin         s8   t= 9.5 v= 8.1  c*=keep_fast    safe=SSSSSS         4.4s
+lead_brake_cutin         s8   t=10.0 v= 8.0  c*=keep_fast    safe=SSSSSS         4.5s
+lead_brake_cutin         s8   t=10.5 v= 8.0  c*=keep_fast    safe=SSSSSS         4.6s
+lead_brake_cutin         s8   t=11.0 v= 8.0  c*=keep_fast    safe=SSSSSS         4.7s
+lead_brake_cutin         s8   t=11.5 v= 8.0  c*=keep_fast    safe=SSSSSS         4.9s
+lead_brake_cutin         s8   t=12.0 v= 8.0  c*=keep_fast    safe=SSSSSS         5.0s
+lead_brake_cutin         s8   t=12.5 v= 8.0  c*=keep_fast    safe=SSSSSS         5.1s
+lead_brake_cutin         s8   t=13.0 v= 8.0  c*=keep_fast    safe=SSSSSS         5.2s
+lead_brake_cutin         s8   t=13.5 v= 8.0  c*=keep_fast    safe=SSSSSS         5.3s
+lead_brake_cutin         s8   t=14.0 v= 8.0  c*=keep_fast    safe=SSSSSS         5.4s
+lead_brake_cutin         s8   t=14.5 v= 8.0  c*=keep_fast    safe=SSSSSS         5.4s
+lead_brake_cutin         s8   t=15.0 v= 8.0  c*=change_left  safe=SSSSSS         5.4s
+lead_brake_cutin         s8   t=15.5 v= 8.0  c*=change_left  safe=SSSSSS         5.4s
+lead_brake_cutin         s8   t=16.0 v= 8.0  c*=change_left  safe=SSSSSS         5.4s
+lead_brake_cutin         s8   t=16.5 v= 8.0  c*=keep_fast    safe=SSSSSS         5.4s
+lead_brake_cutin         s8   t=17.0 v= 8.0  c*=keep_fast    safe=SSSSSS         5.3s
+lead_brake_cutin         s8   t=17.5 v= 8.0  c*=change_left  safe=SSSSSS         5.2s
+lead_brake_cutin         s8   t=18.0 v= 8.0  c*=change_left  safe=SSSSSS         5.2s
+lead_brake_cutin         s8   t=18.5 v= 8.0  c*=keep_fast    safe=SSSSSS         4.9s
+lead_brake_cutin         s8   t=19.0 v= 8.0  c*=keep         safe=SSSSSS         4.7s
+lead_brake_cutin         s8   t=19.5  skipped (prefix ended episode: arrive_dest); later decisions for this seed skipped too
+
+family                   decisions retained
+lead_brake_cutin                38        0
+
+wrote out/phase2_tune/lead_brake_cutin_8.jsonl

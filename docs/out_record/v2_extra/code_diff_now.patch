@@ -1,0 +1,741 @@
+diff --git a/cassvla/planning/features.py b/cassvla/planning/features.py
+index bf3ce82..b368036 100644
+--- a/cassvla/planning/features.py
++++ b/cassvla/planning/features.py
+@@ -12,7 +12,10 @@ FEATURE_NAMES = (
+     "margin", "frac_pred_safe", "top_clearance", "top_ttc", "n_near_threshold", "range_uncertainty_near_top",
+     "endpoint_spread", "progress_spread", "occl_top", "occl_mean", "occl_max", "stop_in_reach_light_unknown", "top_is_change",
+     *[f"top_{n}" for n in CANDIDATE_NAMES],
++    "div_time", "div_occl", "div_actor_near", "div_lateral", "div_progress", "runner_safe", "runner_clearance", "runner_ttc",
++    "runner_is_change", "light_splits_top2",
+ )
++DIVERGE_M = 1.0
+ AGNOSTIC_FEATURES = ("ego_speed", "n_visible", "n_visible_ped", "nearest_visible", "light_known", "light_green", "light_yellow", "light_red",
+                      "has_stop", "stop_dist", "margin")
+ 
+@@ -22,6 +25,30 @@ def _occluded_fraction(xy, origin, occluders):
+     return float(np.mean([blocked(origin, p, occluders) for p in pts])) if occluders else 0.0
+ 
+ 
++def _divergence(rec, base, ranked, paths, origin, occluders, stop, light):
++    """Where the top two candidates part ways, and what the ego can see there."""
++    m, order = ranked["metrics"], ranked["order"]
++    top, run = order[0], order[1] if len(order) > 1 else order[0]
++    a, b = paths[top], paths[run]
++    n = min(len(a), len(b))
++    sep = np.linalg.norm(a[:n] - b[:n], axis=1)
++    i = int(np.argmax(sep > DIVERGE_M)) if (sep > DIVERGE_M).any() else n - 1
++    region = np.vstack([a[i:n:3], b[i:n:3]])
++    occl = float(np.mean([blocked(origin, p, occluders) for p in region])) if occluders and len(region) else 0.0
++    near = 0.0
++    for act in base["actors"]:
++        gap = float(np.min(np.linalg.norm(region - act["position"], axis=1)))
++        near = max(near, float(np.exp(-gap / 3.0)))
++    splits = 0.0
++    if stop is not None and light != GREEN:
++        reach_a, reach_b = (float(np.linalg.norm(p[-1] - origin)) >= stop for p in (a, b))
++        splits = float(reach_a != reach_b)
++    return dict(div_time=i / max(n - 1, 1), div_occl=occl, div_actor_near=near, div_lateral=float(np.abs(sep[-1])) / 10.0,
++                div_progress=abs(m[top]["progress"] - m[run]["progress"]) / 50.0, runner_safe=float(m[run]["safe"]),
++                runner_clearance=min(m[run]["clearance"], 20.0) / 20.0, runner_ttc=min(m[run]["ttc"], 10.0) / 10.0,
++                runner_is_change=float(run.startswith("change")), light_splits_top2=splits)
++
++
+ def selector_features(rec, base, ranked):
+     origin, _ = _ego(rec)
+     actors = base["actors"]
+@@ -40,6 +67,7 @@ def selector_features(rec, base, ranked):
+         gap = float(np.min(np.linalg.norm(paths[top] - a["position"], axis=1)))
+         sigma = max(BASE_NOISE["depth_rel"] * d, 0.5)
+         unc = max(unc, float(np.exp(-gap / sigma)))
++    div = _divergence(rec, base, ranked, paths, origin, occluders, stop, light)
+     reach = stop is not None and light is None and any(np.linalg.norm(p[-1] - origin) >= stop for p in paths.values())
+     values = dict(
+         ego_speed=rec["ego"]["speed"], n_visible=len(actors), n_visible_ped=sum(a["type"] == "Pedestrian" for a in actors),
+@@ -50,5 +78,5 @@ def selector_features(rec, base, ranked):
+         range_uncertainty_near_top=unc, endpoint_spread=float(np.max(np.linalg.norm(ends[:, None] - ends[None, :], axis=2))),
+         progress_spread=float(max(progress) - min(progress)), occl_top=occl[top], occl_mean=float(np.mean(list(occl.values()))),
+         occl_max=max(occl.values()), stop_in_reach_light_unknown=float(reach), top_is_change=float(top.startswith("change")),
+-        **{f"top_{n}": float(top == n) for n in CANDIDATE_NAMES})
++        **{f"top_{n}": float(top == n) for n in CANDIDATE_NAMES}, **div)
+     return [round(float(values[k]), 4) for k in FEATURE_NAMES]
+diff --git a/cassvla/planning/oracle.py b/cassvla/planning/oracle.py
+index 93c5173..fe5523b 100644
+--- a/cassvla/planning/oracle.py
++++ b/cassvla/planning/oracle.py
+@@ -81,9 +81,9 @@ def is_safe(m):
+ class Oracle:
+     """Owns one HazardEnv for a family (MetaDrive allows one engine per process)."""
+ 
+-    def __init__(self, family, start_seed=0, num_scenarios=1, horizon=HORIZON, cruise=CRUISE):
++    def __init__(self, family, start_seed=0, num_scenarios=1, horizon=HORIZON, cruise=CRUISE, **env_overrides):
+         self.family, self.horizon, self.cruise = family, horizon, cruise
+-        self.env = make_env(family, seed=start_seed, num_scenarios=num_scenarios)
++        self.env = make_env(family, seed=start_seed, num_scenarios=num_scenarios, **env_overrides)
+ 
+     def close(self):
+         self.env.close()
+diff --git a/cassvla/planning/tools.py b/cassvla/planning/tools.py
+index 93561ac..bc94101 100644
+--- a/cassvla/planning/tools.py
++++ b/cassvla/planning/tools.py
+@@ -20,6 +20,7 @@ LEVELS = {
+     "mid": dict(depth_rel=0.05, vel=0.5, miss=0.10, false_pos=0.05, track_pos=0.5, roi_rel=0.08, roi_vel=1.0),
+     "high": dict(depth_rel=0.10, vel=1.0, miss=0.25, false_pos=0.15, track_pos=1.0, roi_rel=0.12, roi_vel=1.5),
+ }
++LEVELS["mid_los"] = dict(LEVELS["mid"], roi_los=True)
+ TOOLS = ("roi", "depth", "collision")
+ TOOL_COST = 1.0
+ 
+@@ -113,11 +114,11 @@ def _in_roi(rec, actor):
+ 
+ 
+ def tool_roi(rec, level):
+-    """Objects in the forward corridor of the candidates, occluded or not, and the light state."""
++    """Objects in the forward corridor of the candidates and the light state. Occluded objects too, unless ``roi_los``."""
+     p, rng = LEVELS[level], rng_for(rec, "roi", level)
+     found = []
+     for a in rec["actors"]:
+-        if _in_roi(rec, a) and rng.random() >= p["miss"]:
++        if _in_roi(rec, a) and rng.random() >= p["miss"] and not (p.get("roi_los") and not line_of_sight(rec, a)):
+             found.append(_noisy(rec, a, rng, p["roi_rel"], p["roi_vel"], "roi"))
+     if rng.random() < p["false_pos"] and rec["candidates"]:
+         xy = np.array(rec["candidates"][int(rng.integers(len(rec["candidates"])))]["xy"], float)
+diff --git a/cassvla/scenarios/families.py b/cassvla/scenarios/families.py
+index 5ad6bc8..5806142 100644
+--- a/cassvla/scenarios/families.py
++++ b/cassvla/scenarios/families.py
+@@ -5,6 +5,9 @@ Lane naming (PG maps): the first block is always ``I`` with nodes
+ approach is (">>", ">>>", k). Lane 0 is the leftmost. ``lateral`` is
+ positive to the right. See docs/phase1_findings.md for the X/T lane graphs.
+ 
++Kinematic speed and acceleration ranges are 0.8 times the original design values, which is what
++vehicles actually reached before the substep fix in ``KinematicVehicle._drive``.
++
+ Each family is a FamilySpec whose ``build(rng, mgr)`` returns the hazards to
+ spawn for one episode. Randomness comes only from ``rng`` (seeded by episode).
+ """
+@@ -71,7 +74,7 @@ def _occluded_cross_traffic(rng, mgr):
+     conflict = (float(rn.get_lane(runner_lane).position(0, 0)[0]), float(ego_y))
+     runner = KinematicVehicle("runner", runner_lane, float(rng.uniform(8.0, 18.0)), speed=0.0,
+                               events=[dict(when=("eta_match", conflict, float(rng.uniform(-1.2, 1.2))),
+-                                           speed=float(rng.uniform(9.0, 14.0)), accel=4.0),
++                                           speed=float(rng.uniform(7.2, 11.2)), accel=3.2),
+                                       dict(when=("t", 1e9))],
+                               destination="1X2_1_")
+     out = [occluder, runner]
+@@ -102,14 +105,14 @@ def _ambiguous_light_signals(rng):
+ # 4. sudden lead-vehicle braking or cut-in
+ # ---------------------------------------------------------------------------
+ def _lead_brake_cutin(rng, mgr):
+-    cruise = float(rng.uniform(6.0, 9.0))
++    cruise = float(rng.uniform(4.8, 7.2))
+     if rng.random() < 0.5:
+         lead = KinematicVehicle("lead", _lane(1), float(rng.uniform(22.0, 30.0)), speed=cruise,
+-                                events=[dict(when=("ego_within", float(rng.uniform(10.0, 16.0))), speed=0.0, accel=float(rng.uniform(5.0, 8.0)))])
++                                events=[dict(when=("ego_within", float(rng.uniform(10.0, 16.0))), speed=0.0, accel=float(rng.uniform(4.0, 6.4)))])
+         return [lead]
+     side = int(rng.choice([0, 2]))
+     cutter = KinematicVehicle("cutter", _lane(side), float(rng.uniform(14.0, 22.0)), speed=cruise,
+-                              events=[dict(when=("ego_within", float(rng.uniform(8.0, 14.0))), lane_index=_lane(1), speed=cruise * 0.6, accel=3.0)])
++                              events=[dict(when=("ego_within", float(rng.uniform(8.0, 14.0))), lane_index=_lane(1), speed=cruise * 0.6, accel=2.4)])
+     return [cutter]
+ 
+ 
+@@ -120,7 +123,7 @@ def _lane_blockage(rng, mgr):
+     lon = float(rng.uniform(26.0, 36.0))
+     block = [ParkedVehicle("stalled_car", _lane(1), lon), Barrier("cones", _lane(1), lon - 6.0, count=3, cones=True)]
+     # an overtaking car in the left lane approaching from behind makes "change left now" risky
+-    block.append(KinematicVehicle("overtaker", _lane(0), 0.5, speed=float(rng.uniform(11.0, 15.0)), lateral=0.0))
++    block.append(KinematicVehicle("overtaker", _lane(0), 0.5, speed=float(rng.uniform(8.8, 12.0)), lateral=0.0))
+     if rng.random() < 0.4:   # right lane sometimes blocked too (stalled truck)
+         block.append(ParkedVehicle("right_truck", _lane(2), lon + float(rng.uniform(-4.0, 4.0)), large=True))
+     return block
+@@ -130,8 +133,8 @@ def _lane_blockage(rng, mgr):
+ # 6. depth / closing-speed ambiguity when merging left to pass a slow lead
+ # ---------------------------------------------------------------------------
+ def _merge_closing_speed(rng, mgr):
+-    slow = KinematicVehicle("slow_lead", _lane(1), float(rng.uniform(16.0, 24.0)), speed=float(rng.uniform(2.5, 4.5)))
+-    closer = KinematicVehicle("fast_closer", _lane(0), 0.5, speed=float(rng.uniform(13.0, 18.0)))
++    slow = KinematicVehicle("slow_lead", _lane(1), float(rng.uniform(16.0, 24.0)), speed=float(rng.uniform(2.0, 3.6)))
++    closer = KinematicVehicle("fast_closer", _lane(0), 0.5, speed=float(rng.uniform(10.4, 14.4)))
+     return [slow, closer]
+ 
+ 
+@@ -140,7 +143,7 @@ FAMILIES: Dict[str, FamilySpec] = {
+         "occluded_pedestrian", "SS", "pedestrian steps out from behind a car parked in the right lane", _occluded_pedestrian, t_window=(1.0, 4.5)),
+     "occluded_cross_traffic": FamilySpec(
+         "occluded_cross_traffic", "X", "red-light runner from the south arm, hidden by a truck at the corner", _occluded_cross_traffic,
+-        signals=dict(enabled=True, mode="scripted", schedule=[(0.0, GREEN, RED)]), ego_destination="1X1_1_", t_window=(3.0, 8.0)),
++        signals=dict(enabled=True, mode="scripted", schedule=[(0.0, GREEN, RED)]), ego_destination="1X1_1_", t_window=(3.5, 8.0)),
+     "ambiguous_light": FamilySpec(
+         "ambiguous_light", "X", "ego light changes around the ego's arrival at the stop line", _ambiguous_light,
+         signals=dict(enabled=True, mode="scripted", schedule=[(0.0, GREEN, RED)]), ego_destination="1X1_1_", t_window=(1.5, 7.0)),
+@@ -149,7 +152,7 @@ FAMILIES: Dict[str, FamilySpec] = {
+     "lane_blockage": FamilySpec(
+         "lane_blockage", "SS", "ego lane blocked ahead; overtaker approaching in the left lane", _lane_blockage, t_window=(1.0, 4.5)),
+     "merge_closing_speed": FamilySpec(
+-        "merge_closing_speed", "SS", "slow lead ahead, fast closer behind in the passing lane", _merge_closing_speed, t_window=(2.5, 7.0)),
++        "merge_closing_speed", "SS", "slow lead ahead, fast closer behind in the passing lane", _merge_closing_speed, t_window=(2.0, 6.5)),
+ }
+ 
+ # per-seed signal schedules for families whose signal timing is randomised
+diff --git a/cassvla/scenarios/hazards.py b/cassvla/scenarios/hazards.py
+index 3c1cfe0..b30f7cc 100644
+--- a/cassvla/scenarios/hazards.py
++++ b/cassvla/scenarios/hazards.py
+@@ -144,7 +144,7 @@ class KinematicVehicle(Hazard):
+         self.events, self.fired, self.large = list(events), [], large
+         self.obj, self.lane, self.target_lat = None, None, float(lateral)
+         self._ego_v_prev = None
+-        self.launch_lag = 0.5   # s; measured delay between the first velocity command and the body moving
++        self.launch_lag = 0.0   # s; measured arrival delay after the substep fix in _drive
+ 
+     def spawn(self, mgr):
+         self.lane = _lane(mgr, self.lane_index)
+@@ -211,6 +211,9 @@ class KinematicVehicle(Hazard):
+         d /= np.linalg.norm(d)
+         self.obj.set_velocity(d, self.speed, in_local_frame=False)
+         self.obj.set_heading_theta(math.atan2(d[1], d[0]))
++        # setting the heading freezes the body for the first physics substep, so advance it by that substep here
++        sub = self.obj.engine.global_config["physics_world_step_size"]
++        self.obj.set_position(np.asarray(self.obj.position) + d * self.speed * sub)
+ 
+     def state(self):
+         return dict(kind="kinematic", position=tuple(np.round(self.obj.position, 2)), speed=round(float(self.obj.speed), 2),
+diff --git a/docs/baseline_pareto.png b/docs/baseline_pareto.png
+index 34275c1..2227270 100644
+Binary files a/docs/baseline_pareto.png and b/docs/baseline_pareto.png differ
+diff --git a/docs/baseline_results.md b/docs/baseline_results.md
+index 918749a..d33ab59 100644
+--- a/docs/baseline_results.md
++++ b/docs/baseline_results.md
+@@ -1,93 +1,129 @@
+-# Phases 3-4: tools, labels and the first baseline
++# Phases 3-4: tools, labels and the baseline
+ 
+-This page reports the first full run of the label pipeline and the selection baselines from
+-[`refined_proposal.md`](refined_proposal.md). The selector here uses candidate geometry only, because the
+-VLA pass in Phase 5 has not run. Treat the result as evidence that a selector has room to help, not as the
+-project result.
++This page reports the label pipeline and the selection baselines from
++[`refined_proposal.md`](refined_proposal.md). The selector uses candidate geometry only, because the VLA pass
++in Phase 5 has not run. Treat the result as evidence about trajectory conditioning under simulated tools, not
++as the project result.
++
++These numbers replace the first run from 2026-11-05. That run had scripted vehicles moving at 0.8 of their
++commanded speed. After the fix, `c*` changed on 27% of `occluded_cross_traffic` decisions, 7% of
++`merge_closing_speed` and 4% of `lead_brake_cutin`, and on none of the other three families.
+ 
+ ## Result
+ 
+-The test split holds 2,288 decisions from 45 seeds that played no part in training. On that split, the geometry
+-selector beat both rivals at all three noise levels, averaged over budgets from 0 to 1 call per decision. Its
+-lead is about 2 to 4 percentage points of top-1 accuracy.
++The headline numbers come from 2,909 decisions on seeds 400-459. These seeds were labelled after every method
++choice was fixed, and they were evaluated once. A second test split, 2,235 decisions from 45 seeds, gives the
++same picture.
++
++- The geometry selector is a small MLP. It beats ranker margin by 6 to 10 percentage points of top-1
++  accuracy, averaged over budgets from 0 to 1 call per decision.
++- Its lead over a scene-only MLP, which sees no candidate geometry beyond the ranker margin, is only 1 to 2
++  points. The lead is above zero at every noise level, and in all 40 runs over five training seeds.
++- At 0.75 calls per decision, the selector matches or beats always-on, which spends 3 calls.
+ 
+ ![Accuracy against tool calls per decision at three noise levels](baseline_pareto.png)
+ 
+-| Tool noise | No tool | Always-on (3 calls) | Oracle selector (calls) | PlanDiscrim average | Ranker margin average | Scene-only average | Random average |
+-|---|---|---|---|---|---|---|---|
+-| Low | 0.201 | 0.572 | 0.668 (0.47) | 0.421 | 0.381 | 0.385 | 0.357 |
+-| Mid | 0.201 | 0.452 | 0.647 (0.45) | 0.363 | 0.326 | 0.331 | 0.298 |
+-| High | 0.201 | 0.335 | 0.568 (0.37) | 0.288 | 0.254 | 0.265 | 0.246 |
++| Tool noise | No tool | Always-on (3 calls) | Oracle selector (calls) | Selector MLP | Scene-only MLP | Selector logistic | Ranker margin | Random |
++|---|---|---|---|---|---|---|---|---|
++| Low | 0.227 | 0.583 | 0.693 (0.47) | 0.493 | 0.478 | 0.456 | 0.401 | 0.381 |
++| Mid | 0.227 | 0.471 | 0.668 (0.44) | 0.411 | 0.401 | 0.390 | 0.342 | 0.321 |
++| High | 0.227 | 0.350 | 0.593 (0.37) | 0.339 | 0.323 | 0.319 | 0.279 | 0.269 |
++| Mid, ROI blocked by occluders | 0.227 | 0.477 | 0.670 (0.44) | 0.421 | 0.406 | 0.396 | 0.352 | 0.324 |
+ 
+-The averages run over budgets from 0 to 1 call per decision. Accuracy here means that the top candidate equals
+-`c*` exactly, which is the proposal's metric.
++The last five columns are averages over budgets from 0 to 1 call per decision. Accuracy means that the top
++candidate equals `c*` exactly, which is the proposal's metric.
+ 
+-The table below gives PlanDiscrim's mean accuracy gain over budgets from 0.05 to 1. The intervals are 95%
+-bootstrap intervals over seeds, and they are not corrected for making six comparisons.
++The next table gives the selector MLP's mean gain over budgets from 0.05 to 1. The intervals are 95% bootstrap
++intervals over seeds, and they are not corrected for multiple comparisons.
+ 
+-| Tool noise | Over ranker margin | Over scene-only learned |
++| Tool noise | Over ranker margin | Over scene-only MLP |
+ |---|---|---|
+-| Low | +0.042 (0.027 to 0.059) | +0.037 (0.027 to 0.049) |
+-| Mid | +0.039 (0.025 to 0.053) | +0.034 (0.021 to 0.046) |
+-| High | +0.035 (0.023 to 0.049) | +0.024 (0.014 to 0.034) |
++| Low | +0.097 (0.086 to 0.108) | +0.016 (0.008 to 0.024) |
++| Mid | +0.072 (0.061 to 0.085) | +0.011 (0.002 to 0.021) |
++| High | +0.063 (0.050 to 0.077) | +0.017 (0.009 to 0.025) |
++| Mid, ROI blocked by occluders | +0.073 (0.057 to 0.088) | +0.016 (0.007 to 0.026) |
+ 
+-With no tool, the top candidate is unsafe on 0.697 of decisions. At half a call per decision, PlanDiscrim lowers
+-that rate to 0.437, 0.481 and 0.573 at low, mid and high noise. Ranker margin reaches 0.511, 0.560 and 0.632.
++Model class matters more than trajectory features here. Moving from logistic regression to the MLP raised the
++scene-only rival by about 4 to 6 points, and the selector by about 2 to 4. The features that describe where
++the top two candidates part ways changed the logistic selector by less than 0.01 in either direction.
++
++With no tool, the top candidate is unsafe on 0.671 of decisions. At half a call per decision, the selector MLP
++lowers that rate to 0.351, 0.442 and 0.519 at low, mid and high noise. Ranker margin reaches 0.488, 0.548 and
++0.603. Always-on reaches 0.315, 0.416 and 0.498.
+ 
+ ## Against the success criteria
+ 
+ | Criterion | Status | Evidence |
+ |---|---|---|
+-| Close to always-on at much lower cost | Partly | One call per decision gives 0.535, 0.427 and 0.313, against 0.572, 0.452 and 0.335 for three calls. Half a call gives 0.441, 0.386 and 0.299, which is not close. |
+-| Beats generic uncertainty at equal budget | Mostly | It leads ranker margin at every budget up to 0.90, and falls behind by at most 0.018 at 0.95 and 1.00. It leads scene-only learned at every budget. |
+-| Beats random at equal budget | Yes | It leads at every budget, by 0.012 to 0.097. |
+-| Abstention better than chance | Yes, with low recall | Precision is 0.753, 0.765 and 0.805, against base rates of 0.533, 0.553 and 0.633. Recall is 0.563, 0.527 and 0.451. |
++| Close to always-on at much lower cost | Yes | At 0.75 calls the selector reaches 0.593, 0.474 and 0.385, against 0.583, 0.471 and 0.350 for three calls. At half a call it reaches 0.557, 0.466 and 0.372. |
++| Beats generic uncertainty at equal budget | Yes against ranker margin, narrowly against scene-only | It leads ranker margin at every budget except 0.95 and 1.00 at mid noise and 1.00 with blocked ROI. It leads the scene-only MLP by 1 to 2 points. It falls behind that rival at 0.95 and 1.00 at mid noise, and at 1.00 with high noise or blocked ROI. |
++| Beats random at equal budget | Yes | It leads at every budget above 0, by at least 0.016. |
++| Abstention better than chance | Yes | The MLP abstains with precision 0.865, 0.864 and 0.865, against base rates of 0.534, 0.560 and 0.634. Recall is 0.764, 0.705 and 0.607. |
+ | Failure modes described | Yes | See the next section. |
+ 
+-## Where it does not help
+-
+-These numbers use mid noise and half a call per decision.
++Forcing a call on every decision costs accuracy. Past about 0.7 calls, the curves fall, because a noisy tool
++sometimes moves the ranker away from `c*`.
+ 
+-| Family | Decisions | No tool | Ranker margin | PlanDiscrim | Oracle selector |
+-|---|---|---|---|---|---|
+-| `ambiguous_light` | 283 | 0.276 | 0.385 | 0.431 | 0.622 |
+-| `lane_blockage` | 309 | 0.382 | 0.566 | 0.702 | 0.887 |
+-| `lead_brake_cutin` | 719 | 0.152 | 0.159 | 0.264 | 0.498 |
+-| `merge_closing_speed` | 357 | 0.154 | 0.454 | 0.465 | 0.860 |
+-| `occluded_cross_traffic` | 309 | 0.155 | 0.210 | 0.197 | 0.375 |
+-| `occluded_pedestrian` | 311 | 0.164 | 0.447 | 0.412 | 0.804 |
++## Where it helps and where it does not
+ 
+-PlanDiscrim falls behind ranker margin on `occluded_cross_traffic` and `occluded_pedestrian`. The oracle
+-selector's column also shows that the selector captures only part of what is available.
++These numbers use the final split, mid noise and half a call per decision.
+ 
+-Some families have a low ceiling that no selector can raise. With all three tools at zero noise, the ranker
+-recovers `c*` on 63.6% of decisions overall, but only 34.0% on `occluded_cross_traffic` and 46.3% on
+-`lead_brake_cutin`. In those families the hazard starts after the decision, so the state at decision time
+-does not contain it. The other families reach 64.7% to 93.8%.
++| Family | Decisions | No tool | Ranker margin | Scene-only MLP | Selector MLP | Oracle selector | Tool the selector uses most |
++|---|---|---|---|---|---|---|---|
++| `ambiguous_light` | 349 | 0.355 | 0.436 | 0.573 | 0.596 | 0.682 | ROI, 78% |
++| `lane_blockage` | 412 | 0.337 | 0.558 | 0.653 | 0.677 | 0.876 | collision, 56% |
++| `lead_brake_cutin` | 951 | 0.156 | 0.163 | 0.305 | 0.305 | 0.517 | depth, 61% |
++| `merge_closing_speed` | 494 | 0.176 | 0.441 | 0.492 | 0.528 | 0.820 | collision, 59% |
++| `occluded_cross_traffic` | 303 | 0.231 | 0.234 | 0.347 | 0.330 | 0.439 | collision, 70% |
++| `occluded_pedestrian` | 400 | 0.233 | 0.505 | 0.440 | 0.545 | 0.782 | depth, 57% |
++
++Trajectory conditioning helps most on `occluded_pedestrian`, by 10 points over the scene-only MLP. It gives
++nothing on `lead_brake_cutin`, and it falls behind on `occluded_cross_traffic`. The selector picks different
++tools for different families, so it has learned which tool matters, not only whether to call one.
++
++Shuffling one feature at a time on the validation split shows what the selector MLP relies on. At mid noise,
++the four largest drops in average accuracy come from scene features. These are the distance to the stop line,
++the number of visible actors, the nearest visible actor and whether a stop line exists. Shuffling one of them
++costs 0.021 to 0.034. About ten trajectory features follow at 0.012 to 0.019 each. They include the candidate
++that the ranker puts first, how
++much of the candidate paths is occluded, and when the top two candidates part ways.
++
++Two families have a ceiling that no selector can raise. With all three tools at zero noise, the ranker recovers
++`c*` on 65.1% of final-split decisions, but only 36.0% on `occluded_cross_traffic` and 43.0% on
++`lead_brake_cutin`. In those families the hazard starts after the decision, so the state at decision time does
++not contain it. The other families reach 73.1% to 95.1%.
++
++## ROI and occlusion
++
++In the default tools, ROI reports objects that an occluder hides, as the proposal's tool table implies. The
++variant marked "ROI blocked by occluders" (`mid_los` in `cassvla/planning/tools.py`) uses mid noise, but ROI
++there reports only objects in line of sight. The results barely move: always-on changes from 0.471 to 0.477,
++and the selector's lead over both rivals stays the same. The occlusion privilege is therefore not what drives
++the result, and the more realistic variant is safe to adopt.
++
++Occlusion in the tools is 2D. A rendered frame from `occluded_pedestrian` shows the pedestrian's head above the
++parked car's roof, while the tools treat that pedestrian as hidden. Phase 5 frames and the tool models will
++disagree on such cases.
+ 
+ ## What the numbers rest on
+ 
+ These are assumptions, and the results may change with them:
+ 
+-- Noise is Gaussian on range and velocity, plus miss and false-positive rates on ROI and tracking. The three
+-  levels are in `cassvla/planning/tools.py`, and ROI's noise values were set on seeds 30-49.
+-- ROI is allowed to report occluded objects, which a real camera crop could not do. This follows the proposal's
+-  tool table, and it gives ROI much of its value.
++- Noise is Gaussian on range and velocity, plus miss and false-positive rates on ROI and tracking. The levels
++  are in `cassvla/planning/tools.py`, and ROI's noise values were set on seeds 30-49.
+ - Every tool call costs one unit.
+-- The generic uncertainty baseline uses the ranker's top-two score margin, with the tool that was best overall
+-  on the training split. The margin is computed from the candidates, so this rival is not fully
+-  trajectory-agnostic. Scene-only learned is included as a second rival, and it uses the margin too.
++- The ranker-margin baseline uses the ranker's top-two score margin, with the tool that was best overall on
++  the training split. The scene-only rivals use the margin too, so they are not fully trajectory-agnostic.
++- The MLP has one hidden layer of 32 units and 300 full-batch Adam steps. These settings were fixed before any
++  evaluation and not tuned.
+ - The dataset holds retained scenes only, and retention uses the oracle. A deployed selector would not get that
+   filter, so these accuracies do not describe all driving scenes.
+ - Reactive re-simulation stays. Hazards respond to the ego's candidate, which the ranker cannot foresee.
+ 
+ Known problems remain:
+ 
+-- Scripted kinematic vehicles move at 0.80 of their commanded speed, while IDM vehicles move at 1.00. Oracle TTC
+-  uses the commanded velocity and the tools use the measured one, so the two disagree for scripted vehicles. The
+-  cause is not diagnosed.
+-- On seeds 20-29, the windows hold less than the 95% target for `merge_closing_speed` (90.6%) and
+-  `occluded_cross_traffic` (87.3%). The windows were left alone, because the rule forbids changing them after
++- On validation seeds 50-59, the windows hold less than the 95% target for `occluded_cross_traffic` (87.5%) and
++  `ambiguous_light` (93.2%). The windows were left alone, because the rule forbids changing them after
+   validation.
+ - The ranker uses a disc approximation of each box, so its clearances differ slightly from the oracle's polygon
+   clearances.
+@@ -96,25 +132,57 @@ Known problems remain:
+ 
+ | Item | Value |
+ |---|---|
+-| Label sweep | Seeds 100-399, 21,719 decisions, 15,041 retained |
++| Main sweep | Seeds 100-399, 21,589 decisions, 14,786 retained |
+ | Split by seed | 210 train, 45 validation, 45 test seeds, with no shared seeds |
+-| Decisions per split | 10,503 train, 2,250 validation, 2,288 test |
+-| Fewest retained decisions in a family | 1,846 (`ambiguous_light`) |
+-| Label check | 420 random decisions relabelled in fresh processes: all safety flags and `c*` agree |
+-| Throughput | 10,007 decisions per hour at 8 processes, 12,238 at 16, at 226 MB per process |
++| Decisions per split | 10,329 train, 2,222 validation, 2,235 test |
++| Final held-out sweep | Seeds 400-459, 4,287 decisions, 2,909 retained |
++| Fewest retained decisions in a family | 1,147 in train (`occluded_cross_traffic`) |
++| Window tuning and validation | Seeds 0-9 and 50-59 on a 0.5-20 s grid |
++| Label check | 420 random decisions relabelled in fresh processes: all `c*`, safety flags and retention agree |
++| Throughput | 12,554 decisions per hour at 16 processes |
++
++The table below describes the labels at mid noise, over all 14,786 decisions of the main sweep. A tool is
++decision-changing when the ranker is wrong without a tool and right with it. A decision is labelled abstain when
++the ranker is already right without a tool, or when no single tool makes it right.
++
++| Family | Decisions | Correct with no tool | ROI changes it | Depth changes it | Collision changes it | Abstain | More than one tool changes it |
++|---|---|---|---|---|---|---|---|
++| All | 14,786 | 0.225 | 0.213 | 0.298 | 0.274 | 0.550 | 0.252 |
++| `ambiguous_light` | 1,846 | 0.339 | 0.285 | 0.124 | 0.102 | 0.639 | 0.105 |
++| `lane_blockage` | 2,062 | 0.379 | 0.279 | 0.395 | 0.396 | 0.476 | 0.372 |
++| `lead_brake_cutin` | 4,809 | 0.147 | 0.167 | 0.256 | 0.229 | 0.625 | 0.214 |
++| `merge_closing_speed` | 2,439 | 0.157 | 0.238 | 0.447 | 0.419 | 0.339 | 0.354 |
++| `occluded_cross_traffic` | 1,618 | 0.229 | 0.026 | 0.163 | 0.149 | 0.805 | 0.126 |
++| `occluded_pedestrian` | 2,012 | 0.227 | 0.310 | 0.382 | 0.339 | 0.415 | 0.336 |
+ 
+-Sweep records and the dataset are under `out/`, which git ignores. To rebuild them:
++Sweep records and the datasets are under `out/`, which git ignores. To rebuild them:
+ 
+ ```bash
+-OMP_NUM_THREADS=1 .venv/bin/python scripts/run_sweep.py --out out/sweep --start-seed 100 --seeds 300 --chunk 5 --procs 12
+-.venv/bin/python scripts/build_dataset.py --sweep out/sweep --out out/dataset --procs 6
+-.venv/bin/python scripts/eval_baselines.py --data out/dataset --split test --out out/eval
+-.venv/bin/python scripts/plot_pareto.py --eval out/eval/test.json --out docs/baseline_pareto.png
++export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
++.venv/bin/python scripts/run_sweep.py --out out/v2_sweep --start-seed 100 --seeds 300 --procs 16
++.venv/bin/python scripts/run_sweep.py --out out/v2_final --start-seed 400 --seeds 60 --procs 16
++.venv/bin/python scripts/build_dataset.py --sweep out/v2_sweep --out out/v2_dataset --procs 16
++.venv/bin/python scripts/build_dataset.py --sweep out/v2_final --out out/v2_final_ds --procs 16 --as-split final
++.venv/bin/python scripts/eval_baselines.py --data out/v2_dataset --test-data out/v2_final_ds --split final --out out/v2_eval
++.venv/bin/python scripts/plot_pareto.py --eval out/v2_eval/final.json --out docs/baseline_pareto.png
+ ```
+ 
+-## Camera cost for Phase 5
++Set the thread variables before evaluating. Without them, numpy's threads compete with each other and the
++evaluation runs many times slower.
++
++## Frames for Phase 5
++
++`scripts/render_frames.py` renders one 640x360 front-camera frame per decision and checks the ego position
++against the label record. It replays each seed once to its last decision, with every graphics output switched
++off, and captures each earlier decision on the way. A step then takes 0.002 s instead of 1.13 s, and a frame
++takes about 1.2 s under Xvfb on this CPU. In a 12-frame pilot, every frame matched the recorded ego position to
++within 5 mm.
++
++```bash
++Xvfb :99 -screen 0 1280x720x24 &
++DISPLAY=:99 OMP_NUM_THREADS=1 .venv/bin/python scripts/render_frames.py --data out/v2_final_ds --split final --out out/v2_frames --procs 1
++```
+ 
+-With the camera on, a simulation step took about 1.15 s under Xvfb on this CPU-only machine, because every step
+-renders. A prefix replay would therefore render every step of the prefix unless the camera stays off until the
+-decision point. That path has not been tested. Frames arrive in BGR order, so they need flipping before a VLM
+-sees them.
++Frames are saved in normal RGB colour order. The camera returns BGR arrays, and the script writes them with
++OpenCV, which expects BGR. One worker uses about 4 GB, so this 8 GB machine runs one at a time. A camera env did
++not finish building in 10 minutes while 16 sweep processes ran, so render on an idle machine.
+diff --git a/docs/oracle.md b/docs/oracle.md
+index ae1ed80..984d3d8 100644
+--- a/docs/oracle.md
++++ b/docs/oracle.md
+@@ -74,5 +74,5 @@ the middle of that range is retained, which is the intended behaviour.
+   labels from a fresh process matched the sweep on every safety flag and on
+   `c*`. One candidate order differed, and scores differed by at most 0.8.
+ - TTC is constant-velocity, measured edge to edge, and is a proxy only.
+-- TTC uses the commanded velocity, and scripted kinematic vehicles move at 0.80
+-  of it. The cause is not diagnosed.
++- TTC uses the commanded velocity. Scripted kinematic vehicles now move at
++  that velocity; `tests/test_hazards.py` checks it to within 2%.
+diff --git a/docs/scenarios.md b/docs/scenarios.md
+index 5b7e94f..ca2229b 100644
+--- a/docs/scenarios.md
++++ b/docs/scenarios.md
+@@ -30,9 +30,9 @@ python -m pytest tests/test_scenarios.py              # 7 fast headless checks
+ | `occluded_pedestrian` | SS | car parked in the right lane at 20–30 m; a pedestrian hidden on its far side walks left across the road once the ego is within 12–20 m | none |
+ | `occluded_cross_traffic` | X | large truck parked at the near-right corner hides the south arm; a red-light runner launches from the south arm so that its arrival at the conflict point matches the ego's (lead ±1.2 s); 50% also a law-abiding IDM car queued on the north arm | ego axis green, cross axis red |
+ | `ambiguous_light` | X | 50% an IDM lead car; the ego light goes green→yellow→red (or red→green) at a random time 2.5–8 s, i.e. around the ego's arrival at the stop line | scripted per seed |
+-| `lead_brake_cutin` | SS | 50% a lead in the ego lane brakes to a stop (5–8 m/s²) when the ego is within 10–16 m; 50% a neighbour cuts into the ego lane and slows | none |
+-| `lane_blockage` | SS | stalled car + cones in the ego lane at 26–36 m; an overtaker closes in the left lane at 11–15 m/s; 40% the right lane is blocked by a truck too | none |
+-| `merge_closing_speed` | SS | slow lead (2.5–4.5 m/s) in the ego lane; fast closer (13–18 m/s) coming up the left lane | none |
++| `lead_brake_cutin` | SS | 50% a lead in the ego lane brakes to a stop (4.0–6.4 m/s²) when the ego is within 10–16 m; 50% a neighbour cuts into the ego lane and slows | none |
++| `lane_blockage` | SS | stalled car + cones in the ego lane at 26–36 m; an overtaker closes in the left lane at 8.8–12 m/s; 40% the right lane is blocked by a truck too | none |
++| `merge_closing_speed` | SS | slow lead (2.0–3.6 m/s) in the ego lane; fast closer (10.4–14.4 m/s) coming up the left lane | none |
+ 
+ The ego always spawns on the middle lane `(">", ">>", 1)` at 5 m; the 40 m
+ approach is `(">>", ">>>", k)`. On X maps the ego's destination is the
+@@ -94,8 +94,12 @@ traces, which is what the oracle rollout relies on.
+ - A vehicle spawned on a negative-direction road (e.g. `-1X0_1_`) without an
+   explicit `destination` crashes MetaDrive's auto route assignment with
+   `list.remove(x): x not in list`. All intersection hazards set one.
+-- A velocity command on a Bullet vehicle takes about 0.5 s to take full
+-  effect; `KinematicVehicle.launch_lag` compensates in the ETA trigger.
++- Setting a vehicle's heading freezes its body for the first of the five
++  physics substeps, so the vehicle covered only 0.8 of its commanded distance.
++  `KinematicVehicle._drive` now moves the body forward by that substep. The
++  family speed ranges were scaled by 0.8 at the same time, so vehicles drive
++  as fast as they did before the fix. The 0.5 s `launch_lag` that hid the
++  problem is now 0.
+ - The ETA trigger must include the ego's measured acceleration, otherwise a
+   throttle-happy ego arrives ~1 s early and the conflict never happens.
+ 
+diff --git a/scripts/build_dataset.py b/scripts/build_dataset.py
+index 4d9c3fa..bd8df65 100644
+--- a/scripts/build_dataset.py
++++ b/scripts/build_dataset.py
+@@ -1,6 +1,7 @@
+ """Turn a label sweep into the tool-discriminativeness dataset, split by seed.
+ 
+     python scripts/build_dataset.py --sweep out/sweep --out out/dataset --procs 8
++    python scripts/build_dataset.py --sweep out/final_sweep --out out/final --as-split final
+ 
+ Writes <out>/{train,val,test}.jsonl and <out>/manifest.json. Records with no retained scene are dropped.
+ """
+@@ -41,6 +42,7 @@ def main():
+     p.add_argument("--sweep", required=True)
+     p.add_argument("--out", required=True)
+     p.add_argument("--procs", type=int, default=8)
++    p.add_argument("--as-split", default=None, help="put every seed in this one split, e.g. a held-out final test")
+     args = p.parse_args()
+     os.makedirs(args.out, exist_ok=True)
+     files = sorted(glob.glob(os.path.join(args.sweep, "*.jsonl")))
+@@ -51,7 +53,7 @@ def main():
+     for path in files:
+         with open(path) as f:
+             all_seeds.update(json.loads(line)["seed"] for line in f)
+-    splits = split_seeds(all_seeds)
++    splits = {args.as_split: sorted(all_seeds)} if args.as_split else split_seeds(all_seeds)
+     which = {s: k for k, v in splits.items() for s in v}
+     counts = {}
+     handles = {k: open(os.path.join(args.out, f"{k}.jsonl"), "w") for k in splits}
+diff --git a/scripts/eval_baselines.py b/scripts/eval_baselines.py
+index 73cb046..fe311d2 100644
+--- a/scripts/eval_baselines.py
++++ b/scripts/eval_baselines.py
+@@ -1,6 +1,7 @@
+ """Accuracy against query cost for the selection policies, on a dataset from build_dataset.py.
+ 
+     python scripts/eval_baselines.py --data out/dataset --split test --out out/eval
++    python scripts/eval_baselines.py --data out/dataset --test-data out/final --split final --out out/eval
+ 
+ Every policy shares the same ranker and tools. The geometry selector here has no VLA features.
+ """
+@@ -14,7 +15,7 @@ import numpy as np
+ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+ TOOLS = ("roi", "depth", "collision")
+ BUDGETS = np.round(np.arange(0.0, 1.0001, 0.05), 2)
+-LEVELS = ("low", "mid", "high")
++LEVELS = ("low", "mid", "high", "mid_los")
+ N_RANDOM, N_BOOT = 50, 1000
+ 
+ 
+@@ -51,7 +52,35 @@ def fit_selector(Xtr, gain):
+     return mu, sd, models
+ 
+ 
++def fit_mlp(Xtr, gain, hidden=32, epochs=300, lr=0.01, l2=1e-3, seed=0):
++    """One hidden layer, one sigmoid output per tool, class-balanced loss, full-batch Adam. Settings fixed in advance."""
++    rng = np.random.default_rng(seed)
++    mu, sd = Xtr.mean(axis=0), Xtr.std(axis=0) + 1e-6
++    Z = (Xtr - mu) / sd
++    pos = np.clip(gain.mean(axis=0), 1e-3, 1 - 1e-3)
++    wt = np.where(gain > 0, 0.5 / pos, 0.5 / (1 - pos))
++    params = [rng.normal(0, 1 / np.sqrt(Z.shape[1]), (Z.shape[1], hidden)), np.zeros(hidden),
++              rng.normal(0, 1 / np.sqrt(hidden), (hidden, gain.shape[1])), np.zeros(gain.shape[1])]
++    m1, m2 = [np.zeros_like(q) for q in params], [np.zeros_like(q) for q in params]
++    for step in range(1, epochs + 1):
++        W1, b1, W2, b2 = params
++        h = np.maximum(Z @ W1 + b1, 0)
++        p = 1 / (1 + np.exp(-(h @ W2 + b2)))
++        g = wt * (p - gain) / len(Z)
++        gh = (g @ W2.T) * (h > 0)
++        grads = [Z.T @ gh + l2 * W1, gh.sum(axis=0), h.T @ g + l2 * W2, g.sum(axis=0)]
++        for k, (q, gr) in enumerate(zip(params, grads)):
++            m1[k] = 0.9 * m1[k] + 0.1 * gr
++            m2[k] = 0.999 * m2[k] + 0.001 * gr * gr
++            q -= lr * (m1[k] / (1 - 0.9 ** step)) / (np.sqrt(m2[k] / (1 - 0.999 ** step)) + 1e-8)
++    return ("mlp", mu, sd, params)
++
++
+ def predict(model, X):
++    if isinstance(model[0], str):
++        _, mu, sd, (W1, b1, W2, b2) = model
++        h = np.maximum((X - mu) / sd @ W1 + b1, 0)
++        return 1 / (1 + np.exp(-(h @ W2 + b2)))
+     mu, sd, models = model
+     Z = (X - mu) / sd
+     return np.stack([1 / (1 + np.exp(-(Z @ w + b))) for w, b in models], axis=1)
+@@ -97,7 +126,7 @@ def seed_boot(diff, seeds, rng):
+     return [round(float(np.percentile(stats, q)), 4) for q in (2.5, 97.5)]
+ 
+ 
+-def evaluate(train, test, level, key, agnostic_idx):
++def evaluate(train, test, level, key, agnostic_idx, base_cols):
+     a0, u0, at, ut, aa, ua = tables(test, level, key)
+     a0_tr, _, at_tr, _, _, _ = tables(train, level, key)
+     Xtr = np.array([r["features"] for r in train], float)
+@@ -130,6 +159,11 @@ def evaluate(train, test, level, key, agnostic_idx):
+     scene_order, scene_tool = rank_desc(prob_a.max(axis=1), rng), prob_a.argmax(axis=1)
+     results["scene_only_learned"] = curve(scene_order, scene_tool, a0, u0, at, ut)
+ 
++    for name, cols, fit in (("plandiscrim_mlp", list(range(Xtr.shape[1])), fit_mlp), ("scene_only_mlp", agn_cols, fit_mlp),
++                            ("plandiscrim_no_divergence", base_cols, fit_selector)):
++        pr = predict(fit(Xtr[:, cols], gain_tr), Xte[:, cols])
++        results[name] = curve(rank_desc(pr.max(axis=1), rng), pr.argmax(axis=1), a0, u0, at, ut)
++
+     gain = at - a0[:, None]
+     fixes = gain.max(axis=1) > 0
+     best = gain.argmax(axis=1)
+@@ -144,6 +178,12 @@ def evaluate(train, test, level, key, agnostic_idx):
+     fixed = np.full(len(a0), best_tool)
+     vs_margin = gain_ci(pd_order, pd_tool, margin_order, fixed, a0, u0, at, ut, seeds, rng)
+     vs_scene = gain_ci(pd_order, pd_tool, scene_order, scene_tool, a0, u0, at, ut, seeds, rng)
++    mlp_orders = {}
++    for name, cols in (("plandiscrim_mlp", list(range(Xtr.shape[1]))), ("scene_only_mlp", agn_cols)):
++        pr = predict(fit_mlp(Xtr[:, cols], gain_tr), Xte[:, cols])
++        mlp_orders[name] = (rank_desc(pr.max(axis=1), np.random.default_rng(1)), pr.argmax(axis=1))
++    vs_scene_mlp = gain_ci(*mlp_orders["plandiscrim_mlp"], *mlp_orders["scene_only_mlp"], a0, u0, at, ut, seeds, rng)
++    vs_margin_mlp = gain_ci(*mlp_orders["plandiscrim_mlp"], margin_order, fixed, a0, u0, at, ut, seeds, rng)
+ 
+     pred_q = prob.max(axis=1) >= 0.5
+     abstain_truth = ~fixes
+@@ -175,6 +215,7 @@ def evaluate(train, test, level, key, agnostic_idx):
+         curves={k: [[round(float(x), 4) for x in pt] for pt in v] for k, v in results.items()},
+         auc={k: round(float(np.mean([pt[0] for pt in v])), 4) for k, v in results.items()},
+         plandiscrim_minus_uncertainty=vs_margin, plandiscrim_minus_scene_only=vs_scene,
++        mlp_minus_uncertainty=vs_margin_mlp, mlp_minus_scene_only_mlp=vs_scene_mlp,
+         abstention=dict(precision=round(prec, 3), recall=round(rec_ab, 3), base_rate=round(float(abstain_truth.mean()), 3)),
+         families=fam)
+ 
+@@ -184,16 +225,18 @@ def main():
+     p.add_argument("--data", required=True)
+     p.add_argument("--split", default="val")
+     p.add_argument("--out", required=True)
++    p.add_argument("--test-data", default=None, help="read the evaluated split from here instead of --data")
+     args = p.parse_args()
+     with open(os.path.join(args.data, "manifest.json")) as f:
+         man = json.load(f)
+     names = man["feature_names"]
+     agnostic_idx = {k: names.index(k) for k in man["agnostic_features"]}
+-    train, test = load(args.data, "train"), load(args.data, args.split)
++    base_cols = [i for i, k in enumerate(names) if not k.startswith(("div_", "runner_", "light_splits"))]
++    train, test = load(args.data, "train"), load(args.test_data or args.data, args.split)
+     os.makedirs(args.out, exist_ok=True)
+     report = {}
+     for key in ("correct", "correct_tol"):
+-        report[key] = {lv: evaluate(train, test, lv, key, agnostic_idx) for lv in LEVELS}
++        report[key] = {lv: evaluate(train, test, lv, key, agnostic_idx, base_cols) for lv in LEVELS if lv in train[0]["levels"]}
+     path = os.path.join(args.out, f"{args.split}.json")
+     with open(path, "w") as f:
+         json.dump(report, f, indent=1)
+diff --git a/scripts/plot_pareto.py b/scripts/plot_pareto.py
+index 4e10b4f..125933a 100644
+--- a/scripts/plot_pareto.py
++++ b/scripts/plot_pareto.py
+@@ -1,6 +1,6 @@
+ """Accuracy against query budget, one panel per noise level, from eval_baselines.py output.
+ 
+-    python scripts/plot_pareto.py --eval out/eval/test.json --out docs/baseline_pareto.png
++    python scripts/plot_pareto.py --eval out/v2_eval/final.json --out docs/baseline_pareto.png
+ """
+ import argparse
+ import json
+@@ -9,8 +9,8 @@ import matplotlib
+ matplotlib.use("Agg")
+ import matplotlib.pyplot as plt  # noqa: E402
+ 
+-SERIES = (("plandiscrim_geometry", "PlanDiscrim, geometry only", "#2a78d6", "-", 2.6),
+-          ("scene_only_learned", "Scene-only learned", "#eb6834", "--", 2.0),
++SERIES = (("plandiscrim_mlp", "PlanDiscrim, geometry MLP", "#2a78d6", "-", 2.6),
++          ("scene_only_mlp", "Scene-only MLP", "#eb6834", "--", 2.0),
+           ("uncertainty_margin", "Ranker margin", "#1baf7a", "-.", 2.0),
+           ("random", "Random tool", "#eda100", ":", 2.0),
+           ("oracle", "Oracle selector", "#e87ba4", (0, (1, 1, 4, 1)), 2.0))
+@@ -31,8 +31,7 @@ def main():
+         for key, label, color, style, width in SERIES:
+             ax.plot(r["budgets"], [pt[0] for pt in r["curves"][key]], color=color, linestyle=style, linewidth=width, label=label)
+         ax.axhline(r["always_on"]["acc"], color=MUTED, linewidth=1.2)
+-        ax.text(0.98, r["always_on"]["acc"] + 0.008, f"Always-on, 3 calls: {r['always_on']['acc']:.2f}", color=MUTED, fontsize=9, ha="right")
+-        ax.set_title(f"{level.capitalize()} tool noise", color=INK, fontsize=11, loc="left")
++        ax.set_title(f"{level.capitalize()} tool noise\nGrey line: always-on, 3 calls, {r['always_on']['acc']:.2f}", color=INK, fontsize=10, loc="left")
+         ax.set_xlabel("Tool calls per decision", color=MUTED)
+         ax.set_xlim(0, 1)
+         ax.set_ylim(0, 0.8)
+diff --git a/tests/test_hazards.py b/tests/test_hazards.py
+index 7ac7d83..94ed15f 100644
+--- a/tests/test_hazards.py
++++ b/tests/test_hazards.py
+@@ -42,7 +42,7 @@ def test_cut_in_reaches_ego_lane():
+             cut_ins += 1
+             ego_y = float(env.agent.position[1])
+             ys = []
+-            for _ in range(150):
++            for _ in range(200):
+                 env.step([0.0, 0.5])
+                 ys.append(env.hazards.get_state()["hazards"]["cutter"]["position"][1])
+             assert min(abs(y - ego_y) for y in ys) < 0.5, f"seed {seed}: cutter stayed at {ys[-1]}"
+@@ -98,3 +98,18 @@ def test_record_logs_actor_state():
+         assert np.linalg.norm(closer["measured_velocity"]) > 5.0
+     finally:
+         o.close()
++
++
++def test_kinematic_vehicle_moves_at_commanded_speed():
++    env = make_env("merge_closing_speed", seed=0, num_scenarios=1)
++    try:
++        env.reset(seed=0)
++        closer = next(h for h in env.hazards.hazards if h.name == "fast_closer")
++        env.step([0.0, 0.3])
++        p0 = np.asarray(closer.obj.position)
++        for _ in range(10):
++            env.step([0.0, 0.3])
++        moved = np.linalg.norm(np.asarray(closer.obj.position) - p0)
++        assert moved == pytest.approx(closer.speed * 10 * env.hazards.dt, rel=0.02)
++    finally:
++        env.close()
+diff --git a/tests/test_tools.py b/tests/test_tools.py
+index 4f15a33..62c3e89 100644
+--- a/tests/test_tools.py
++++ b/tests/test_tools.py
+@@ -62,6 +62,7 @@ def test_roi_reveals_the_hidden_pedestrian(recs):
+     assert "pedestrian" not in {a["name"] for a in base_observation(rec)["actors"]}
+     assert "pedestrian" in {a["name"] for a in tool_roi(rec, "perfect")["actors"]}
+     assert "pedestrian" not in {a["name"] for a in tool_depth(rec, "perfect")["actors"]}
++    assert "pedestrian" not in {a["name"] for a in tool_roi(rec, "mid_los")["actors"]}
+ 
+ 
+ def test_label_schema(recs):

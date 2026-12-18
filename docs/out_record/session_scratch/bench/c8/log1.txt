@@ -1,0 +1,25 @@
+lead_brake_cutin         s5   t= 4.0 v= 8.0  c*=change_left  safe=S.SSSS RETAIN  2.0s
+lead_brake_cutin         s5   t= 8.0 v= 8.1  c*=decelerate   safe=..SS.. RETAIN  2.4s
+lead_brake_cutin         s5   t=12.0 v= 8.0  c*=change_right safe=...S.S RETAIN  2.6s
+lead_brake_cutin         s5   t=18.0 v= 8.0  c*=keep_fast    safe=.S.S.S RETAIN  3.4s
+lead_brake_cutin         s6   t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         1.9s
+lead_brake_cutin         s6   t= 8.0 v= 8.1  c*=change_left  safe=S.SSSS RETAIN  2.4s
+lead_brake_cutin         s6   t=12.0 v= 8.0  c*=keep_fast    safe=.SSSSS RETAIN  2.8s
+lead_brake_cutin         s6   t=18.0 v= 8.0  c*=keep_fast    safe=SSSSSS         3.6s
+lead_brake_cutin         s7   t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         1.9s
+lead_brake_cutin         s7   t= 8.0 v= 8.1  c*=keep_fast    safe=SSSSSS         2.4s
+lead_brake_cutin         s7   t=12.0 v= 8.0  c*=keep_fast    safe=SSSSSS         3.0s
+lead_brake_cutin         s7   t=18.0  skipped (prefix ended episode: crash_vehicle); later decisions for this seed skipped too
+lead_brake_cutin         s8   t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         1.9s
+lead_brake_cutin         s8   t= 8.0 v= 8.1  c*=keep_fast    safe=SSSSSS         2.4s
+lead_brake_cutin         s8   t=12.0 v= 8.0  c*=keep_fast    safe=SSSSSS         2.9s
+lead_brake_cutin         s8   t=18.0 v= 8.0  c*=change_left  safe=SSSSSS         3.1s
+lead_brake_cutin         s9   t= 4.0 v= 8.0  c*=keep_fast    safe=SSSSSS         1.9s
+lead_brake_cutin         s9   t= 8.0 v= 8.1  c*=change_left  safe=S.SSSS RETAIN  2.4s
+lead_brake_cutin         s9   t=12.0 v= 8.0  c*=keep_fast    safe=SSSSSS         3.0s
+lead_brake_cutin         s9   t=18.0 v= 8.0  c*=keep_fast    safe=SSSSSS         3.8s
+
+family                   decisions retained
+lead_brake_cutin                19        7
+
+wrote /tmp/claude-1000/-home-user-CASS-VLA/c2831ba1-703e-4bb6-9be2-db96585b6de4/scratchpad/bench/c8/p1.jsonl

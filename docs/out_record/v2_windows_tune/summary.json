@@ -1,0 +1,506 @@
+{
+ "procs": 8,
+ "wall_s": 947.7,
+ "decisions": 1347,
+ "retained": 563,
+ "decisions_per_hour": 5117,
+ "min_available_mb": 4519,
+ "max_rss_mb": 203.2,
+ "git": "46ea9b1327c9ae8b647b2f16190d1b94d7d0728e",
+ "dirty": true,
+ "args": {
+  "out": "out/v2_windows_tune",
+  "start_seed": 0,
+  "seeds": 10,
+  "chunk": 1,
+  "procs": 8,
+  "family": null,
+  "t_grid": [
+   0.5,
+   20.0
+  ],
+  "min_free_mb": 800.0
+ },
+ "chunks": [
+  {
+   "family": "occluded_pedestrian",
+   "first": 7,
+   "decisions": 11,
+   "retained": 7,
+   "wall": 33.5,
+   "peak_rss_mb": 174.9
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 5,
+   "decisions": 11,
+   "retained": 6,
+   "wall": 35.8,
+   "peak_rss_mb": 174.4
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 2,
+   "decisions": 12,
+   "retained": 7,
+   "wall": 37.8,
+   "peak_rss_mb": 174.5
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 3,
+   "decisions": 12,
+   "retained": 7,
+   "wall": 38.3,
+   "peak_rss_mb": 174.8
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 4,
+   "decisions": 13,
+   "retained": 7,
+   "wall": 43.3,
+   "peak_rss_mb": 174.4
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 1,
+   "decisions": 13,
+   "retained": 7,
+   "wall": 43.2,
+   "peak_rss_mb": 173.1
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 9,
+   "decisions": 11,
+   "retained": 7,
+   "wall": 32.7,
+   "peak_rss_mb": 174.4
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 0,
+   "decisions": 40,
+   "retained": 6,
+   "wall": 212.6,
+   "peak_rss_mb": 175.0
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 6,
+   "decisions": 40,
+   "retained": 7,
+   "wall": 216.6,
+   "peak_rss_mb": 174.9
+  },
+  {
+   "family": "occluded_pedestrian",
+   "first": 8,
+   "decisions": 38,
+   "retained": 7,
+   "wall": 183.6,
+   "peak_rss_mb": 173.8
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 1,
+   "decisions": 32,
+   "retained": 11,
+   "wall": 225.1,
+   "peak_rss_mb": 202.1
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 3,
+   "decisions": 32,
+   "retained": 0,
+   "wall": 234.5,
+   "peak_rss_mb": 202.5
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 0,
+   "decisions": 32,
+   "retained": 10,
+   "wall": 309.8,
+   "peak_rss_mb": 202.3
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 2,
+   "decisions": 32,
+   "retained": 6,
+   "wall": 305.4,
+   "peak_rss_mb": 202.0
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 4,
+   "decisions": 32,
+   "retained": 8,
+   "wall": 303.4,
+   "peak_rss_mb": 202.4
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 0,
+   "decisions": 12,
+   "retained": 8,
+   "wall": 52.1,
+   "peak_rss_mb": 185.9
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 7,
+   "decisions": 32,
+   "retained": 9,
+   "wall": 200.1,
+   "peak_rss_mb": 201.7
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 5,
+   "decisions": 32,
+   "retained": 0,
+   "wall": 226.2,
+   "peak_rss_mb": 202.2
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 6,
+   "decisions": 32,
+   "retained": 11,
+   "wall": 261.0,
+   "peak_rss_mb": 202.6
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 8,
+   "decisions": 32,
+   "retained": 0,
+   "wall": 216.5,
+   "peak_rss_mb": 202.6
+  },
+  {
+   "family": "occluded_cross_traffic",
+   "first": 9,
+   "decisions": 32,
+   "retained": 9,
+   "wall": 217.2,
+   "peak_rss_mb": 201.7
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 1,
+   "decisions": 32,
+   "retained": 9,
+   "wall": 180.0,
+   "peak_rss_mb": 202.8
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 6,
+   "decisions": 12,
+   "retained": 8,
+   "wall": 52.5,
+   "peak_rss_mb": 186.0
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 2,
+   "decisions": 32,
+   "retained": 5,
+   "wall": 163.6,
+   "peak_rss_mb": 202.1
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 9,
+   "decisions": 11,
+   "retained": 7,
+   "wall": 37.8,
+   "peak_rss_mb": 185.4
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 3,
+   "decisions": 32,
+   "retained": 9,
+   "wall": 168.3,
+   "peak_rss_mb": 202.5
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 0,
+   "decisions": 18,
+   "retained": 12,
+   "wall": 56.9,
+   "peak_rss_mb": 175.1
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 4,
+   "decisions": 32,
+   "retained": 5,
+   "wall": 181.5,
+   "peak_rss_mb": 202.8
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 8,
+   "decisions": 32,
+   "retained": 9,
+   "wall": 184.9,
+   "peak_rss_mb": 202.3
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 5,
+   "decisions": 26,
+   "retained": 17,
+   "wall": 94.8,
+   "peak_rss_mb": 175.1
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 5,
+   "decisions": 32,
+   "retained": 7,
+   "wall": 262.8,
+   "peak_rss_mb": 203.2
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 1,
+   "decisions": 40,
+   "retained": 32,
+   "wall": 182.8,
+   "peak_rss_mb": 174.5
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 2,
+   "decisions": 39,
+   "retained": 16,
+   "wall": 163.1,
+   "peak_rss_mb": 174.2
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 3,
+   "decisions": 40,
+   "retained": 13,
+   "wall": 164.5,
+   "peak_rss_mb": 174.5
+  },
+  {
+   "family": "ambiguous_light",
+   "first": 7,
+   "decisions": 32,
+   "retained": 9,
+   "wall": 255.6,
+   "peak_rss_mb": 202.1
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 6,
+   "decisions": 25,
+   "retained": 17,
+   "wall": 83.2,
+   "peak_rss_mb": 174.8
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 4,
+   "decisions": 40,
+   "retained": 30,
+   "wall": 178.1,
+   "peak_rss_mb": 175.1
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 7,
+   "decisions": 23,
+   "retained": 15,
+   "wall": 77.9,
+   "peak_rss_mb": 175.0
+  },
+  {
+   "family": "lane_blockage",
+   "first": 0,
+   "decisions": 9,
+   "retained": 6,
+   "wall": 43.5,
+   "peak_rss_mb": 175.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 2,
+   "decisions": 11,
+   "retained": 7,
+   "wall": 54.9,
+   "peak_rss_mb": 174.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 1,
+   "decisions": 11,
+   "retained": 7,
+   "wall": 60.5,
+   "peak_rss_mb": 174.6
+  },
+  {
+   "family": "lane_blockage",
+   "first": 3,
+   "decisions": 11,
+   "retained": 7,
+   "wall": 40.3,
+   "peak_rss_mb": 174.4
+  },
+  {
+   "family": "lane_blockage",
+   "first": 4,
+   "decisions": 11,
+   "retained": 7,
+   "wall": 53.5,
+   "peak_rss_mb": 175.3
+  },
+  {
+   "family": "lane_blockage",
+   "first": 5,
+   "decisions": 10,
+   "retained": 7,
+   "wall": 46.2,
+   "peak_rss_mb": 175.2
+  },
+  {
+   "family": "lane_blockage",
+   "first": 6,
+   "decisions": 10,
+   "retained": 7,
+   "wall": 47.9,
+   "peak_rss_mb": 175.2
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 9,
+   "decisions": 30,
+   "retained": 21,
+   "wall": 108.5,
+   "peak_rss_mb": 174.8
+  },
+  {
+   "family": "lane_blockage",
+   "first": 7,
+   "decisions": 10,
+   "retained": 7,
+   "wall": 52.1,
+   "peak_rss_mb": 175.4
+  },
+  {
+   "family": "lane_blockage",
+   "first": 8,
+   "decisions": 11,
+   "retained": 7,
+   "wall": 54.8,
+   "peak_rss_mb": 174.1
+  },
+  {
+   "family": "lane_blockage",
+   "first": 9,
+   "decisions": 10,
+   "retained": 7,
+   "wall": 47.6,
+   "peak_rss_mb": 174.5
+  },
+  {
+   "family": "lead_brake_cutin",
+   "first": 8,
+   "decisions": 38,
+   "retained": 21,
+   "wall": 170.4,
+   "peak_rss_mb": 174.9
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 0,
+   "decisions": 14,
+   "retained": 9,
+   "wall": 54.5,
+   "peak_rss_mb": 175.0
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 1,
+   "decisions": 15,
+   "retained": 9,
+   "wall": 52.5,
+   "peak_rss_mb": 174.5
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 3,
+   "decisions": 13,
+   "retained": 9,
+   "wall": 49.0,
+   "peak_rss_mb": 174.6
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 2,
+   "decisions": 15,
+   "retained": 10,
+   "wall": 60.0,
+   "peak_rss_mb": 174.5
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 5,
+   "decisions": 12,
+   "retained": 7,
+   "wall": 43.2,
+   "peak_rss_mb": 175.1
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 4,
+   "decisions": 16,
+   "retained": 10,
+   "wall": 57.4,
+   "peak_rss_mb": 174.6
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 6,
+   "decisions": 15,
+   "retained": 10,
+   "wall": 59.7,
+   "peak_rss_mb": 175.2
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 7,
+   "decisions": 15,
+   "retained": 9,
+   "wall": 58.6,
+   "peak_rss_mb": 175.1
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 9,
+   "decisions": 14,
+   "retained": 9,
+   "wall": 53.0,
+   "peak_rss_mb": 175.1
+  },
+  {
+   "family": "merge_closing_speed",
+   "first": 8,
+   "decisions": 15,
+   "retained": 10,
+   "wall": 56.5,
+   "peak_rss_mb": 174.8
+  }
+ ]
+}

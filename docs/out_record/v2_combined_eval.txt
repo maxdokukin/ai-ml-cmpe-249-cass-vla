@@ -1,0 +1,18 @@
+val  low  210 single: sel 0.5133 scene 0.4942 lead +0.0191  510 expected: sel 0.5166 scene 0.4980 lead +0.0187  fair ceiling 0.5528
+val  mid  210 single: sel 0.4448 scene 0.4282 lead +0.0167  510 expected: sel 0.4543 scene 0.4344 lead +0.0199  fair ceiling 0.4930
+     ambiguous_light          no tool 0.384  scene 0.639  sel 0.644  fair ceiling 0.676
+     lane_blockage            no tool 0.395  scene 0.668  sel 0.710  fair ceiling 0.728
+     lead_brake_cutin         no tool 0.146  scene 0.276  sel 0.280  fair ceiling 0.335
+     merge_closing_speed      no tool 0.197  scene 0.444  sel 0.461  fair ceiling 0.502
+     occluded_cross_traffic   no tool 0.278  scene 0.323  sel 0.341  fair ceiling 0.359
+     occluded_pedestrian      no tool 0.261  scene 0.446  sel 0.500  fair ceiling 0.541
+val  high 210 single: sel 0.3591 scene 0.3452 lead +0.0139  510 expected: sel 0.3683 scene 0.3433 lead +0.0250  fair ceiling 0.3975
+test low  210 single: sel 0.4742 scene 0.4502 lead +0.0241  510 expected: sel 0.4808 scene 0.4566 lead +0.0241  fair ceiling 0.5127
+test mid  210 single: sel 0.4028 scene 0.3777 lead +0.0251  510 expected: sel 0.4073 scene 0.3775 lead +0.0298  fair ceiling 0.4412
+     ambiguous_light          no tool 0.276  scene 0.490  sel 0.512  fair ceiling 0.516
+     lane_blockage            no tool 0.382  scene 0.603  sel 0.671  fair ceiling 0.682
+     lead_brake_cutin         no tool 0.154  scene 0.262  sel 0.272  fair ceiling 0.318
+     merge_closing_speed      no tool 0.149  scene 0.404  sel 0.436  fair ceiling 0.482
+     occluded_cross_traffic   no tool 0.181  scene 0.272  sel 0.297  fair ceiling 0.325
+     occluded_pedestrian      no tool 0.164  scene 0.371  sel 0.419  fair ceiling 0.464
+test high 210 single: sel 0.3189 scene 0.3052 lead +0.0137  510 expected: sel 0.3325 scene 0.3089 lead +0.0236  fair ceiling 0.3647

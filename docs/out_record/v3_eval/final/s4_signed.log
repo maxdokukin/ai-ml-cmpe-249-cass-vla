@@ -1,0 +1,13 @@
+n_train 34718 {'final': 4903}
+low frozen plandiscrim 30s
+low signed_mse_abstain plandiscrim 28s
+mid frozen plandiscrim 30s
+mid signed_mse_abstain plandiscrim 28s
+high frozen plandiscrim 23s
+high signed_mse_abstain plandiscrim 24s
+signed_mse_abstain final/low/plandiscrim 0.5028 {'mean': 0.0038, 'ci95': [0.0006, 0.0072]}
+signed_mse_abstain final/mid/plandiscrim 0.4437 {'mean': 0.0099, 'ci95': [0.0062, 0.0136]}
+signed_mse_abstain final/high/plandiscrim 0.3763 {'mean': 0.0175, 'ci95': [0.0141, 0.0211]}
+frozen final/low/plandiscrim 0.499 
+frozen final/mid/plandiscrim 0.4338 
+frozen final/high/plandiscrim 0.3588 

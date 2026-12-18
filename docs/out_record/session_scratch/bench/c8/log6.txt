@@ -1,0 +1,25 @@
+lane_blockage            s30  t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.3s
+lane_blockage            s30  t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.0s
+lane_blockage            s30  t= 3.0 v= 5.9  c*=stop         safe=...S.. RETAIN  3.0s
+lane_blockage            s30  t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.0s
+lane_blockage            s31  t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.7s
+lane_blockage            s31  t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.5s
+lane_blockage            s31  t= 3.0 v= 6.0  c*=decelerate   safe=..SS.. RETAIN  3.3s
+lane_blockage            s31  t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.4s
+lane_blockage            s32  t= 1.5 v= 2.9  c*=change_left  safe=S.SSSS RETAIN  3.6s
+lane_blockage            s32  t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.5s
+lane_blockage            s32  t= 3.0 v= 6.0  c*=decelerate   safe=..SS.. RETAIN  3.3s
+lane_blockage            s32  t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.2s
+lane_blockage            s33  t= 1.5 v= 2.9  c*=change_left  safe=S.SSSS RETAIN  3.6s
+lane_blockage            s33  t= 2.5 v= 4.9  c*=decelerate   safe=..SS.. RETAIN  3.4s
+lane_blockage            s33  t= 3.0 v= 6.0  c*=stop         safe=...S.. RETAIN  3.1s
+lane_blockage            s33  t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.0s
+lane_blockage            s34  t= 1.5 v= 2.8  c*=change_left  safe=S.SSSS RETAIN  3.7s
+lane_blockage            s34  t= 2.5 v= 4.9  c*=change_left  safe=..SSS. RETAIN  3.6s
+lane_blockage            s34  t= 3.0 v= 5.9  c*=stop         safe=...S.. RETAIN  3.4s
+lane_blockage            s34  t= 4.0 v= 8.0  c*=stop         safe=...S.. RETAIN  2.7s
+
+family                   decisions retained
+lane_blockage                   20       20
+
+wrote /tmp/claude-1000/-home-user-CASS-VLA/c2831ba1-703e-4bb6-9be2-db96585b6de4/scratchpad/bench/c8/p6.jsonl

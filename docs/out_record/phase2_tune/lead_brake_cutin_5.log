@@ -1,0 +1,45 @@
+lead_brake_cutin         s5   t= 0.5 v= 0.8  c*=keep_fast    safe=SSSSSS         1.5s
+lead_brake_cutin         s5   t= 1.0 v= 1.8  c*=keep_fast    safe=SSSSSS         1.4s
+lead_brake_cutin         s5   t= 1.5 v= 2.8  c*=keep_fast    safe=SSSSSS         1.5s
+lead_brake_cutin         s5   t= 2.0 v= 3.9  c*=keep_fast    safe=SSSSSS         1.6s
+lead_brake_cutin         s5   t= 2.5 v= 4.9  c*=keep_fast    safe=SSSSSS         1.7s
+lead_brake_cutin         s5   t= 3.0 v= 5.9  c*=keep_fast    safe=SSSSSS         1.7s
+lead_brake_cutin         s5   t= 3.5 v= 7.0  c*=keep_fast    safe=SSSSSS         1.8s
+lead_brake_cutin         s5   t= 4.0 v= 8.0  c*=change_left  safe=S.SSSS RETAIN  1.8s
+lead_brake_cutin         s5   t= 4.5 v= 8.2  c*=change_left  safe=S.SSSS RETAIN  2.0s
+lead_brake_cutin         s5   t= 5.0 v= 8.2  c*=change_left  safe=S.SSSS RETAIN  2.0s
+lead_brake_cutin         s5   t= 5.5 v= 8.2  c*=change_left  safe=S.SSSS RETAIN  2.1s
+lead_brake_cutin         s5   t= 6.0 v= 8.2  c*=change_left  safe=S.SSSS RETAIN  2.1s
+lead_brake_cutin         s5   t= 6.5 v= 8.1  c*=change_left  safe=S.SSSS RETAIN  2.2s
+lead_brake_cutin         s5   t= 7.0 v= 8.1  c*=change_left  safe=S.SSSS RETAIN  2.4s
+lead_brake_cutin         s5   t= 7.5 v= 8.1  c*=decelerate   safe=..SS.. RETAIN  2.3s
+lead_brake_cutin         s5   t= 8.0 v= 8.1  c*=decelerate   safe=..SS.. RETAIN  2.4s
+lead_brake_cutin         s5   t= 8.5 v= 8.1  c*=change_right safe=..SS.S RETAIN  2.4s
+lead_brake_cutin         s5   t= 9.0 v= 8.0  c*=change_right safe=..SS.S RETAIN  2.4s
+lead_brake_cutin         s5   t= 9.5 v= 8.0  c*=decelerate   safe=..SS.. RETAIN  2.6s
+lead_brake_cutin         s5   t=10.0 v= 8.0  c*=change_left  safe=..SSS. RETAIN  2.5s
+lead_brake_cutin         s5   t=10.5 v= 8.0  c*=change_right safe=..SS.S RETAIN  2.5s
+lead_brake_cutin         s5   t=11.0 v= 8.0  c*=change_right safe=..SS.S RETAIN  2.5s
+lead_brake_cutin         s5   t=11.5 v= 8.0  c*=change_right safe=...S.S RETAIN  2.8s
+lead_brake_cutin         s5   t=12.0 v= 8.0  c*=change_right safe=...S.S RETAIN  2.6s
+lead_brake_cutin         s5   t=12.5 v= 8.0  c*=change_right safe=.....S RETAIN  2.3s
+lead_brake_cutin         s5   t=13.0 v= 8.0  c*=change_right safe=.....S RETAIN  2.2s
+lead_brake_cutin         s5   t=13.5 v= 8.0  c*=change_right safe=.....S RETAIN  2.3s
+lead_brake_cutin         s5   t=14.0 v= 8.0  c*=keep_fast    safe=.S.SSS RETAIN  2.9s
+lead_brake_cutin         s5   t=14.5 v= 8.0  c*=keep_fast    safe=.S.SSS RETAIN  3.0s
+lead_brake_cutin         s5   t=15.0 v= 8.0  c*=keep_fast    safe=.S.SSS RETAIN  3.1s
+lead_brake_cutin         s5   t=15.5 v= 8.0  c*=keep_fast    safe=.S.S.S RETAIN  3.0s
+lead_brake_cutin         s5   t=16.0 v= 8.0  c*=keep_fast    safe=.S.S.S RETAIN  3.1s
+lead_brake_cutin         s5   t=16.5 v= 8.0  c*=keep_fast    safe=.S.SSS RETAIN  3.3s
+lead_brake_cutin         s5   t=17.0 v= 8.0  c*=keep_fast    safe=.S.S.S RETAIN  3.2s
+lead_brake_cutin         s5   t=17.5 v= 8.0  c*=keep_fast    safe=.S.S.S RETAIN  3.3s
+lead_brake_cutin         s5   t=18.0 v= 8.0  c*=keep_fast    safe=.S.S.S RETAIN  3.4s
+lead_brake_cutin         s5   t=18.5 v= 8.0  c*=keep_fast    safe=.S.S.S RETAIN  3.4s
+lead_brake_cutin         s5   t=19.0 v= 8.0  c*=change_right safe=.S.S.S RETAIN  3.4s
+lead_brake_cutin         s5   t=19.5 v= 8.0  c*=change_right safe=.S.S.S RETAIN  3.5s
+lead_brake_cutin         s5   t=20.0 v= 8.0  c*=change_left  safe=.S.SSS RETAIN  3.6s
+
+family                   decisions retained
+lead_brake_cutin                40       33
+
+wrote out/phase2_tune/lead_brake_cutin_5.jsonl
